@@ -18,7 +18,7 @@ export const SocketProvider = ({ children }) => {
                 // Better to close old and open new to be safe with new token
                 setSocket(prev => {
                     if (prev) prev.close();
-                    return io('http://localhost:5000', {
+                    return io('http://localhost:5001', {
                         auth: { token },
                         query: { token }
                     });

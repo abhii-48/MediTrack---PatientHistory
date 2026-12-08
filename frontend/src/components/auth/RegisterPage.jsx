@@ -20,9 +20,24 @@ const RegisterPage = () => {
     const [error, setError] = useState('');
 
     const domains = [
-        'Physiotherapist', 'Orthopedic Specialist', 'Sports Injury Specialist',
-        'Occupational Therapist', 'Neurologist (Rehabilitation)', 'Pain Management Specialist',
-        'Rehabilitation Physician (PM&R)', 'Psychologist (Rehabilitation Support)', 'Geriatric Care Specialist'
+        'Cardiology',
+        'Neurology',
+        'Orthopedics & Joint Care',
+        'Physiotherapy & Rehabilitation',
+        'Sports Medicine & Athletics',
+        'Pulmonology & Respiratory Care',
+        'Rheumatology & Arthritis',
+        'General Medicine & Internal Care',
+        'Endocrinology & Diabetes Care',
+        'Pain Management & Palliative Care',
+        'Occupational & Ergonomic Therapy',
+        'Geriatric Care & Elder Health',
+        'Psychology & Behavioral Health',
+        'Pediatric Rehabilitation',
+        'Nutrition & Clinical Dietetics',
+        'Dermatology & Wound Care',
+        'Physiotherapist',
+        'Orthopedic Specialist'
     ];
 
     const handleChange = (e) => {
@@ -30,9 +45,9 @@ const RegisterPage = () => {
     };
 
     const generatePatientId = () => {
-        // Generate RT-P-XXXXXX
-        const randomNum = Math.floor(100000 + Math.random() * 900000); // 6 digit random
-        setFormData(prev => ({ ...prev, patientId: `RT-P-${randomNum}` }));
+        // Generate MT-P-XXXXXX
+        const randomNum = Math.floor(100000 + Math.random() * 900000);
+        setFormData(prev => ({ ...prev, patientId: `MT-P-${randomNum}` }));
     };
 
     const handleSubmit = async (e) => {
@@ -46,7 +61,7 @@ const RegisterPage = () => {
         }
 
         try {
-            const response = await fetch('http://localhost:5000/api/auth/register', {
+            const response = await fetch('http://localhost:5001/api/auth/register', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ ...formData, role })
@@ -59,13 +74,17 @@ const RegisterPage = () => {
                 if (data.msg && data.msg.includes('already exists')) {
                     throw new Error(`Registration Failed: ${data.msg}. Please use different credentials.`);
                 }
-                throw new Error(data.msg || (data.errors ? data.errors[0].msg : 'Registration failed'));
+                throw new Error(data.msg || data.message || (data.errors ? data.errors[0].msg : 'Registration failed'));
             }
 
             // Success - Navigate to login with role pre-selected
             navigate('/login', { state: { role: role } });
         } catch (err) {
-            setError(err.message);
+            if (err.message === 'Failed to fetch') {
+                setError('Unable to reach MediTrack server (http://localhost:5001). Please make sure the backend server is running.');
+            } else {
+                setError(err.message);
+            }
         }
     };
 
@@ -82,7 +101,7 @@ const RegisterPage = () => {
                         Create your account
                     </h2>
                     <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-                        Join RehabTracer and start your journey.
+                        Join MediTrack and start your connected care journey.
                     </p>
                 </div>
 

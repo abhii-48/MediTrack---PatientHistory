@@ -42,6 +42,23 @@ const userSchema = new mongoose.Schema({
   domain: {
     type: String,
     enum: [
+      'Cardiology',
+      'Neurology',
+      'Orthopedics & Joint Care',
+      'Physiotherapy & Rehabilitation',
+      'Sports Medicine & Athletics',
+      'Pulmonology & Respiratory Care',
+      'Rheumatology & Arthritis',
+      'General Medicine & Internal Care',
+      'Endocrinology & Diabetes Care',
+      'Pain Management & Palliative Care',
+      'Occupational & Ergonomic Therapy',
+      'Geriatric Care & Elder Health',
+      'Psychology & Behavioral Health',
+      'Pediatric Rehabilitation',
+      'Nutrition & Clinical Dietetics',
+      'Dermatology & Wound Care',
+      // Legacy department compatibility
       'Physiotherapist',
       'Orthopedic Specialist',
       'Sports Injury Specialist',
@@ -120,3 +137,7 @@ const userSchema = new mongoose.Schema({
 });
 
 export default mongoose.models.User || mongoose.model('User', userSchema);
+
+
+
+

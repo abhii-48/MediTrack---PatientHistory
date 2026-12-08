@@ -15,8 +15,13 @@ import {
     Trash2,
     CheckSquare,
     List,
-    Video
-
+    Video,
+    ShieldAlert,
+    Pill,
+    HeartPulse,
+    Stethoscope,
+    Calendar,
+    Clock
 } from 'lucide-react';
 
 
@@ -33,6 +38,19 @@ const PatientWorkspace = () => {
     const [searchQuery, setSearchQuery] = useState('');
     const [videos, setVideos] = useState([]);
 
+
+    // Workspace Navigation & Medical History
+    const [activeWorkspaceTab, setActiveWorkspaceTab] = useState('plan'); // 'plan', 'history', 'updates'
+    const [medicalHistory, setMedicalHistory] = useState(null);
+    const [clinicalNoteText, setClinicalNoteText] = useState('');
+    const [savingNote, setSavingNote] = useState(false);
+    const [medSuggestionForm, setMedSuggestionForm] = useState({
+        name: '',
+        dosage: '',
+        frequency: 'Daily',
+        instructions: ''
+    });
+    const [savingMedSuggestion, setSavingMedSuggestion] = useState(false);
 
     // Modify Plan Mode State
     const [isModifyingPlan, setIsModifyingPlan] = useState(false);
@@ -57,16 +75,28 @@ const PatientWorkspace = () => {
                 const headers = { 'x-auth-token': token };
 
                 const [connRes, updatesRes, tasksRes, manualRes] = await Promise.all([
-                    axios.get(`http://localhost:5000/api/doctors/connection/${id}`, { headers }),
-                    axios.get(`http://localhost:5000/api/doctors/patient-updates/${id}`, { headers }),
-                    axios.get(`http://localhost:5000/api/doctors/connection/${id}/tasks`, { headers }),
-                    axios.get(`http://localhost:5000/api/doctors/connection/${id}/manual-tasks`, { headers })
+                    axios.get(`http://localhost:5001/api/doctors/connection/${id}`, { headers }),
+                    axios.get(`http://localhost:5001/api/doctors/patient-updates/${id}`, { headers }),
+                    axios.get(`http://localhost:5001/api/doctors/connection/${id}/tasks`, { headers }),
+                    axios.get(`http://localhost:5001/api/doctors/connection/${id}/manual-tasks`, { headers })
                 ]);
 
                 setConnection(connRes.data);
                 setUpdates(updatesRes.data);
                 setAssignedTasks(tasksRes.data);
                 setManualTasks(manualRes.data);
+
+                // Fetch Patient Medical History for Doctor review
+                const patientId = connRes.data.patient?._id || connRes.data.patient?.patientId || connRes.data.patientId;
+                if (patientId) {
+                    try {
+                        const histRes = await axios.get(`http://localhost:5001/api/doctors/patient-medical-history/${patientId}`, { headers });
+                        setMedicalHistory(histRes.data.history);
+                    } catch (medErr) {
+                        console.warn("Medical history fetch failed:", medErr.message);
+                    }
+                }
+
                 setLoading(false);
             } catch (err) {
                 console.error("Failed to fetch workspace data", err);
@@ -81,7 +111,7 @@ const PatientWorkspace = () => {
         e.preventDefault();
         try {
             const token = localStorage.getItem('token');
-            const res = await axios.get(`http://localhost:5000/api/videos/search?query=${searchQuery}`, {
+            const res = await axios.get(`http://localhost:5001/api/videos/search?query=${searchQuery}`, {
                 headers: { 'x-auth-token': token }
             });
             setVideos(res.data);
@@ -110,7 +140,7 @@ const PatientWorkspace = () => {
 
         try {
             const token = localStorage.getItem('token');
-            const res = await axios.post('http://localhost:5000/api/doctors/assign-plan', {
+            const res = await axios.post('http://localhost:5001/api/doctors/assign-plan', {
                 connectionId: id,
                 videoId: video._id,
                 videoTitle: video.title,
@@ -135,7 +165,7 @@ const PatientWorkspace = () => {
 
         try {
             const token = localStorage.getItem('token');
-            const res = await axios.post('http://localhost:5000/api/doctors/manual-tasks', {
+            const res = await axios.post('http://localhost:5001/api/doctors/manual-tasks', {
                 connectionId: id,
                 ...newTask
             }, { headers: { 'x-auth-token': token } });
@@ -170,10 +200,10 @@ const PatientWorkspace = () => {
 
             // Execute deletes
             if (videoIdsToDelete.length > 0) {
-                await axios.post('http://localhost:5000/api/doctors/tasks/delete', { taskIds: videoIdsToDelete }, { headers: { 'x-auth-token': token } });
+                await axios.post('http://localhost:5001/api/doctors/tasks/delete', { taskIds: videoIdsToDelete }, { headers: { 'x-auth-token': token } });
             }
             if (manualIdsToDelete.length > 0) {
-                await axios.post('http://localhost:5000/api/doctors/manual-tasks/delete-batch', { taskIds: manualIdsToDelete }, { headers: { 'x-auth-token': token } });
+                await axios.post('http://localhost:5001/api/doctors/manual-tasks/delete-batch', { taskIds: manualIdsToDelete }, { headers: { 'x-auth-token': token } });
             }
 
             // Update State
@@ -189,11 +219,59 @@ const PatientWorkspace = () => {
         }
     };
 
+    const handleSaveClinicalNote = async (e) => {
+        e.preventDefault();
+        if (!clinicalNoteText.trim()) return;
+        setSavingNote(true);
+        try {
+            const token = localStorage.getItem('token');
+            const patientId = connection.patient?._id || connection.patientId;
+            const res = await axios.post(`http://localhost:5001/api/doctors/patient-medical-history/${patientId}/clinical-note`, {
+                note: clinicalNoteText,
+                patientMongoId: connection.patient?._id
+            }, {
+                headers: { 'x-auth-token': token }
+            });
+            setMedicalHistory(prev => ({ ...(prev || {}), clinicalNotes: res.data.clinicalNotes }));
+            setClinicalNoteText('');
+            alert("Clinical consultation note saved to patient record!");
+        } catch (err) {
+            console.error("Save note error:", err);
+            alert("Failed to save clinical note: " + (err.response?.data?.msg || err.message));
+        } finally {
+            setSavingNote(false);
+        }
+    };
+
+    const handleSuggestMedication = async (e) => {
+        e.preventDefault();
+        if (!medSuggestionForm.name.trim()) return;
+        setSavingMedSuggestion(true);
+        try {
+            const token = localStorage.getItem('token');
+            const patientId = connection.patient?._id || connection.patientId;
+            const res = await axios.post(`http://localhost:5001/api/doctors/patient-medical-history/${patientId}/suggest-medication`, {
+                ...medSuggestionForm,
+                patientMongoId: connection.patient?._id
+            }, {
+                headers: { 'x-auth-token': token }
+            });
+            setMedicalHistory(prev => ({ ...(prev || {}), currentMedications: res.data.currentMedications }));
+            setMedSuggestionForm({ name: '', dosage: '', frequency: 'Daily', instructions: '' });
+            alert("Medication suggestion added to patient's daily tracker!");
+        } catch (err) {
+            console.error("Suggest medication error:", err);
+            alert("Failed to suggest medication: " + (err.response?.data?.msg || err.message));
+        } finally {
+            setSavingMedSuggestion(false);
+        }
+    };
+
     const handleArchive = async () => {
         if (!window.confirm("Are you sure you want to remove this patient from your active list?")) return;
         try {
             const token = localStorage.getItem('token');
-            await axios.put(`http://localhost:5000/api/doctors/connection/${id}/archive`, {}, { headers: { 'x-auth-token': token } });
+            await axios.put(`http://localhost:5001/api/doctors/connection/${id}/archive`, {}, { headers: { 'x-auth-token': token } });
             navigate('/dashboard/doctor');
         } catch (err) {
             console.error("Archive failed", err);
@@ -226,7 +304,7 @@ const PatientWorkspace = () => {
                     </button>
                     <div>
                         <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Patient Workspace</h1>
-                        <p className="text-gray-500 text-sm">Manage recovery plan and progress</p>
+                        <p className="text-gray-500 text-sm">Manage recovery plan, medical history, and clinical tasks</p>
                     </div>
                 </div>
                 <button onClick={handleArchive} className="flex items-center gap-2 px-4 py-2 text-red-500 hover:bg-red-50 dark:hover:bg-red-900/10 rounded-xl font-medium text-sm transition-colors border border-transparent hover:border-red-100">
@@ -234,9 +312,301 @@ const PatientWorkspace = () => {
                 </button>
             </div>
 
+            {/* Workspace Navigation Tabs */}
+            <div className="flex items-center gap-2 border-b border-gray-200 dark:border-slate-800 pb-2">
+                <button
+                    onClick={() => setActiveWorkspaceTab('plan')}
+                    className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition-all ${
+                        activeWorkspaceTab === 'plan'
+                            ? 'bg-indigo-600 text-white shadow-md'
+                            : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-800'
+                    }`}
+                >
+                    <ClipboardList size={16} /> Care Plan & Tasks
+                </button>
+                <button
+                    onClick={() => setActiveWorkspaceTab('history')}
+                    className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition-all ${
+                        activeWorkspaceTab === 'history'
+                            ? 'bg-indigo-600 text-white shadow-md'
+                            : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-800'
+                    }`}
+                >
+                    <HeartPulse size={16} />
+                    <span>Patient Medical History & Vitals</span>
+                    {medicalHistory?.allergies?.length > 0 && (
+                        <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-rose-500 text-white font-extrabold">
+                            {medicalHistory.allergies.length}
+                        </span>
+                    )}
+                </button>
+                <button
+                    onClick={() => setActiveWorkspaceTab('updates')}
+                    className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition-all ${
+                        activeWorkspaceTab === 'updates'
+                            ? 'bg-indigo-600 text-white shadow-md'
+                            : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-800'
+                    }`}
+                >
+                    <Activity size={16} /> Progress Logs & Pain ({updates.length})
+                </button>
+            </div>
 
+            {/* TAB: Medical History */}
+            {activeWorkspaceTab === 'history' && (
+                <div className="space-y-6">
+                    {/* Critical Allergies Banner */}
+                    {medicalHistory?.allergies?.length > 0 && (
+                        <div className="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900 flex items-start gap-3">
+                            <ShieldAlert className="text-rose-600 shrink-0 mt-0.5" size={20} />
+                            <div>
+                                <h4 className="font-bold text-rose-800 dark:text-rose-300 text-sm">Patient Allergy Alert</h4>
+                                <div className="flex flex-wrap gap-2 mt-1.5">
+                                    {medicalHistory.allergies.map((a, i) => (
+                                        <span key={i} className="px-2.5 py-1 rounded-md bg-white dark:bg-slate-800 text-rose-700 dark:text-rose-300 border border-rose-300 text-xs font-bold">
+                                            {a.name} ({a.severity}) — {a.reaction || 'Severe Reaction'}
+                                        </span>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    )}
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    {/* Vitals Summary Strip */}
+                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+                        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-sm">
+                            <span className="text-xs text-gray-400 font-bold uppercase block">Blood Group</span>
+                            <span className="text-xl font-extrabold text-rose-600 mt-1 block">{medicalHistory?.bloodGroup || 'O+'}</span>
+                        </div>
+                        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-sm">
+                            <span className="text-xs text-gray-400 font-bold uppercase block">Blood Pressure</span>
+                            <span className="text-xl font-extrabold text-indigo-600 mt-1 block">
+                                {medicalHistory?.vitalsHistory?.[0]?.bloodPressureSys 
+                                    ? `${medicalHistory.vitalsHistory[0].bloodPressureSys}/${medicalHistory.vitalsHistory[0].bloodPressureDia} mmHg` 
+                                    : '120/80 mmHg'}
+                            </span>
+                        </div>
+                        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-sm">
+                            <span className="text-xs text-gray-400 font-bold uppercase block">Heart Rate</span>
+                            <span className="text-xl font-extrabold text-cyan-600 mt-1 block">
+                                {medicalHistory?.vitalsHistory?.[0]?.heartRate ? `${medicalHistory.vitalsHistory[0].heartRate} BPM` : '72 BPM'}
+                            </span>
+                        </div>
+                        <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-sm">
+                            <span className="text-xs text-gray-400 font-bold uppercase block">Oxygen SpO2</span>
+                            <span className="text-xl font-extrabold text-emerald-600 mt-1 block">
+                                {medicalHistory?.vitalsHistory?.[0]?.spO2 ? `${medicalHistory.vitalsHistory[0].spO2}%` : '98%'}
+                            </span>
+                        </div>
+                    </div>
+
+                    {/* Details Grid */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        {/* Chronic Conditions */}
+                        <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-sm space-y-3">
+                            <h4 className="font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                                <Activity className="text-amber-500" size={18} /> Chronic Diagnoses
+                            </h4>
+                            {medicalHistory?.chronicConditions?.length === 0 ? (
+                                <p className="text-xs text-gray-400">No chronic illnesses recorded.</p>
+                            ) : (
+                                <ul className="space-y-2 text-xs">
+                                    {medicalHistory?.chronicConditions?.map((c, i) => (
+                                        <li key={i} className="p-2.5 rounded-xl bg-gray-50 dark:bg-slate-800/60 border border-gray-100 dark:border-slate-700/60 flex justify-between">
+                                            <div>
+                                                <span className="font-bold text-gray-900 dark:text-white">{c.condition}</span>
+                                                <p className="text-gray-500 mt-0.5">{c.treatmentNotes}</p>
+                                            </div>
+                                            <span className="font-bold uppercase text-[10px] text-amber-600">{c.status}</span>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
+
+                        {/* Prescribed Medications & Patient Daily Dosage Logs */}
+                        <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-sm space-y-4">
+                            <h4 className="font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                                <Pill className="text-cyan-500" size={18} /> Active Prescriptions & Daily Dosage
+                            </h4>
+                            {medicalHistory?.currentMedications?.length === 0 ? (
+                                <p className="text-xs text-gray-400">No active medications recorded.</p>
+                            ) : (
+                                <ul className="space-y-2.5 text-xs max-h-56 overflow-y-auto pr-1">
+                                    {medicalHistory?.currentMedications?.map((m, i) => (
+                                        <li key={i} className="p-3 rounded-xl bg-gray-50 dark:bg-slate-800/60 border border-gray-100 dark:border-slate-700/60 space-y-1">
+                                            <div className="flex items-center justify-between">
+                                                <span className="font-bold text-gray-900 dark:text-white">{m.name} ({m.dosage})</span>
+                                                {m.dailyLogs && m.dailyLogs[0] && (
+                                                    <span className={`px-2 py-0.5 rounded text-[10px] font-bold ${m.dailyLogs[0].taken ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>
+                                                        Last: {m.dailyLogs[0].date} ({m.dailyLogs[0].taken ? 'Taken' : 'Skipped'})
+                                                    </span>
+                                                )}
+                                            </div>
+                                            <p className="text-gray-500">{m.frequency} • Prescribed by {m.prescribedBy || 'Physician'}</p>
+                                            {m.instructions && <p className="text-[11px] text-gray-400 italic">{m.instructions}</p>}
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+
+                            {/* Doctor Prescribe / Suggest Medication Form */}
+                            <form onSubmit={handleSuggestMedication} className="pt-3 border-t border-gray-100 dark:border-slate-800 space-y-2">
+                                <span className="text-[11px] font-bold text-indigo-600 dark:text-cyan-400 uppercase tracking-wider block">
+                                    Suggest / Prescribe Medication
+                                </span>
+                                <div className="grid grid-cols-2 gap-2">
+                                    <input
+                                        type="text"
+                                        required
+                                        placeholder="Medication name"
+                                        value={medSuggestionForm.name}
+                                        onChange={(e) => setMedSuggestionForm({ ...medSuggestionForm, name: e.target.value })}
+                                        className="p-2 rounded-xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800 text-xs"
+                                    />
+                                    <input
+                                        type="text"
+                                        placeholder="Dosage (e.g. 500mg)"
+                                        value={medSuggestionForm.dosage}
+                                        onChange={(e) => setMedSuggestionForm({ ...medSuggestionForm, dosage: e.target.value })}
+                                        className="p-2 rounded-xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800 text-xs"
+                                    />
+                                    <input
+                                        type="text"
+                                        placeholder="Frequency (e.g. Twice daily)"
+                                        value={medSuggestionForm.frequency}
+                                        onChange={(e) => setMedSuggestionForm({ ...medSuggestionForm, frequency: e.target.value })}
+                                        className="p-2 rounded-xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800 text-xs"
+                                    />
+                                    <input
+                                        type="text"
+                                        placeholder="Instructions"
+                                        value={medSuggestionForm.instructions}
+                                        onChange={(e) => setMedSuggestionForm({ ...medSuggestionForm, instructions: e.target.value })}
+                                        className="p-2 rounded-xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800 text-xs"
+                                    />
+                                </div>
+                                <button
+                                    type="submit"
+                                    disabled={savingMedSuggestion}
+                                    className="w-full py-2 bg-cyan-600 hover:bg-cyan-700 text-white rounded-xl text-xs font-bold transition-all"
+                                >
+                                    {savingMedSuggestion ? 'Adding...' : 'Prescribe Medication to Patient'}
+                                </button>
+                            </form>
+                        </div>
+
+                        {/* Shared Past Medical Documents */}
+                        <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-sm space-y-3 md:col-span-2">
+                            <div className="flex items-center justify-between">
+                                <h4 className="font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                                    <FileText className="text-indigo-500" size={18} /> Past Medical Documents Shared With You
+                                </h4>
+                                <span className="text-xs text-gray-400">
+                                    {medicalHistory?.documents?.length || 0} Document(s) Accessible
+                                </span>
+                            </div>
+                            {!medicalHistory?.documents || medicalHistory.documents.length === 0 ? (
+                                <p className="text-xs text-gray-400 py-4 text-center">
+                                    No past medical documents have been shared with you by this patient yet.
+                                </p>
+                            ) : (
+                                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                                    {medicalHistory.documents.map((doc, i) => (
+                                        <div key={doc._id || i} className="p-3.5 rounded-xl bg-gray-50 dark:bg-slate-800/70 border border-gray-100 dark:border-slate-700/60 flex flex-col justify-between space-y-2">
+                                            <div>
+                                                <div className="flex items-center justify-between text-[10px] mb-1">
+                                                    <span className="px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-cyan-300 font-bold uppercase">
+                                                        {doc.category}
+                                                    </span>
+                                                    <span className="text-gray-400">{new Date(doc.date).toLocaleDateString()}</span>
+                                                </div>
+                                                <p className="font-bold text-xs text-gray-900 dark:text-white line-clamp-1">{doc.title}</p>
+                                                {doc.originalName && (
+                                                    <p className="text-[11px] text-gray-400 truncate font-mono">{doc.originalName}</p>
+                                                )}
+                                                {doc.notes && (
+                                                    <p className="text-[11px] text-gray-500 mt-1 line-clamp-2">{doc.notes}</p>
+                                                )}
+                                            </div>
+                                            {doc.fileUrl && (
+                                                <a
+                                                    href={`http://localhost:5001${doc.fileUrl}`}
+                                                    target="_blank"
+                                                    rel="noreferrer"
+                                                    className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-cyan-400 hover:underline pt-2 border-t border-gray-200/60 dark:border-slate-700/60"
+                                                >
+                                                    <Download size={13} /> View / Download File
+                                                </a>
+                                            )}
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+
+                        {/* Surgical History */}
+                        <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-sm space-y-3">
+                            <h4 className="font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                                <Stethoscope className="text-indigo-500" size={18} /> Past Surgeries & Procedures
+                            </h4>
+                            {medicalHistory?.pastSurgeries?.length === 0 ? (
+                                <p className="text-xs text-gray-400">No past surgeries recorded.</p>
+                            ) : (
+                                <ul className="space-y-2 text-xs">
+                                    {medicalHistory?.pastSurgeries?.map((s, i) => (
+                                        <li key={i} className="p-2.5 rounded-xl bg-gray-50 dark:bg-slate-800/60 border border-gray-100 dark:border-slate-700/60">
+                                            <span className="font-bold text-gray-900 dark:text-white">{s.procedure}</span>
+                                            <p className="text-gray-500 mt-0.5">{s.hospital} • {s.date}</p>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
+                        </div>
+
+                        {/* Consultation Note */}
+                        <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-sm space-y-3">
+                            <h4 className="font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                                <FileText className="text-emerald-500" size={18} /> Add Consultation Observation
+                            </h4>
+                            <form onSubmit={handleSaveClinicalNote} className="space-y-3">
+                                <textarea
+                                    rows="3"
+                                    value={clinicalNoteText}
+                                    onChange={(e) => setClinicalNoteText(e.target.value)}
+                                    placeholder="Add clinical observation, recovery instructions, or precaution notes..."
+                                    className="w-full p-3 rounded-xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800 text-xs resize-none"
+                                />
+                                <button
+                                    type="submit"
+                                    disabled={savingNote}
+                                    className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-md transition-all"
+                                >
+                                    {savingNote ? 'Saving...' : 'Append to Patient Clinical History'}
+                                </button>
+                            </form>
+                            {medicalHistory?.clinicalNotes?.length > 0 && (
+                                <div className="pt-3 border-t border-gray-100 dark:border-slate-800 space-y-2 max-h-48 overflow-y-auto">
+                                    {medicalHistory.clinicalNotes.map((cn, idx) => (
+                                        <div key={idx} className="p-2.5 rounded-xl bg-gray-50 dark:bg-slate-800/60 text-xs">
+                                            <div className="flex items-center justify-between text-[11px] text-indigo-600 dark:text-cyan-400 font-bold">
+                                                <span>{cn.doctorName} ({cn.doctorDepartment})</span>
+                                                <span className="text-gray-400 font-normal">{new Date(cn.date).toLocaleDateString()}</span>
+                                            </div>
+                                            <p className="text-gray-700 dark:text-gray-300 mt-1">{cn.note}</p>
+                                        </div>
+                                    ))}
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                </div>
+            )}
+
+            {/* TAB: Care Plan or Updates */}
+            {activeWorkspaceTab !== 'history' && (
+                <>
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
                 {/* Left Col: Info */}
                 <div className="space-y-6">
                     <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-slate-800">
@@ -365,8 +735,8 @@ const PatientWorkspace = () => {
                             if (!window.confirm("Are you sure you want to clear the patient's progress? This will reset all task completions.")) return;
                             try {
                                 const token = localStorage.getItem('token');
-                                await axios.put(`http://localhost:5000/api/doctors/connection/${id}/reset-progress`, {}, { headers: { 'x-auth-token': token } });
-                                const tasksRes = await axios.get(`http://localhost:5000/api/doctors/connection/${id}/tasks`, { headers: { 'x-auth-token': token } });
+                                await axios.put(`http://localhost:5001/api/doctors/connection/${id}/reset-progress`, {}, { headers: { 'x-auth-token': token } });
+                                const tasksRes = await axios.get(`http://localhost:5001/api/doctors/connection/${id}/tasks`, { headers: { 'x-auth-token': token } });
                                 // Manual tasks don't have a specific reset progress endpoint yet, but usually statuses are reset. 
                                 // For now we just reset video tasks as per previous logic, or we can just fetch to refresh.
                                 // Ideally manual tasks should also be reset. 
@@ -489,9 +859,9 @@ const PatientWorkspace = () => {
                                     if (!window.confirm("Are you sure you want to clear all updates logs and files?")) return;
                                     try {
                                         const token = localStorage.getItem('token');
-                                        await axios.delete(`http://localhost:5000/api/doctors/connection/${id}/updates`, { headers: { 'x-auth-token': token } });
+                                        await axios.delete(`http://localhost:5001/api/doctors/connection/${id}/updates`, { headers: { 'x-auth-token': token } });
                                         // Refresh updates
-                                        const updatesRes = await axios.get(`http://localhost:5000/api/doctors/patient-updates/${id}`, { headers: { 'x-auth-token': token } });
+                                        const updatesRes = await axios.get(`http://localhost:5001/api/doctors/patient-updates/${id}`, { headers: { 'x-auth-token': token } });
                                         setUpdates(updatesRes.data);
                                         alert("Updates cleared successfully.");
                                     } catch (err) { console.error("Clear updates failed", err); alert("Failed to clear updates."); }
@@ -504,7 +874,7 @@ const PatientWorkspace = () => {
                             ) : (
                                 <div className="flex flex-wrap gap-2">
                                     {updates.flatMap(u => u.files || []).map((file, idx) => (
-                                        <a key={idx} href={`http://localhost:5000${file.path}`} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-3 py-2 bg-indigo-50 dark:bg-slate-800 border border-indigo-100 dark:border-slate-700 rounded-lg text-sm text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 transition-colors">
+                                        <a key={idx} href={`http://localhost:5001${file.path}`} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-3 py-2 bg-indigo-50 dark:bg-slate-800 border border-indigo-100 dark:border-slate-700 rounded-lg text-sm text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 transition-colors">
                                             {file.mimeType && file.mimeType.includes('image') ? <Plus size={14} /> : <FileText size={14} />}
                                             <span className="truncate max-w-[150px]">{file.originalName}</span>
                                             <Download size={12} className="opacity-50" />
@@ -516,6 +886,8 @@ const PatientWorkspace = () => {
                     </div>
                 </div>
             </div>
+            </>
+            )}
         </div>
     );
 };

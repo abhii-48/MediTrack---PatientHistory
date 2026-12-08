@@ -1,63 +1,71 @@
 import { motion } from 'framer-motion';
-import { CalendarCheck, UserCheck, TrendingUp, Clock } from 'lucide-react';
+import { CalendarCheck, UserCheck, TrendingUp, HeartPulse, ShieldAlert, Users, Stethoscope, Sparkles } from 'lucide-react';
 
 const features = [
     {
-        name: 'Smart Scheduling',
-        description: 'Keep your rehabilitation on track with intelligent task scheduling and daily reminders that adapt to your progress.',
+        name: 'Patient Medical Passport',
+        description: 'Complete digital health profile storing allergies, chronic illnesses, active prescriptions, surgical history, and emergency contacts.',
+        icon: ShieldAlert,
+        color: 'text-rose-500',
+        bg: 'bg-rose-50 dark:bg-rose-950/40'
+    },
+    {
+        name: 'Multi-Department Doctors',
+        description: 'Connect concurrently with specialists across Cardiology, Neurology, Orthopedics, Pulmonology, and Sports Medicine with zero record fragmentation.',
+        icon: Users,
+        color: 'text-indigo-600 dark:text-cyan-400',
+        bg: 'bg-indigo-50 dark:bg-indigo-950/40'
+    },
+    {
+        name: 'Vitals & Biometric Tracking',
+        description: 'Monitor daily blood pressure, heart rate, oxygen saturation, blood sugar, and body temperature with automated baseline anomaly detection.',
+        icon: HeartPulse,
+        color: 'text-cyan-500',
+        bg: 'bg-cyan-50 dark:bg-cyan-950/40'
+    },
+    {
+        name: 'Adaptive Rehabilitation Tasks',
+        description: 'Physicians prescribe targeted physical therapy videos, custom medication schedules, and daily routines with automated interval reset timers.',
         icon: CalendarCheck,
-    },
-    {
-        name: 'Doctor Connection',
-        description: 'Seamlessly share your progress with your medical team. Get adjustments to your plan in real-time without office visits.',
-        icon: UserCheck,
-    },
-    {
-        name: 'Visual Progress',
-        description: 'See your improvement over time with beautiful, easy-to-understand charts and recovery milestones.',
-        icon: TrendingUp,
-    },
-    {
-        name: '24/7 Monitoring',
-        description: 'Log vitals and symptoms anytime. Our system alerts you and your doctor if anything looks off.',
-        icon: Clock,
+        color: 'text-emerald-500',
+        bg: 'bg-emerald-50 dark:bg-emerald-950/40'
     },
 ];
 
 const About = () => {
     return (
-        <div id="about" className="py-24 bg-slate-50 dark:bg-slate-900/50 relative overflow-hidden transition-colors duration-300">
+        <div id="about" className="py-24 bg-slate-50 dark:bg-slate-900/60 relative overflow-hidden transition-colors duration-300">
             <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-                <div className="text-center max-w-2xl mx-auto mb-16">
+                <div className="text-center max-w-3xl mx-auto mb-16">
+                    <motion.div
+                        initial={{ opacity: 0, y: 15 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-cyan-300 text-xs font-bold uppercase tracking-wider mb-3"
+                    >
+                        <Sparkles size={14} /> Why Choose MediTrack?
+                    </motion.div>
                     <motion.h2
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="text-base font-semibold leading-7 text-indigo-600 dark:text-indigo-400 uppercase tracking-wide"
+                        transition={{ delay: 0.1 }}
+                        className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white"
                     >
-                        Why Choose RehabTracer?
+                        Everything You Need for Connected Clinical Recovery
                     </motion.h2>
                     <motion.p
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        transition={{ delay: 0.1 }}
-                        className="mt-2 text-3xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-4xl"
-                    >
-                        Everything you need to recover faster
-                    </motion.p>
-                    <motion.p
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
                         transition={{ delay: 0.2 }}
-                        className="mt-6 text-lg leading-8 text-slate-600 dark:text-slate-400"
+                        className="mt-4 text-base sm:text-lg text-slate-600 dark:text-slate-400 leading-relaxed"
                     >
-                        RehabTracer bridges the gap between clinical visits and daily life, ensuring you stay motivated and your doctor stays informed.
+                        MediTrack unifies the doctor-patient relationship into a cohesive, real-time ecosystem. From critical allergies and medication tracking to interactive physical rehabilitation routines.
                     </motion.p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     {features.map((feature, idx) => (
                         <motion.div
                             key={feature.name}
@@ -65,18 +73,20 @@ const About = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: idx * 0.1 }}
-                            whileHover={{ scale: 1.05 }}
-                            className="relative p-8 bg-white dark:bg-slate-800 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 hover:shadow-xl transition-all duration-300 group"
+                            whileHover={{ y: -6 }}
+                            className="relative p-7 bg-white dark:bg-slate-800 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700/80 hover:shadow-xl transition-all duration-300 group flex flex-col justify-between"
                         >
-                            <div className="inline-flex items-center justify-center p-3 bg-indigo-50 dark:bg-indigo-900/30 rounded-xl text-indigo-600 dark:text-indigo-400 mb-5 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-                                <feature.icon size={24} />
+                            <div>
+                                <div className={`inline-flex items-center justify-center p-3.5 ${feature.bg} ${feature.color} rounded-2xl mb-5 transition-transform group-hover:scale-110`}>
+                                    <feature.icon size={24} />
+                                </div>
+                                <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-2">
+                                    {feature.name}
+                                </h3>
+                                <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">
+                                    {feature.description}
+                                </p>
                             </div>
-                            <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3">
-                                {feature.name}
-                            </h3>
-                            <p className="text-slate-500 dark:text-slate-400 leading-relaxed">
-                                {feature.description}
-                            </p>
                         </motion.div>
                     ))}
                 </div>

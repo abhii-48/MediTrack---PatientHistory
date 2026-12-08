@@ -5,6 +5,7 @@ import Connection from '../models/Connection.js';
 import Notification from '../models/Notification.js';
 import PatientUpdate from '../models/PatientUpdate.js';
 import AssignedTask from '../models/AssignedTask.js';
+import MedicalHistory from '../models/MedicalHistory.js';
 import auth from '../middleware/auth.js';
 
 const router = express.Router();
@@ -12,16 +13,29 @@ const router = express.Router();
 // @route   GET /api/doctors/search
 router.get('/search', auth, async (req, res) => {
     try {
-        const { domain } = req.query;
-        console.log(`Debug Search: User ${req.user.id} searching for domain: ${domain}`);
+        const { domain, q } = req.query;
+        console.log(`Debug Search: User ${req.user.id} searching for domain: ${domain}, query: ${q}`);
 
         let query = { role: 'doctor' };
 
-        if (domain) {
+        if (domain && domain !== 'All') {
             query.domain = domain;
         }
 
-        const doctors = await User.find(query).select('-password');
+        if (q && q.trim()) {
+            const regex = new RegExp(q.trim(), 'i');
+            query.$or = [
+                { firstName: regex },
+                { lastName: regex },
+                { domain: regex },
+                { about: regex }
+            ];
+        }
+
+        const doctors = await User.find(query)
+            .select('-password')
+            .sort({ createdAt: -1 });
+
         console.log(`Debug Search: Found ${doctors.length} doctors.`);
         res.json(doctors);
     } catch (err) {
@@ -33,7 +47,7 @@ router.get('/search', auth, async (req, res) => {
 // @route   POST /api/doctors/connect
 router.post('/connect', auth, async (req, res) => {
     console.log("Received connection request:", req.body);
-    const { patientId, doctorId, problem, message } = req.body;
+    const { patientId, doctorId, problem, message, sharedDocumentIds } = req.body;
 
     try {
         if (!patientId || !doctorId) {
@@ -50,14 +64,46 @@ router.post('/connect', auth, async (req, res) => {
             return res.status(400).json({ msg: 'Request already pending' });
         }
 
+        const docIds = Array.isArray(sharedDocumentIds) ? sharedDocumentIds.map(String) : [];
+
         const newConnection = new Connection({
             patientId,
             doctorId,
             problem,
-            message
+            message,
+            sharedDocumentIds: docIds
         });
 
         await newConnection.save();
+
+        // Grant selected medical documents access to this specific appointed doctor
+        if (docIds.length > 0) {
+            const history = await MedicalHistory.findOne({
+                $or: [
+                    { patientId: String(patientId) },
+                    { patientId: String(req.user.id) }
+                ]
+            });
+
+            if (history && Array.isArray(history.documents)) {
+                let updated = false;
+                history.documents.forEach(doc => {
+                    if (docIds.includes(doc._id.toString())) {
+                        if (!Array.isArray(doc.sharedWithDoctors)) {
+                            doc.sharedWithDoctors = [];
+                        }
+                        if (!doc.sharedWithDoctors.includes(String(doctorId))) {
+                            doc.sharedWithDoctors.push(String(doctorId));
+                            updated = true;
+                        }
+                    }
+                });
+                if (updated) {
+                    await history.save();
+                }
+            }
+        }
+
         res.json(newConnection);
     } catch (err) {
         console.error("Connect Error:", err.message);
@@ -202,12 +248,15 @@ router.get('/active-doctors', auth, async (req, res) => {
 
         // Enrich with doctor details
         const enriched = await Promise.all(connections.map(async (conn) => {
-            const doctor = await User.findById(conn.doctorId).select('firstName lastName domain doctorId');
+            let doctor = null;
+            if (mongoose.Types.ObjectId.isValid(conn.doctorId)) {
+                doctor = await User.findById(conn.doctorId).select('firstName lastName domain doctorId');
+            }
             return {
                 connectionId: conn._id,
-                doctor: doctor || { firstName: 'Unknown', lastName: 'Doctor' },
+                doctor: doctor || { firstName: 'Assigned', lastName: 'Specialist', domain: conn.problem },
                 problem: conn.problem,
-                status: conn.status // Add status
+                status: conn.status
             };
         }));
 
@@ -599,6 +648,200 @@ router.get('/history', auth, async (req, res) => {
         res.json(enriched);
     } catch (err) {
         console.error(err.message);
+        res.status(500).send('Server Error');
+    }
+});
+
+// @route   GET /api/doctors/doctor-history
+// @desc    Get past/ended connections for doctor
+router.get('/doctor-history', auth, async (req, res) => {
+    try {
+        const connections = await Connection.find({
+            doctorId: String(req.user.id),
+            status: { $in: ['declined', 'completed', 'archived'] }
+        }).sort({ updatedAt: -1 });
+
+        const enriched = await Promise.all(connections.map(async (conn) => {
+            const patient = await User.findOne({
+                $or: [
+                    { patientId: conn.patientId },
+                    { _id: (mongoose.Types.ObjectId.isValid(conn.patientId) ? conn.patientId : null) }
+                ]
+            }).select('firstName lastName email patientId');
+
+            return {
+                connectionId: conn._id,
+                patient: patient || { firstName: 'Unknown', lastName: 'Patient' },
+                problem: conn.problem,
+                status: conn.status,
+                updatedAt: conn.updatedAt
+            };
+        }));
+
+        res.json(enriched);
+    } catch (err) {
+        console.error(err.message);
+        res.status(500).send('Server Error');
+    }
+});
+
+// @route   GET /api/doctors/patient-medical-history/:patientId
+// @desc    Doctor fetches a patient's full medical & clinical history (with per-doctor document access filtering)
+router.get('/patient-medical-history/:patientId', auth, async (req, res) => {
+    try {
+        const { patientId } = req.params;
+
+        // Verify patient existence
+        const patient = await User.findOne({
+            $or: [
+                { _id: (mongoose.Types.ObjectId.isValid(patientId) ? patientId : null) },
+                { patientId: patientId }
+            ]
+        }).select('-password');
+
+        if (!patient) {
+            return res.status(404).json({ msg: 'Patient profile not found' });
+        }
+
+        const requestingDoctor = await User.findById(req.user.id).select('doctorId');
+        const doctorIdentifiers = new Set([String(req.user.id)]);
+        if (requestingDoctor?.doctorId) doctorIdentifiers.add(String(requestingDoctor.doctorId));
+
+        // Find connections between this patient and requesting doctor for sharedDocumentIds
+        const connections = await Connection.find({
+            patientId: { $in: [patient._id.toString(), patient.patientId].filter(Boolean) },
+            doctorId: { $in: Array.from(doctorIdentifiers) }
+        });
+        const connectionSharedDocIds = new Set(
+            connections.flatMap(c => Array.isArray(c.sharedDocumentIds) ? c.sharedDocumentIds.map(String) : [])
+        );
+
+        // Find medical history
+        let history = await MedicalHistory.findOne({
+            $or: [
+                { patientId: patient._id.toString() },
+                { patientId: patient.patientId }
+            ]
+        });
+
+        if (!history) {
+            // Provide initialized empty profile so UI renders cleanly
+            history = {
+                patientId: patient._id.toString(),
+                bloodGroup: 'Not Specified',
+                allergies: [],
+                chronicConditions: [],
+                currentMedications: [],
+                pastSurgeries: [],
+                vitalsHistory: [],
+                documents: [],
+                clinicalNotes: [],
+                emergencyContact: { name: '', relationship: '', phone: '' },
+                lifestyle: { smokingStatus: 'Unknown', alcoholConsumption: 'Unknown', activityLevel: 'Unknown', dietaryPreferences: 'Standard' }
+            };
+        } else {
+            const historyObj = history.toObject();
+            historyObj.documents = (historyObj.documents || []).filter(doc => {
+                if (doc.shareWithAllConnected) return true;
+                const sharedList = Array.isArray(doc.sharedWithDoctors) ? doc.sharedWithDoctors.map(String) : [];
+                if (sharedList.some(id => doctorIdentifiers.has(id))) return true;
+                if (doc._id && connectionSharedDocIds.has(doc._id.toString())) return true;
+                return false;
+            });
+            history = historyObj;
+        }
+
+        res.json({
+            patient,
+            history
+        });
+    } catch (err) {
+        console.error('Error fetching patient medical history:', err.message);
+        res.status(500).send('Server Error');
+    }
+});
+
+// @route   POST /api/doctors/patient-medical-history/:patientId/suggest-medication
+// @desc    Doctor prescribes or suggests medication based on patient history & uploaded documents
+router.post('/patient-medical-history/:patientId/suggest-medication', auth, async (req, res) => {
+    try {
+        const { patientId } = req.params;
+        const { name, dosage, frequency, instructions, patientMongoId } = req.body;
+
+        if (!name || !name.trim()) {
+            return res.status(400).json({ msg: 'Medication name is required' });
+        }
+
+        const doctor = await User.findById(req.user.id);
+        const prescribedBy = doctor ? `Dr. ${doctor.firstName} ${doctor.lastName} (${doctor.domain || 'Specialist'})` : 'Attending Specialist';
+
+        let history = await MedicalHistory.findOne({
+            $or: [
+                { patientId: patientId },
+                { patientId: patientMongoId }
+            ]
+        });
+
+        if (!history) {
+            history = new MedicalHistory({ patientId: patientMongoId || patientId });
+        }
+
+        history.currentMedications.unshift({
+            name: name.trim(),
+            dosage: dosage || 'As directed',
+            frequency: frequency || 'Daily',
+            prescribedBy,
+            startDate: new Date().toISOString().split('T')[0],
+            instructions: instructions || '',
+            active: true,
+            dailyLogs: []
+        });
+
+        await history.save();
+        res.json(history);
+    } catch (err) {
+        console.error('Error suggesting medication:', err.message);
+        res.status(500).send('Server Error');
+    }
+});
+
+// @route   POST /api/doctors/patient-medical-history/:patientId/clinical-note
+// @desc    Doctor appends a clinical consultation note to patient history
+router.post('/patient-medical-history/:patientId/clinical-note', auth, async (req, res) => {
+    try {
+        const { patientId } = req.params;
+        const { note } = req.body;
+
+        if (!note || !note.trim()) {
+            return res.status(400).json({ msg: 'Note text is required' });
+        }
+
+        const doctor = await User.findById(req.user.id);
+        const doctorName = doctor ? `Dr. ${doctor.firstName} ${doctor.lastName}` : 'Attending Specialist';
+        const doctorDepartment = doctor ? (doctor.domain || 'Specialist') : 'General';
+
+        let history = await MedicalHistory.findOne({
+            $or: [
+                { patientId: patientId },
+                { patientId: req.body.patientMongoId }
+            ]
+        });
+
+        if (!history) {
+            history = new MedicalHistory({ patientId });
+        }
+
+        history.clinicalNotes.unshift({
+            doctorName,
+            doctorDepartment,
+            date: new Date(),
+            note: note.trim()
+        });
+
+        await history.save();
+        res.json(history);
+    } catch (err) {
+        console.error('Error saving clinical note:', err.message);
         res.status(500).send('Server Error');
     }
 });

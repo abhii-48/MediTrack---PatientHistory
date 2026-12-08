@@ -1,3 +1,4 @@
+import mongoose from 'mongoose';
 import User from '../models/User.js';
 import generateToken from '../utils/generateToken.js';
 import bcrypt from 'bcryptjs';
@@ -8,10 +9,33 @@ import bcrypt from 'bcryptjs';
 const registerUser = async (req, res) => {
     try {
         const { firstName, lastName, email, password, role, patientId, doctorId, domain } = req.body;
+        const normalizedEmail = email ? email.trim().toLowerCase() : '';
 
-        const userExists = await User.findOne({ email });
+        if (!firstName || !lastName || !normalizedEmail || !password || !role) {
+            return res.status(400).json({ message: 'Please fill in all required fields.', msg: 'Please fill in all required fields.' });
+        }
+
+        const userExists = await User.findOne({ email: normalizedEmail });
         if (userExists) {
-            return res.status(400).json({ message: 'User already exists' });
+            return res.status(400).json({ message: 'User already exists', msg: 'User already exists' });
+        }
+
+        // Auto-generate or sanitize patientId / doctorId
+        let finalPatientId = undefined;
+        let finalDoctorId = undefined;
+
+        if (role === 'patient') {
+            if (patientId && patientId.trim() !== '') {
+                finalPatientId = patientId.trim();
+            } else {
+                finalPatientId = `MT-P-${Math.floor(100000 + Math.random() * 900000)}`;
+            }
+        } else if (role === 'doctor') {
+            if (doctorId && doctorId.trim() !== '') {
+                finalDoctorId = doctorId.trim();
+            } else {
+                finalDoctorId = `MT-D-${Math.floor(100000 + Math.random() * 900000)}`;
+            }
         }
 
         // Hash password
@@ -21,11 +45,11 @@ const registerUser = async (req, res) => {
         const user = await User.create({
             firstName,
             lastName,
-            email,
+            email: normalizedEmail,
             password: hashedPassword,
             role,
-            patientId: role === 'patient' ? patientId : undefined,
-            doctorId: role === 'doctor' ? doctorId : undefined,
+            patientId: finalPatientId,
+            doctorId: finalDoctorId,
             domain: role === 'doctor' ? domain : undefined,
         });
 
@@ -48,11 +72,16 @@ const registerUser = async (req, res) => {
                 }
             });
         } else {
-            res.status(400).json({ message: 'Invalid user data' });
+            res.status(400).json({ message: 'Invalid user data', msg: 'Invalid user data' });
         }
     } catch (error) {
         console.error("Register Error:", error);
-        res.status(500).json({ message: 'Server Error' });
+        if (error.code === 11000) {
+            const field = Object.keys(error.keyPattern || {})[0] || 'field';
+            const msg = `User with this ${field} already exists.`;
+            return res.status(400).json({ message: msg, msg: msg });
+        }
+        res.status(500).json({ message: 'Server Error during registration', msg: 'Server Error during registration' });
     }
 };
 

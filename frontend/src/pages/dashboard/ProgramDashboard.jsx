@@ -46,9 +46,9 @@ const ProgramDashboard = () => {
 
                 // Parallel fetch
                 const [progRes, tasksRes, manualRes] = await Promise.all([
-                    axios.get(`http://localhost:5000/api/doctors/connection/${id}`, { headers }),
-                    axios.get(`http://localhost:5000/api/patient/tasks/${id}`, { headers }),
-                    axios.get(`http://localhost:5000/api/patient/manual-tasks/${id}`, { headers })
+                    axios.get(`http://localhost:5001/api/doctors/connection/${id}`, { headers }),
+                    axios.get(`http://localhost:5001/api/patient/tasks/${id}`, { headers }),
+                    axios.get(`http://localhost:5001/api/patient/manual-tasks/${id}`, { headers })
                 ]);
 
                 setProgram(progRes.data);
@@ -80,7 +80,7 @@ const ProgramDashboard = () => {
             formData.append('painLevel', painLevel);
 
             const token = localStorage.getItem('token');
-            await axios.post('http://localhost:5000/api/patient/update', formData, {
+            await axios.post('http://localhost:5001/api/patient/update', formData, {
                 headers: {
                     'x-auth-token': token
                 }
@@ -105,7 +105,7 @@ const ProgramDashboard = () => {
             files.forEach(f => formData.append('files', f));
 
             const token = localStorage.getItem('token');
-            await axios.post('http://localhost:5000/api/patient/update', formData, {
+            await axios.post('http://localhost:5001/api/patient/update', formData, {
                 headers: {
                     'x-auth-token': token
                 }
@@ -129,7 +129,7 @@ const ProgramDashboard = () => {
     const handleTaskComplete = async (taskId) => {
         try {
             const token = localStorage.getItem('token');
-            await axios.put(`http://localhost:5000/api/patient/task/${taskId}/complete`, {}, {
+            await axios.put(`http://localhost:5001/api/patient/task/${taskId}/complete`, {}, {
                 headers: { 'x-auth-token': token }
             });
             // Optimistic update
@@ -142,7 +142,7 @@ const ProgramDashboard = () => {
     const handleManualTaskComplete = async (taskId) => {
         try {
             const token = localStorage.getItem('token');
-            await axios.put(`http://localhost:5000/api/patient/manual-tasks/${taskId}/complete`, {}, {
+            await axios.put(`http://localhost:5001/api/patient/manual-tasks/${taskId}/complete`, {}, {
                 headers: { 'x-auth-token': token }
             });
             // Optimistic update
@@ -216,8 +216,8 @@ const ProgramDashboard = () => {
                         <ChevronLeft />
                     </button>
                     <div>
-                        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Rehab Program</h1>
-                        <p className="text-gray-500 text-sm">Tracking recovery under Dr. {program.doctor.lastName}</p>
+                        <h1 className="text-2xl font-bold text-gray-900 dark:text-white">Care Program</h1>
+                        <p className="text-gray-500 text-sm">{program.doctor?.domain || 'Specialist'} Recovery under Dr. {program.doctor?.lastName}</p>
                     </div>
                 </div>
             </div>
@@ -335,7 +335,7 @@ const ProgramDashboard = () => {
                                 if (!window.confirm("Notify doctor about your progress?")) return;
                                 try {
                                     const token = localStorage.getItem('token');
-                                    await axios.post('http://localhost:5000/api/patient/notify-tasks', { connectionId: id }, {
+                                    await axios.post('http://localhost:5001/api/patient/notify-tasks', { connectionId: id }, {
                                         headers: { 'x-auth-token': token }
                                     });
                                     alert("Doctor notified of your progress!");

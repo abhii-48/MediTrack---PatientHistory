@@ -8,6 +8,7 @@ import Contact from './Contact';
 import DashboardLayout from './components/dashboard/DashboardLayout';
 import MyRecovery from './components/dashboard/patient/MyRecovery';
 import History from './components/dashboard/patient/History';
+import FindDoctor from './components/dashboard/patient/FindDoctor';
 import ProgramDashboard from './pages/dashboard/ProgramDashboard';
 import DoctorDashboardLayout from './components/dashboard/DoctorDashboardLayout';
 import DoctorHome from './pages/dashboard/doctor/DoctorHome';
@@ -33,6 +34,7 @@ function App() {
             <Route path="/dashboard/patient" element={<DashboardLayout />}>
               <Route index element={<MyRecovery />} />
               <Route path="history" element={<History />} />
+              <Route path="specialists" element={<FindDoctor />} />
               <Route path="program/:id" element={<ProgramDashboard />} />
               <Route path="settings" element={<PatientSettings />} />
             </Route>

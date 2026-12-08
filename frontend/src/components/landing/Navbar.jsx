@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Link as ScrollLink } from 'react-scroll';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Activity, Sun, Moon } from 'lucide-react';
+import { Menu, X, Activity, Sun, Moon, ArrowRight, Stethoscope } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 
 const Navbar = () => {
@@ -22,27 +22,29 @@ const Navbar = () => {
 
     const navLinks = [
         { name: 'Home', to: 'home', type: 'scroll' },
+        { name: 'About Us', to: 'about-us', type: 'scroll' },
+        { name: 'Departments', to: 'departments', type: 'scroll' },
         { name: 'Features', to: 'about', type: 'scroll' },
         { name: 'How It Works', to: 'how-it-works', type: 'scroll' },
-        { name: 'Testimonials', to: 'testimonials', type: 'scroll' },
         { name: 'Contact', to: '/contact', type: 'router' },
     ];
 
     return (
         <nav
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled || !isHomePage
-                ? 'bg-white/80 dark:bg-gray-900/80 backdrop-blur-md shadow-lg py-3'
-                : 'bg-transparent py-5'
-                }`}
+            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+                isScrolled || !isHomePage
+                    ? 'bg-white/85 dark:bg-slate-900/85 backdrop-blur-md shadow-sm border-b border-gray-100 dark:border-slate-800 py-3'
+                    : 'bg-transparent py-5'
+            }`}
         >
             <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
                 {/* Logo */}
-                <Link to="/" className="flex items-center gap-2 group">
-                    <div className="bg-indigo-600 p-2 rounded-lg text-white group-hover:bg-indigo-700 transition-colors">
-                        <Activity size={24} />
+                <Link to="/" className="flex items-center gap-2.5 group">
+                    <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-700 to-cyan-500 text-white flex items-center justify-center shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+                        <Activity size={22} className="stroke-[2.5]" />
                     </div>
-                    <span className={`text-2xl font-bold tracking-tight ${isScrolled || !isHomePage ? 'text-gray-900 dark:text-white' : 'text-gray-900 dark:text-white'}`}>
-                        Rehab<span className="text-indigo-600">Tracer</span>
+                    <span className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                        Medi<span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-cyan-500 dark:from-indigo-400 dark:to-cyan-400">Track</span>
                     </span>
                 </Link>
 
@@ -58,10 +60,10 @@ const Navbar = () => {
                                         smooth={true}
                                         duration={500}
                                         offset={-80}
-                                        className="cursor-pointer font-medium text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors relative group"
+                                        className="cursor-pointer font-bold text-sm text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors relative group"
                                     >
                                         {link.name}
-                                        <span className="absolute inset-x-0 bottom-0 h-0.5 bg-indigo-600 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
+                                        <span className="absolute inset-x-0 -bottom-1 h-0.5 bg-gradient-to-r from-indigo-600 to-cyan-400 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left rounded-full" />
                                     </ScrollLink>
                                 );
                             } else {
@@ -69,7 +71,7 @@ const Navbar = () => {
                                     <Link
                                         key={link.name}
                                         to="/"
-                                        className="font-medium text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                                        className="font-bold text-sm text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors"
                                     >
                                         {link.name}
                                     </Link>
@@ -80,7 +82,7 @@ const Navbar = () => {
                                 <Link
                                     key={link.name}
                                     to={link.to}
-                                    className="font-medium text-gray-600 dark:text-gray-300 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors"
+                                    className="font-bold text-sm text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors"
                                 >
                                     {link.name}
                                 </Link>
@@ -91,23 +93,31 @@ const Navbar = () => {
                     {/* Theme Toggle */}
                     <button
                         onClick={toggleTheme}
-                        className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-300 transition-colors"
+                        className="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors"
                         title="Toggle Theme"
                     >
-                        {isDark ? <Sun size={20} /> : <Moon size={20} />}
+                        {isDark ? <Sun size={19} /> : <Moon size={19} />}
                     </button>
 
-                    <Link
-                        to="/login"
-                        className="px-6 py-2.5 rounded-full bg-indigo-600 text-white font-medium hover:bg-indigo-700 transition-all shadow-lg hover:shadow-indigo-500/30 transform hover:-translate-y-0.5"
-                    >
-                        Get Started
-                    </Link>
+                    <div className="flex items-center gap-3">
+                        <Link
+                            to="/login"
+                            className="px-4 py-2 text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors"
+                        >
+                            Log In
+                        </Link>
+                        <Link
+                            to="/register"
+                            className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-indigo-700 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 transition-all transform hover:-translate-y-0.5"
+                        >
+                            Get Started
+                        </Link>
+                    </div>
                 </div>
 
                 {/* Mobile Menu Button */}
                 <button
-                    className="md:hidden p-2 text-gray-600 dark:text-gray-300"
+                    className="md:hidden p-2 text-slate-600 dark:text-slate-300 rounded-xl hover:bg-gray-100 dark:hover:bg-slate-800"
                     onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 >
                     {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
@@ -121,68 +131,46 @@ const Navbar = () => {
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: 'auto' }}
                         exit={{ opacity: 0, height: 0 }}
-                        className="md:hidden bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 overflow-hidden"
+                        className="md:hidden bg-white dark:bg-slate-900 border-t border-gray-100 dark:border-slate-800 shadow-xl overflow-hidden"
                     >
-                        <div className="px-6 py-4 flex flex-col gap-4">
-                            {navLinks.map((link) => {
-                                if (link.type === 'scroll') {
-                                    if (isHomePage) {
-                                        return (
-                                            <ScrollLink
-                                                key={link.name}
-                                                to={link.to}
-                                                smooth={true}
-                                                duration={500}
-                                                offset={-80}
-                                                onClick={() => setMobileMenuOpen(false)}
-                                                className="font-medium text-gray-600 dark:text-gray-300 py-2 hover:text-indigo-600 dark:hover:text-indigo-400 cursor-pointer"
-                                            >
-                                                {link.name}
-                                            </ScrollLink>
-                                        );
-                                    } else {
-                                        return (
-                                            <Link
-                                                key={link.name}
-                                                to="/"
-                                                onClick={() => setMobileMenuOpen(false)}
-                                                className="font-medium text-gray-600 dark:text-gray-300 py-2 hover:text-indigo-600 dark:hover:text-indigo-400"
-                                            >
-                                                {link.name}
-                                            </Link>
-                                        );
-                                    }
-                                } else {
-                                    return (
-                                        <Link
-                                            key={link.name}
-                                            to={link.to}
-                                            onClick={() => setMobileMenuOpen(false)}
-                                            className="font-medium text-gray-600 dark:text-gray-300 py-2 hover:text-indigo-600 dark:hover:text-indigo-400"
-                                        >
-                                            {link.name}
-                                        </Link>
-                                    );
-                                }
-                            })}
+                        <div className="px-6 py-5 flex flex-col gap-3">
+                            {navLinks.map((link) => (
+                                <Link
+                                    key={link.name}
+                                    to={link.type === 'router' ? link.to : '/'}
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className="font-bold text-sm text-slate-700 dark:text-slate-200 py-2 hover:text-indigo-600"
+                                >
+                                    {link.name}
+                                </Link>
+                            ))}
 
-                            <div className="flex items-center justify-between py-2 text-gray-600 dark:text-gray-300">
-                                <span className="font-medium">Dark Mode</span>
+                            <div className="flex items-center justify-between py-2 text-slate-600 dark:text-slate-300 border-t border-gray-100 dark:border-slate-800 mt-2 pt-3">
+                                <span className="font-bold text-sm">Theme</span>
                                 <button
                                     onClick={toggleTheme}
-                                    className="p-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                                    className="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
                                 >
                                     {isDark ? <Sun size={20} /> : <Moon size={20} />}
                                 </button>
                             </div>
 
-                            <Link
-                                to="/login"
-                                onClick={() => setMobileMenuOpen(false)}
-                                className="w-full text-center px-6 py-3 rounded-xl bg-indigo-600 text-white font-medium hover:bg-indigo-700 shadow-md"
-                            >
-                                Get Started
-                            </Link>
+                            <div className="grid grid-cols-2 gap-2 pt-2">
+                                <Link
+                                    to="/login"
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className="text-center py-2.5 rounded-xl border border-gray-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-bold text-sm"
+                                >
+                                    Log In
+                                </Link>
+                                <Link
+                                    to="/register"
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className="text-center py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm shadow-md"
+                                >
+                                    Get Started
+                                </Link>
+                            </div>
                         </div>
                     </motion.div>
                 )}

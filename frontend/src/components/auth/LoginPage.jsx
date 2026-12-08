@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { User, Stethoscope, ArrowRight, Dna, Lock, Mail, AlertCircle, ArrowLeft } from 'lucide-react';
+import { User, Stethoscope, ArrowRight, Activity, Lock, Mail, AlertCircle, ArrowLeft } from 'lucide-react';
 
 const LoginPage = () => {
     const navigate = useNavigate();
@@ -20,9 +20,24 @@ const LoginPage = () => {
     const [error, setError] = useState('');
 
     const domains = [
-        'Physiotherapist', 'Orthopedic Specialist', 'Sports Injury Specialist',
-        'Occupational Therapist', 'Neurologist (Rehabilitation)', 'Pain Management Specialist',
-        'Rehabilitation Physician (PM&R)', 'Psychologist (Rehabilitation Support)', 'Geriatric Care Specialist'
+        'Cardiology',
+        'Neurology',
+        'Orthopedics & Joint Care',
+        'Physiotherapy & Rehabilitation',
+        'Sports Medicine & Athletics',
+        'Pulmonology & Respiratory Care',
+        'Rheumatology & Arthritis',
+        'General Medicine & Internal Care',
+        'Endocrinology & Diabetes Care',
+        'Pain Management & Palliative Care',
+        'Occupational & Ergonomic Therapy',
+        'Geriatric Care & Elder Health',
+        'Psychology & Behavioral Health',
+        'Pediatric Rehabilitation',
+        'Nutrition & Clinical Dietetics',
+        'Dermatology & Wound Care',
+        'Physiotherapist',
+        'Orthopedic Specialist'
     ];
 
     const handleChange = (e) => {
@@ -54,7 +69,7 @@ const LoginPage = () => {
                 body.domain = formData.domain;
             }
 
-            const response = await fetch('http://localhost:5000/api/auth/login', {
+            const response = await fetch('http://localhost:5001/api/auth/login', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(body)
@@ -113,15 +128,15 @@ const LoginPage = () => {
             <div className="max-w-md w-full space-y-8">
                 <div className="text-center">
                     <div className="flex justify-center mb-6">
-                        <div className="bg-indigo-600 p-3 rounded-xl text-white">
-                            <Dna size={40} />
+                        <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-600 to-cyan-500 text-white flex items-center justify-center shadow-lg shadow-indigo-500/25">
+                            <Activity size={32} className="stroke-[2.5]" />
                         </div>
                     </div>
                     <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white">
-                        Welcome Back!
+                        Welcome to MediTrack
                     </h2>
                     <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-                        Sign in to monitor your rehabilitation process.
+                        Sign in to access your multi-department health portal.
                     </p>
                 </div>
 

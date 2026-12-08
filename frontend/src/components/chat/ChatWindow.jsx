@@ -20,7 +20,7 @@ const ChatWindow = ({ connectionId, recipientName, currentUserRole, onClose }) =
         const fetchMessages = async () => {
             try {
                 const token = localStorage.getItem('token');
-                const res = await axios.get(`http://localhost:5000/api/chat/${connectionId}`, {
+                const res = await axios.get(`http://localhost:5001/api/chat/${connectionId}`, {
                     headers: { 'x-auth-token': token }
                 });
                 setMessages(res.data);

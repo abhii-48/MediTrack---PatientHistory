@@ -42,7 +42,7 @@ const io = new Server(server, {
 
 // Middleware
 app.use(cors({
-    origin: '*',
+    origin: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE'],
     allowedHeaders: ['Content-Type', 'Authorization', 'x-auth-token'],
     credentials: true
@@ -142,18 +142,29 @@ io.on('connection', (socket) => {
 
 // Database Connection
 const connectDB = async () => {
+    const primaryUri = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/meditrack';
     try {
-        await mongoose.connect(process.env.MONGO_URI);
-        console.log('MongoDB Connected Successfully');
+        await mongoose.connect(primaryUri);
+        console.log('MongoDB Connected Successfully to MediTrack DB');
     } catch (err) {
-        console.error('MongoDB Connection Failed:', err.message);
+        console.error('MongoDB Connection Failed on primary URI:', err.message);
+        const fallbackUri = 'mongodb://127.0.0.1:27017/rehabtracer';
+        if (primaryUri !== fallbackUri) {
+            console.log('Attempting fallback connection to local MongoDB...');
+            try {
+                await mongoose.connect(fallbackUri);
+                console.log('MongoDB Connected Successfully via local fallback');
+                return;
+            } catch (fallbackErr) {
+                console.error('MongoDB Fallback Connection Failed:', fallbackErr.message);
+            }
+        }
         process.exit(1);
     }
 };
 
 connectDB();
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5001;
 
-server.listen(PORT, () => console.log(`Server running on port ${PORT}`));
-// Modified to force restart 7
+server.listen(PORT, () => console.log(`MediTrack Server running on port ${PORT}`));

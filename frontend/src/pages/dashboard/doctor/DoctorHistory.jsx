@@ -12,7 +12,7 @@ const DoctorHistory = () => {
         const fetchHistory = async () => {
             try {
                 const token = localStorage.getItem('token');
-                const res = await axios.get('http://localhost:5000/api/doctors/doctor-history', {
+                const res = await axios.get('http://localhost:5001/api/doctors/doctor-history', {
                     headers: { 'x-auth-token': token }
                 });
                 setHistory(res.data);
@@ -46,7 +46,7 @@ const DoctorHistory = () => {
                 <h1 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
                     <Clock className="text-indigo-600" /> Patient History
                 </h1>
-                <p className="text-gray-500 text-sm ml-8">Past rehabilitation programs managed by you</p>
+                <p className="text-gray-500 text-sm ml-8">Past patient care & recovery programs managed by you</p>
             </div>
 
             {history.length === 0 ? (

@@ -13,7 +13,7 @@ const DoctorOverview = () => {
     const fetchRequests = async () => {
         try {
             const token = localStorage.getItem('token');
-            const res = await fetch('http://localhost:5000/api/doctors/requests', {
+            const res = await fetch('http://localhost:5001/api/doctors/requests', {
                 headers: { 'x-auth-token': token }
             });
             const data = await res.json();

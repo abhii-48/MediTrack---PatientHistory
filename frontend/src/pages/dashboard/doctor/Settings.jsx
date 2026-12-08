@@ -34,7 +34,7 @@ const DoctorSettings = () => {
     const fetchSettings = async () => {
         try {
             const token = localStorage.getItem('token');
-            const res = await axios.get('http://localhost:5000/api/auth/me', {
+            const res = await axios.get('http://localhost:5001/api/auth/me', {
                 headers: { 'x-auth-token': token }
             });
             setUser(res.data);
@@ -55,8 +55,8 @@ const DoctorSettings = () => {
         try {
             const token = localStorage.getItem('token');
             const url = payloadKey === 'availabilityStatus'
-                ? 'http://localhost:5000/api/auth/profile'
-                : 'http://localhost:5000/api/auth/settings';
+                ? 'http://localhost:5001/api/auth/profile'
+                : 'http://localhost:5001/api/auth/settings';
 
             // Construct body
             let body = {};
@@ -89,7 +89,7 @@ const DoctorSettings = () => {
 
         try {
             const token = localStorage.getItem('token');
-            await axios.delete('http://localhost:5000/api/auth/account', {
+            await axios.delete('http://localhost:5001/api/auth/account', {
                 headers: { 'x-auth-token': token }
             });
             toast.success("Account Deactivated");
@@ -117,7 +117,7 @@ const DoctorSettings = () => {
         e.preventDefault();
         try {
             const token = localStorage.getItem('token');
-            await axios.put('http://localhost:5000/api/auth/change-password', passwordForm, {
+            await axios.put('http://localhost:5001/api/auth/change-password', passwordForm, {
                 headers: { 'x-auth-token': token }
             });
             toast.success("Password Updated Successfully");

@@ -31,7 +31,7 @@ export const sendContactEmail = async (req, res) => {
             from: `"${name}" <${email}>`, // Functionally usually the auth user sends it, specifically due to SPF/DKIM, but we can set 'replyTo'
             to: 'nithintony361@gmail.com', // Fixed receiver
             replyTo: email,
-            subject: `[RehabTracer Contact] – ${subject}`,
+            subject: `[MediTrack Contact] – ${subject}`,
             text: `
 Name: ${name}
 Email: ${email}
@@ -41,7 +41,7 @@ Message:
 ${message}
             `,
             html: `
-<h3>New Contact Message via RehabTracer</h3>
+<h3>New Contact Message via MediTrack</h3>
 <p><strong>Name:</strong> ${name}</p>
 <p><strong>Email:</strong> ${email}</p>
 <p><strong>Subject:</strong> ${subject}</p>

@@ -1,40 +1,40 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Activity, ShieldCheck, HeartPulse } from 'lucide-react';
+import { ArrowRight, Activity, ShieldCheck, HeartPulse, Stethoscope, Sparkles, Brain, Bone, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const Hero = () => {
     return (
-        <div id="home" className="relative pt-24 pb-12 lg:pt-32 overflow-hidden bg-white dark:bg-slate-900 transition-colors duration-300">
-            {/* Background Blobs */}
-            <div className="absolute top-0 right-0 -translate-y-1/4 translate-x-1/4 w-[500px] h-[500px] bg-purple-200/50 dark:bg-indigo-900/30 rounded-full blur-3xl opacity-50 animate-blob" />
-            <div className="absolute top-0 left-0 -translate-y-1/4 -translate-x-1/4 w-[500px] h-[500px] bg-indigo-200/50 dark:bg-purple-900/30 rounded-full blur-3xl opacity-50 animate-blob animation-delay-2000" />
+        <div id="home" className="relative pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden bg-white dark:bg-slate-900 transition-colors duration-300">
+            {/* Ambient Background Glows */}
+            <div className="absolute top-0 right-0 -translate-y-1/4 translate-x-1/4 w-[600px] h-[600px] bg-cyan-400/20 dark:bg-cyan-900/20 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute top-1/3 left-0 -translate-y-1/4 -translate-x-1/4 w-[600px] h-[600px] bg-indigo-500/20 dark:bg-indigo-950/30 rounded-full blur-3xl pointer-events-none" />
 
             <div className="relative max-w-7xl mx-auto px-6 lg:px-8 flex flex-col items-center text-center">
 
                 {/* Badge */}
                 <motion.div
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 15 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5 }}
-                    className="mb-8 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 dark:bg-indigo-900/30 border border-indigo-100 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-sm font-semibold shadow-sm backdrop-blur-sm"
+                    className="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-cyan-300 text-xs md:text-sm font-bold shadow-sm backdrop-blur-sm"
                 >
                     <span className="relative flex h-2 w-2">
-                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
-                        <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
                     </span>
-                    Next-Gen Rehabilitation Tracking
+                    MediTrack 2.0 • Unified Healthcare & Recovery Ecosystem
                 </motion.div>
 
-                {/* Main Heading */}
+                {/* Main Headline */}
                 <motion.h1
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.1 }}
-                    className="text-5xl md:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-6"
+                    className="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-6 max-w-5xl leading-tight"
                 >
-                    Your Journey to Recovery, <br className="hidden md:block" />
-                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-indigo-600 dark:from-indigo-400 dark:via-purple-400 dark:to-indigo-400 animate-gradient bg-300%">
-                        Visualized & Empowered.
+                    Connected Care, Multi-Department Doctors & <br className="hidden sm:block" />
+                    <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-cyan-500 to-indigo-600 dark:from-indigo-400 dark:via-cyan-300 dark:to-indigo-400 animate-gradient bg-300%">
+                        Complete Patient History.
                     </span>
                 </motion.h1>
 
@@ -43,11 +43,9 @@ const Hero = () => {
                     initial={{ opacity: 0, y: 20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.5, delay: 0.2 }}
-                    className="max-w-2xl text-lg md:text-xl text-slate-600 dark:text-slate-300 mb-10 leading-relaxed"
+                    className="max-w-3xl text-base sm:text-xl text-slate-600 dark:text-slate-300 mb-10 leading-relaxed font-medium"
                 >
-                    Experience the future of rehabilitation with real-time progress tracking,
-                    doctor connectivity, and personalized recovery insights.
-                    Recover smarter, not harder.
+                    MediTrack bridges patients with specialist physicians across Cardiology, Neurology, Orthopedics, Physiotherapy, and 10+ medical departments. Manage longitudinal clinical history, vital signs, and tailored recovery programs all in one intelligent portal.
                 </motion.p>
 
                 {/* CTA Buttons */}
@@ -58,34 +56,80 @@ const Hero = () => {
                     className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto"
                 >
                     <Link
-                        to="/login"
-                        className="flex items-center justify-center gap-2 px-8 py-4 rounded-xl bg-indigo-600 text-white font-bold text-lg shadow-xl shadow-indigo-500/30 hover:bg-indigo-700 hover:scale-105 transition-all duration-300"
+                        to="/register"
+                        className="flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-indigo-700 to-cyan-600 text-white font-extrabold text-base shadow-xl shadow-indigo-500/25 hover:shadow-cyan-500/25 hover:scale-105 transition-all duration-300"
                     >
-                        Start Your Journey <ArrowRight size={20} />
+                        Start Your Recovery Journey <ArrowRight size={20} />
+                    </Link>
+                    <Link
+                        to="/login"
+                        className="flex items-center justify-center gap-2 px-8 py-4 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white font-bold text-base hover:bg-slate-200 dark:hover:bg-slate-700 transition-all border border-slate-200 dark:border-slate-700"
+                    >
+                        <Stethoscope size={20} className="text-indigo-600 dark:text-cyan-400" /> Physician Portal Access
                     </Link>
                 </motion.div>
 
-                {/* Floating Feature Cards (Decorative) */}
-                <div className="mt-20 w-full grid grid-cols-1 md:grid-cols-3 gap-6 opacity-90">
+                {/* Trust Stats Strip */}
+                <div className="mt-14 w-full max-w-4xl grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
+                    <div className="p-4 rounded-2xl bg-gray-50/80 dark:bg-slate-800/60 border border-gray-100 dark:border-slate-800">
+                        <span className="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-cyan-400">14+</span>
+                        <span className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mt-1">Medical Specialties</span>
+                    </div>
+                    <div className="p-4 rounded-2xl bg-gray-50/80 dark:bg-slate-800/60 border border-gray-100 dark:border-slate-800">
+                        <span className="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-cyan-400">100%</span>
+                        <span className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mt-1">Digital Medical Passport</span>
+                    </div>
+                    <div className="p-4 rounded-2xl bg-gray-50/80 dark:bg-slate-800/60 border border-gray-100 dark:border-slate-800">
+                        <span className="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-cyan-400">Real-Time</span>
+                        <span className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mt-1">Biometrics & Vitals Log</span>
+                    </div>
+                    <div className="p-4 rounded-2xl bg-gray-50/80 dark:bg-slate-800/60 border border-gray-100 dark:border-slate-800">
+                        <span className="text-2xl sm:text-3xl font-extrabold text-indigo-600 dark:text-cyan-400">99.2%</span>
+                        <span className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mt-1">Care Plan Adherence</span>
+                    </div>
+                </div>
+
+                {/* Feature Highlight Cards */}
+                <div className="mt-16 w-full grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
                     {[
-                        { icon: Activity, title: 'Real-time Tracking', text: 'Monitor every step of progress.', color: 'text-indigo-600 dark:text-indigo-400', bg: 'bg-indigo-50 dark:bg-indigo-900/50' },
-                        { icon: HeartPulse, title: 'Vitals Monitoring', text: 'Keep track of health stats easily.', color: 'text-rose-600 dark:text-rose-400', bg: 'bg-rose-50 dark:bg-rose-900/50' },
-                        { icon: ShieldCheck, title: 'Doctor Verified', text: 'Direct insights from your pro.', color: 'text-teal-600 dark:text-teal-400', bg: 'bg-teal-50 dark:bg-teal-900/50' },
+                        { 
+                            icon: HeartPulse, 
+                            title: 'Complete Patient History', 
+                            text: 'Manage allergies, chronic illnesses, prescription medications, surgical records, and multi-day vitals logs in a unified health passport.',
+                            color: 'text-rose-500', 
+                            bg: 'bg-rose-50 dark:bg-rose-950/40' 
+                        },
+                        { 
+                            icon: Users, 
+                            title: 'Cross-Department Care', 
+                            text: 'Connect concurrently with specialists across Cardiology, Neurology, Orthopedics, and Physiotherapy without fragmented records.',
+                            color: 'text-indigo-600 dark:text-cyan-400', 
+                            bg: 'bg-indigo-50 dark:bg-indigo-950/40' 
+                        },
+                        { 
+                            icon: ShieldCheck, 
+                            title: 'Doctor Supervised Recovery', 
+                            text: 'Physicians build custom tasks, assign guided rehabilitation routines, track pain score fluctuations, and log clinical notes.',
+                            color: 'text-emerald-500', 
+                            bg: 'bg-emerald-50 dark:bg-emerald-950/40' 
+                        },
                     ].map((feature, idx) => (
                         <motion.div
                             key={idx}
-                            initial={{ opacity: 0, y: 30 }}
+                            initial={{ opacity: 0, y: 25 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ delay: 0.4 + idx * 0.1 }}
-                            whileHover={{ y: -5 }}
-                            className="p-6 rounded-2xl bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-xl shadow-slate-200/50 dark:shadow-slate-900/50 flex flex-col items-center text-center"
+                            transition={{ delay: 0.1 + idx * 0.1 }}
+                            whileHover={{ y: -4 }}
+                            className="p-7 rounded-3xl bg-white dark:bg-slate-800/90 border border-slate-100 dark:border-slate-700/80 shadow-xl shadow-slate-100 dark:shadow-slate-950/50 flex flex-col justify-between"
                         >
-                            <div className={`p-4 rounded-2xl ${feature.bg} ${feature.color} mb-4`}>
-                                <feature.icon size={28} />
+                            <div>
+                                <div className={`w-12 h-12 rounded-2xl ${feature.bg} ${feature.color} flex items-center justify-center mb-5`}>
+                                    <feature.icon size={24} />
+                                </div>
+                                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">{feature.title}</h3>
+                                <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">{feature.text}</p>
                             </div>
-                            <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">{feature.title}</h3>
-                            <p className="text-slate-500 dark:text-slate-400">{feature.text}</p>
                         </motion.div>
                     ))}
                 </div>

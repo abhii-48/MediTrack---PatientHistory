@@ -44,11 +44,11 @@ const DashboardShowcase = () => {
                         <h2 className="text-4xl font-bold text-slate-900 dark:text-white mb-6">Take Control of Your Recovery</h2>
                         <ul className="space-y-4">
                             {[
-                                'Daily Task Lists & Reminders',
-                                'Real-time Vitals Logging',
-                                'Visual Progress Charts',
-                                'Direct Messaging with Doctor',
-                                'Gamified Milestones'
+                                'Complete Medical Passport & Allergy Alerts',
+                                'Daily Task Lists & Recovery Exercise Videos',
+                                'Real-time Vitals & Biometrics Logging',
+                                'Visual Recovery Charts & Adherence Milestones',
+                                'Direct Multi-Department Specialist Messaging'
                             ].map((item, i) => (
                                 <li key={i} className="flex items-center gap-3">
                                     <div className="flex-shrink-0 w-6 h-6 rounded-full bg-green-100 dark:bg-green-900/50 flex items-center justify-center text-green-600 dark:text-green-400">

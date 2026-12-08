@@ -21,6 +21,10 @@ const ConnectionSchema = new mongoose.Schema({
         type: String,
         enum: ['pending', 'accepted', 'declined', 'completed'],
         default: 'pending'
+    },
+    sharedDocumentIds: {
+        type: [String],
+        default: []
     }
 }, { timestamps: true });
 

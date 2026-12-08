@@ -1,4 +1,18 @@
-node_modules
+# node_modules
+# .env
+# .DS_Store
+# .vscode
+
+
+
+node_modules/
 .env
+.env.local
+.env.*.local
+dist/
+build/
+*.log
+backend/uploads/*
+!backend/uploads/.gitkeep
 .DS_Store
-.vscode
+Thumbs.db

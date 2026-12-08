@@ -37,9 +37,9 @@ const HowItWorks = () => {
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4"
+                        className="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-4"
                     >
-                        How RehabTracer Works
+                        How MediTrack Works
                     </motion.h2>
                     <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
                         A simple, guided path to your full recovery.

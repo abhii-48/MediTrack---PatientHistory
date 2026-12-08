@@ -6,7 +6,7 @@ const testimonials = [
         name: 'Sarah Jenkins',
         role: 'Knee Surgery Patient',
         image: 'https://randomuser.me/api/portraits/women/44.jpg',
-        quote: "RehabTracer made my recovery so much less stressful. Seeing my daily progress kept me motivated to do my exercises every single day.",
+        quote: "MediTrack made my recovery so much less stressful. Having my entire medical history and vitals visible to my cardiologist and physio kept everyone aligned.",
     },
     {
         name: 'Dr. Michael Chen',
