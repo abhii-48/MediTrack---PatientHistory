@@ -45,17 +45,17 @@ const Testimonials = () => {
                             transition={{ delay: idx * 0.1 }}
                             className="bg-white dark:bg-slate-800 p-8 rounded-3xl shadow-sm border border-slate-100 dark:border-slate-700 flex flex-col relative"
                         >
-                            <Quote className="text-indigo-100 dark:text-indigo-900 absolute top-6 right-6" size={48} />
+                            <Quote className="text-emerald-100 dark:text-emerald-900 absolute top-6 right-6" size={48} />
                             <p className="text-slate-600 dark:text-slate-300 mb-6 italic relative z-10">"{t.quote}"</p>
                             <div className="mt-auto flex items-center gap-4">
                                 <img
                                     src={t.image}
                                     alt={t.name}
-                                    className="w-12 h-12 rounded-full object-cover ring-2 ring-indigo-100 dark:ring-indigo-800"
+                                    className="w-12 h-12 rounded-full object-cover ring-2 ring-emerald-100 dark:ring-emerald-800"
                                 />
                                 <div>
                                     <h4 className="font-bold text-slate-900 dark:text-white">{t.name}</h4>
-                                    <p className="text-sm text-indigo-600 dark:text-indigo-400">{t.role}</p>
+                                    <p className="text-sm text-emerald-600 dark:text-emerald-400">{t.role}</p>
                                 </div>
                             </div>
                         </motion.div>

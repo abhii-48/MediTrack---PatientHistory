@@ -22,8 +22,8 @@ const platformPillars = [
         description:
             'Browse and connect with verified specialists across 14+ medical departments—including Cardiology, Neurology, Orthopedics, Physiotherapy, Sports Medicine, Pulmonology, Rheumatology, Endocrinology, Pain Management, Psychology, Geriatrics, and Nutrition.',
         badge: '14+ Clinical Departments',
-        color: 'text-indigo-600 dark:text-cyan-400',
-        bg: 'bg-indigo-50 dark:bg-indigo-950/50'
+        color: 'text-emerald-600 dark:text-teal-400',
+        bg: 'bg-emerald-50 dark:bg-emerald-950/50'
     },
     {
         icon: Upload,
@@ -49,8 +49,8 @@ const platformPillars = [
         description:
             'Patients can update their daily medication dosage, mark morning/afternoon/evening/night intake status, and maintain an accurate daily log that keeps every appointed doctor informed in real time.',
         badge: 'Live Dosage Updates',
-        color: 'text-cyan-600 dark:text-cyan-400',
-        bg: 'bg-cyan-50 dark:bg-cyan-950/50'
+        color: 'text-teal-600 dark:text-teal-400',
+        bg: 'bg-teal-50 dark:bg-teal-950/50'
     },
     {
         icon: HeartPulse,
@@ -87,12 +87,12 @@ const AboutUs = () => {
                         viewport={{ once: true }}
                         className="lg:col-span-7 space-y-5"
                     >
-                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-cyan-300 text-xs font-extrabold uppercase tracking-wider border border-indigo-200 dark:border-indigo-800">
+                        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-teal-300 text-xs font-extrabold uppercase tracking-wider border border-emerald-200 dark:border-emerald-800">
                             <Sparkles size={14} /> About Us • MediTrack Healthcare
                         </div>
                         <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight">
                             Built to Connect Every Patient&apos;s{' '}
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-cyan-500 dark:from-indigo-400 dark:to-cyan-300">
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-500 dark:from-emerald-400 dark:to-teal-300">
                                 Medical History With the Right Specialists
                             </span>
                         </h2>
@@ -125,21 +125,21 @@ const AboutUs = () => {
                         transition={{ delay: 0.1 }}
                         className="lg:col-span-5"
                     >
-                        <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-indigo-950 to-slate-900 text-white p-8 shadow-2xl border border-slate-800 space-y-6">
+                        <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-emerald-950 to-slate-900 text-white p-8 shadow-2xl border border-slate-800 space-y-6">
                             <div className="flex items-center gap-3">
-                                <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-cyan-500 flex items-center justify-center shadow-lg">
+                                <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center shadow-lg">
                                     <ShieldCheck size={26} />
                                 </div>
                                 <div>
                                     <h3 className="text-xl font-extrabold">How MediTrack Protects &amp; Empowers Care</h3>
-                                    <p className="text-xs text-cyan-300 font-semibold">End-to-End Coordinated Patient Workflow</p>
+                                    <p className="text-xs text-teal-300 font-semibold">End-to-End Coordinated Patient Workflow</p>
                                 </div>
                             </div>
 
                             <div className="space-y-4 text-sm text-slate-300">
                                 <div className="p-4 rounded-2xl bg-white/5 border border-white/10">
                                     <span className="font-bold text-white block mb-1 flex items-center gap-2">
-                                        <FileText size={16} className="text-cyan-400" /> 1. Upload &amp; Select Access
+                                        <FileText size={16} className="text-teal-400" /> 1. Upload &amp; Select Access
                                     </span>
                                     Upload past reports (PDF, JPG, JPEG, DOCX) and select the exact appointed doctors who can inspect them.
                                 </div>
@@ -159,7 +159,7 @@ const AboutUs = () => {
 
                             <Link
                                 to="/register"
-                                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-cyan-500 to-indigo-500 hover:from-cyan-400 hover:to-indigo-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition-all"
+                                className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 hover:to-emerald-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition-all"
                             >
                                 Join MediTrack Now <ArrowRight size={17} />
                             </Link>

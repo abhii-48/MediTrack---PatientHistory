@@ -18,15 +18,14 @@ const DoctorSidebar = () => {
 
     return (
         <aside className="w-64 bg-white dark:bg-slate-900 h-screen fixed left-0 top-0 border-r border-gray-100 dark:border-slate-800 flex flex-col z-50">
-            {/* Logo */}
             <div className="p-6 border-b border-gray-100 dark:border-slate-800/80">
                 <div onClick={() => navigate('/')} className="flex items-center gap-2.5 cursor-pointer group">
-                    <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-cyan-500 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+                    <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center shadow-md shadow-emerald-500/20 group-hover:scale-105 transition-transform">
                         <Activity size={22} className="stroke-[2.5]" />
                     </div>
                     <div>
                         <span className="text-xl font-extrabold tracking-tight text-gray-900 dark:text-white">
-                            Medi<span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-cyan-500 dark:from-indigo-400 dark:to-cyan-400">Track</span>
+                            Medi<span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-500 dark:from-emerald-400 dark:to-teal-400">Track</span>
                         </span>
                         <span className="block text-[10px] font-bold uppercase tracking-wider text-gray-400">Physician Portal</span>
                     </div>
@@ -37,8 +36,8 @@ const DoctorSidebar = () => {
                 <button
                     onClick={() => navigate('/dashboard/doctor/requests')}
                     className={`w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm transition-all
-                        ${isActive('/dashboard/doctor/requests') 
-                            ? 'bg-gradient-to-r from-indigo-600 to-indigo-700 text-white shadow-md shadow-indigo-500/20' 
+                        ${isActive('/dashboard/doctor/requests')
+                            ? 'bg-gradient-to-r from-emerald-600 to-emerald-700 text-white shadow-md shadow-emerald-500/20'
                             : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100/60 dark:hover:bg-slate-800/60'}`}
                 >
                     <Users size={18} />
@@ -48,8 +47,8 @@ const DoctorSidebar = () => {
                 <button
                     onClick={() => navigate('/dashboard/doctor')}
                     className={`w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm transition-all
-                        ${isActive('/dashboard/doctor') || location.pathname.startsWith('/dashboard/doctor/patient') 
-                            ? 'bg-gradient-to-r from-indigo-600 to-indigo-700 text-white shadow-md shadow-indigo-500/20' 
+                        ${isActive('/dashboard/doctor') || location.pathname.startsWith('/dashboard/doctor/patient')
+                            ? 'bg-gradient-to-r from-emerald-600 to-emerald-700 text-white shadow-md shadow-emerald-500/20'
                             : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100/60 dark:hover:bg-slate-800/60'}`}
                 >
                     <Activity size={18} />
@@ -59,8 +58,8 @@ const DoctorSidebar = () => {
                 <button
                     onClick={() => navigate('/dashboard/doctor/history')}
                     className={`w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm transition-all
-                        ${isActive('/dashboard/doctor/history') 
-                            ? 'bg-gradient-to-r from-indigo-600 to-indigo-700 text-white shadow-md shadow-indigo-500/20' 
+                        ${isActive('/dashboard/doctor/history')
+                            ? 'bg-gradient-to-r from-emerald-600 to-emerald-700 text-white shadow-md shadow-emerald-500/20'
                             : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100/60 dark:hover:bg-slate-800/60'}`}
                 >
                     <Clock size={18} />
@@ -71,8 +70,8 @@ const DoctorSidebar = () => {
                     <button
                         onClick={() => navigate('/dashboard/doctor/settings')}
                         className={`w-full flex items-center gap-3 px-4 py-3 rounded-2xl font-bold text-sm transition-all
-                            ${isActive('/dashboard/doctor/settings') 
-                                ? 'bg-gradient-to-r from-indigo-600 to-indigo-700 text-white shadow-md shadow-indigo-500/20' 
+                            ${isActive('/dashboard/doctor/settings')
+                                ? 'bg-gradient-to-r from-emerald-600 to-emerald-700 text-white shadow-md shadow-emerald-500/20'
                                 : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100/60 dark:hover:bg-slate-800/60'}`}
                     >
                         <Settings size={18} />
@@ -99,11 +98,9 @@ const DoctorNavbar = () => {
             try {
                 const token = localStorage.getItem('token');
                 if (!token) return;
-
                 const res = await axios.get('http://localhost:5001/api/auth/me', {
                     headers: { 'x-auth-token': token }
                 });
-
                 localStorage.setItem('user', JSON.stringify(res.data));
                 setDoctor(res.data);
             } catch (err) {
@@ -124,12 +121,12 @@ const DoctorNavbar = () => {
                     <h1 className="text-xl font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
                         Welcome Back, Dr. {doctor.lastName}
                     </h1>
-                    <p className="text-xs text-indigo-600 dark:text-cyan-400 font-semibold">
+                    <p className="text-xs text-emerald-600 dark:text-teal-400 font-semibold">
                         Department: {doctor.domain || 'Medical Specialist'} • ID: {doctor.doctorId || 'VERIFIED'}
                     </p>
                 </div>
                 <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-cyan-500 text-white flex items-center justify-center font-bold text-base shadow-md">
+                    <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center font-bold text-base shadow-md">
                         {doctor.firstName[0]}
                     </div>
                 </div>
@@ -142,8 +139,6 @@ const DoctorDashboardLayout = () => {
     return (
         <div className="min-h-screen bg-[#f8fafc] dark:bg-[#0b1120] overflow-hidden flex">
             <DoctorSidebar />
-
-            {/* Main Content Area */}
             <div className="flex-1 ml-64 relative h-screen overflow-y-auto">
                 <DoctorNavbar />
                 <main className="p-8 pt-2">

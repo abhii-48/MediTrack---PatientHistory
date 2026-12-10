@@ -13,15 +13,15 @@ const features = [
         name: 'Multi-Department Doctors',
         description: 'Connect concurrently with specialists across Cardiology, Neurology, Orthopedics, Pulmonology, and Sports Medicine with zero record fragmentation.',
         icon: Users,
-        color: 'text-indigo-600 dark:text-cyan-400',
-        bg: 'bg-indigo-50 dark:bg-indigo-950/40'
+        color: 'text-emerald-600 dark:text-teal-400',
+        bg: 'bg-emerald-50 dark:bg-emerald-950/40'
     },
     {
         name: 'Vitals & Biometric Tracking',
         description: 'Monitor daily blood pressure, heart rate, oxygen saturation, blood sugar, and body temperature with automated baseline anomaly detection.',
         icon: HeartPulse,
-        color: 'text-cyan-500',
-        bg: 'bg-cyan-50 dark:bg-cyan-950/40'
+        color: 'text-teal-500',
+        bg: 'bg-teal-50 dark:bg-teal-950/40'
     },
     {
         name: 'Adaptive Rehabilitation Tasks',
@@ -41,7 +41,7 @@ const About = () => {
                         initial={{ opacity: 0, y: 15 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/50 text-indigo-700 dark:text-cyan-300 text-xs font-bold uppercase tracking-wider mb-3"
+                        className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-teal-300 text-xs font-bold uppercase tracking-wider mb-3"
                     >
                         <Sparkles size={14} /> Why Choose MediTrack?
                     </motion.div>

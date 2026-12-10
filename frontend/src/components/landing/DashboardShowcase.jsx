@@ -40,7 +40,7 @@ const DashboardShowcase = () => {
                         viewport={{ once: true }}
                         className="flex-1"
                     >
-                        <h3 className="text-2xl font-bold text-indigo-600 dark:text-indigo-400 mb-2">For Patients</h3>
+                        <h3 className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mb-2">For Patients</h3>
                         <h2 className="text-4xl font-bold text-slate-900 dark:text-white mb-6">Take Control of Your Recovery</h2>
                         <ul className="space-y-4">
                             {[
@@ -95,7 +95,7 @@ const DashboardShowcase = () => {
                         viewport={{ once: true }}
                         className="flex-1"
                     >
-                        <h3 className="text-2xl font-bold text-indigo-600 dark:text-indigo-400 mb-2">For Doctors</h3>
+                        <h3 className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mb-2">For Doctors</h3>
                         <h2 className="text-4xl font-bold text-slate-900 dark:text-white mb-6">Manage Multiple Patients Efficiently</h2>
                         <ul className="space-y-4">
                             {[

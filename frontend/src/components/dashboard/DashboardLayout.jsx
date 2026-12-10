@@ -46,7 +46,7 @@ const PatientNavbar = () => {
                 </div>
                 <div className="flex items-center gap-4">
                     <NotificationCenter />
-                    <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-cyan-500 text-white flex items-center justify-center font-bold text-base shadow-md">
+                    <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center font-bold text-base shadow-md">
                         {patient.firstName ? patient.firstName[0] : 'P'}
                     </div>
                 </div>

@@ -32,7 +32,7 @@ const DepartmentsShowcase = () => {
         <section id="departments" className="py-24 bg-white dark:bg-slate-900 transition-colors duration-300 relative overflow-hidden">
             <div className="max-w-7xl mx-auto px-6 lg:px-8">
                 <div className="text-center max-w-3xl mx-auto mb-16">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-50 dark:bg-cyan-950/50 text-cyan-700 dark:text-cyan-300 text-xs font-bold uppercase tracking-wider mb-3 border border-cyan-200 dark:border-cyan-900">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-50 dark:bg-teal-950/50 text-teal-700 dark:text-teal-300 text-xs font-bold uppercase tracking-wider mb-3 border border-teal-200 dark:border-teal-900">
                         <Sparkles size={14} /> Multi-Department Network
                     </div>
                     <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white">
@@ -55,7 +55,7 @@ const DepartmentsShowcase = () => {
                                 viewport={{ once: true }}
                                 transition={{ delay: idx * 0.05 }}
                                 whileHover={{ y: -5 }}
-                                className="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/80 hover:border-indigo-500/50 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+                                className="p-6 rounded-3xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/80 hover:border-emerald-500/50 hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
                             >
                                 <div>
                                     <div className="flex items-center justify-between mb-4">
@@ -66,7 +66,7 @@ const DepartmentsShowcase = () => {
                                             Specialty
                                         </span>
                                     </div>
-                                    <h3 className="font-bold text-lg text-slate-900 dark:text-white mb-1.5 group-hover:text-indigo-600 dark:group-hover:text-cyan-400 transition-colors">
+                                    <h3 className="font-bold text-lg text-slate-900 dark:text-white mb-1.5 group-hover:text-emerald-600 dark:group-hover:text-teal-400 transition-colors">
                                         {dept.name}
                                     </h3>
                                     <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed mb-4">
@@ -85,7 +85,7 @@ const DepartmentsShowcase = () => {
 
                                 <Link
                                     to="/login"
-                                    className="pt-3 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between text-xs font-bold text-indigo-600 dark:text-cyan-400 group-hover:underline"
+                                    className="pt-3 border-t border-slate-200/60 dark:border-slate-700/60 flex items-center justify-between text-xs font-bold text-emerald-600 dark:text-teal-400 group-hover:underline"
                                 >
                                     <span>Consult Specialists</span>
                                     <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
@@ -96,7 +96,7 @@ const DepartmentsShowcase = () => {
                 </div>
 
                 {/* Explore Banner */}
-                <div className="mt-12 p-8 rounded-3xl bg-gradient-to-r from-indigo-900 via-indigo-950 to-slate-900 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl border border-indigo-800">
+                <div className="mt-12 p-8 rounded-3xl bg-gradient-to-r from-emerald-900 via-emerald-950 to-slate-900 text-white flex flex-col md:flex-row items-center justify-between gap-6 shadow-xl border border-emerald-800">
                     <div>
                         <h3 className="text-2xl font-bold mb-1">Recovering from a complex condition?</h3>
                         <p className="text-sm text-slate-300 max-w-xl">
@@ -105,7 +105,7 @@ const DepartmentsShowcase = () => {
                     </div>
                     <Link
                         to="/register"
-                        className="px-6 py-3.5 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-sm shadow-lg whitespace-nowrap transition-all"
+                        className="px-6 py-3.5 rounded-2xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-extrabold text-sm shadow-lg whitespace-nowrap transition-all"
                     >
                         Create Patient Account
                     </Link>
@@ -116,4 +116,3 @@ const DepartmentsShowcase = () => {
 };
 
 export default DepartmentsShowcase;
-

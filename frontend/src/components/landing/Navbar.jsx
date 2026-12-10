@@ -1,3 +1,4 @@
+
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Link as ScrollLink } from 'react-scroll';
@@ -40,11 +41,11 @@ const Navbar = () => {
             <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
                 {/* Logo */}
                 <Link to="/" className="flex items-center gap-2.5 group">
-                    <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-700 to-cyan-500 text-white flex items-center justify-center shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform">
+                    <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-600 via-emerald-700 to-teal-500 text-white flex items-center justify-center shadow-md shadow-emerald-500/25 group-hover:scale-105 transition-transform">
                         <Activity size={22} className="stroke-[2.5]" />
                     </div>
                     <span className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                        Medi<span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-cyan-500 dark:from-indigo-400 dark:to-cyan-400">Track</span>
+                        Medi<span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-500 dark:from-emerald-400 dark:to-teal-400">Track</span>
                     </span>
                 </Link>
 
@@ -60,10 +61,10 @@ const Navbar = () => {
                                         smooth={true}
                                         duration={500}
                                         offset={-80}
-                                        className="cursor-pointer font-bold text-sm text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors relative group"
+                                        className="cursor-pointer font-bold text-sm text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-teal-400 transition-colors relative group"
                                     >
                                         {link.name}
-                                        <span className="absolute inset-x-0 -bottom-1 h-0.5 bg-gradient-to-r from-indigo-600 to-cyan-400 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left rounded-full" />
+                                        <span className="absolute inset-x-0 -bottom-1 h-0.5 bg-gradient-to-r from-emerald-600 to-teal-400 transform scale-x-0 group-hover:scale-x-100 transition-transform origin-left rounded-full" />
                                     </ScrollLink>
                                 );
                             } else {
@@ -71,7 +72,7 @@ const Navbar = () => {
                                     <Link
                                         key={link.name}
                                         to="/"
-                                        className="font-bold text-sm text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors"
+                                        className="font-bold text-sm text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-teal-400 transition-colors"
                                     >
                                         {link.name}
                                     </Link>
@@ -82,7 +83,7 @@ const Navbar = () => {
                                 <Link
                                     key={link.name}
                                     to={link.to}
-                                    className="font-bold text-sm text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors"
+                                    className="font-bold text-sm text-slate-600 dark:text-slate-300 hover:text-emerald-600 dark:hover:text-teal-400 transition-colors"
                                 >
                                     {link.name}
                                 </Link>
@@ -102,13 +103,13 @@ const Navbar = () => {
                     <div className="flex items-center gap-3">
                         <Link
                             to="/login"
-                            className="px-4 py-2 text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-cyan-400 transition-colors"
+                            className="px-4 py-2 text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-teal-400 transition-colors"
                         >
                             Log In
                         </Link>
                         <Link
                             to="/register"
-                            className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-indigo-700 to-cyan-600 hover:from-indigo-500 hover:to-cyan-500 text-white font-bold text-sm shadow-lg shadow-indigo-500/25 transition-all transform hover:-translate-y-0.5"
+                            className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-600 via-emerald-700 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 transition-all transform hover:-translate-y-0.5"
                         >
                             Get Started
                         </Link>
@@ -139,7 +140,7 @@ const Navbar = () => {
                                     key={link.name}
                                     to={link.type === 'router' ? link.to : '/'}
                                     onClick={() => setMobileMenuOpen(false)}
-                                    className="font-bold text-sm text-slate-700 dark:text-slate-200 py-2 hover:text-indigo-600"
+                                    className="font-bold text-sm text-slate-700 dark:text-slate-200 py-2 hover:text-emerald-600"
                                 >
                                     {link.name}
                                 </Link>
@@ -166,7 +167,7 @@ const Navbar = () => {
                                 <Link
                                     to="/register"
                                     onClick={() => setMobileMenuOpen(false)}
-                                    className="text-center py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm shadow-md"
+                                    className="text-center py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm shadow-md"
                                 >
                                     Get Started
                                 </Link>

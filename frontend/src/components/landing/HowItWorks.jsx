@@ -60,10 +60,10 @@ const HowItWorks = () => {
                                 transition={{ delay: idx * 0.2 }}
                                 className="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-slate-100 dark:border-slate-700 shadow-lg relative group hover:-translate-y-2 transition-transform duration-300"
                             >
-                                <div className="w-12 h-12 bg-indigo-600 rounded-full flex items-center justify-center text-white font-bold text-xl mb-4 mx-auto md:mx-0 relative z-10 ring-4 ring-white dark:ring-slate-800">
+                                <div className="w-12 h-12 bg-emerald-600 rounded-full flex items-center justify-center text-white font-bold text-xl mb-4 mx-auto md:mx-0 relative z-10 ring-4 ring-white dark:ring-slate-800">
                                     {step.id}
                                 </div>
-                                <div className="absolute top-6 right-6 text-indigo-100 dark:text-slate-600 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">
+                                <div className="absolute top-6 right-6 text-emerald-100 dark:text-slate-600 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
                                     <step.icon size={32} />
                                 </div>
                                 <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">{step.title}</h3>
