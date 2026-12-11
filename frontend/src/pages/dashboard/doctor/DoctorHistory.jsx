@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { Clock, Calendar, CheckCircle, XCircle, Archive, AlertCircle, ChevronRight, User } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -44,7 +44,7 @@ const DoctorHistory = () => {
         <div className="max-w-4xl mx-auto">
             <div className="mb-8">
                 <h1 className="text-2xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                    <Clock className="text-indigo-600" /> Patient History
+                    <Clock className="text-emerald-600" /> Patient History
                 </h1>
                 <p className="text-gray-500 text-sm ml-8">Past patient care & recovery programs managed by you</p>
             </div>
@@ -66,14 +66,14 @@ const DoctorHistory = () => {
                             <div
                                 key={record.connectionId}
                                 onClick={() => navigate(`/dashboard/doctor/patient/${record.connectionId}`)}
-                                className="group bg-white dark:bg-slate-900 p-5 rounded-xl border border-gray-100 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-500 cursor-pointer transition-all hover:shadow-md flex items-center justify-between"
+                                className="group bg-white dark:bg-slate-900 p-5 rounded-xl border border-gray-100 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 cursor-pointer transition-all hover:shadow-md flex items-center justify-between"
                             >
                                 <div className="flex items-center gap-4">
                                     <div className={`w-12 h-12 rounded-lg ${bg} ${color} flex items-center justify-center`}>
                                         <StatusIcon size={24} />
                                     </div>
                                     <div>
-                                        <h3 className="font-bold text-gray-900 dark:text-white group-hover:text-indigo-600 transition-colors">
+                                        <h3 className="font-bold text-gray-900 dark:text-white group-hover:text-emerald-600 transition-colors">
                                             {record.patient.firstName} {record.patient.lastName}
                                         </h3>
                                         <div className="flex items-center gap-3 text-sm text-gray-500 mt-1">
@@ -97,7 +97,7 @@ const DoctorHistory = () => {
                                             {new Date(record.updatedAt).toLocaleDateString()}
                                         </div>
                                     </div>
-                                    <div className="text-gray-300 group-hover:text-indigo-600 transition-colors">
+                                    <div className="text-gray-300 group-hover:text-emerald-600 transition-colors">
                                         <ChevronRight size={20} />
                                     </div>
                                 </div>

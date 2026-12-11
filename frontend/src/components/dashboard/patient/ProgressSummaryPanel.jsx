@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import {
     Activity,
@@ -75,14 +75,14 @@ const ProgressSummaryPanel = ({ connectionId }) => {
     return (
         <div className="space-y-4">
             <h3 className="font-bold text-gray-900 dark:text-white text-xl flex items-center gap-2">
-                <TrendingUp className="text-indigo-600" size={24} /> Your Recovery Progress
+                <TrendingUp className="text-emerald-600" size={24} /> Your Recovery Progress
             </h3>
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
                 {/* 1. Recovery Score */}
                 <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-800 flex flex-col items-center justify-center text-center relative overflow-hidden">
-                    <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-indigo-500 to-purple-500"></div>
+                    <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-emerald-500 to-purple-500"></div>
                     <h4 className="text-gray-500 dark:text-gray-400 font-medium mb-2">Recovery Score</h4>
                     <div className={`text-6xl font-black mb-2 ${getScoreColor(recoveryScore)}`}>
                         {recoveryScore}%
@@ -157,7 +157,7 @@ const ProgressSummaryPanel = ({ connectionId }) => {
                     {/* Tasks */}
                     <div className="bg-white dark:bg-slate-900 px-5 py-3 rounded-xl shadow-sm border border-gray-100 dark:border-slate-800 flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+                            <div className="w-10 h-10 rounded-lg bg-blue-50 text-emerald-600 flex items-center justify-center">
                                 <CheckCircle size={20} />
                             </div>
                             <div>
@@ -172,7 +172,7 @@ const ProgressSummaryPanel = ({ connectionId }) => {
                     {/* Exercises */}
                     <div className="bg-white dark:bg-slate-900 px-5 py-3 rounded-xl shadow-sm border border-gray-100 dark:border-slate-800 flex items-center justify-between">
                         <div className="flex items-center gap-3">
-                            <div className="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                            <div className="w-10 h-10 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
                                 <Activity size={20} />
                             </div>
                             <div>

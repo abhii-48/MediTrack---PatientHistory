@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { motion } from 'framer-motion';
 import { User, Bell, Shield, LogOut, Trash2, Save, Activity, Lock } from 'lucide-react';
@@ -153,7 +153,7 @@ const PatientSettings = () => {
         <button
             onClick={() => setActiveTab(id)}
             className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-medium ${activeTab === id
-                ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/30'
+                ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-500/30'
                 : 'bg-white dark:bg-slate-800 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-slate-700'
                 }`}
         >
@@ -190,7 +190,7 @@ const PatientSettings = () => {
                         {activeTab === 'profile' && (
                             <form onSubmit={handleProfileUpdate} className="space-y-6">
                                 <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-                                    <User className="text-indigo-500" /> Personal Details
+                                    <User className="text-emerald-500" /> Personal Details
                                 </h2>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -217,7 +217,7 @@ const PatientSettings = () => {
                                             type="number"
                                             value={profileForm.age}
                                             onChange={e => setProfileForm({ ...profileForm, age: e.target.value })}
-                                            className="w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none bg-transparent"
+                                            className="w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-slate-700 focus:ring-2 focus:ring-emerald-500 outline-none bg-transparent"
                                         />
                                     </div>
                                     <div>
@@ -225,7 +225,7 @@ const PatientSettings = () => {
                                         <select
                                             value={profileForm.gender}
                                             onChange={e => setProfileForm({ ...profileForm, gender: e.target.value })}
-                                            className="w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none bg-transparent"
+                                            className="w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-slate-700 focus:ring-2 focus:ring-emerald-500 outline-none bg-transparent"
                                         >
                                             <option value="">Select...</option>
                                             <option value="Male">Male</option>
@@ -241,7 +241,7 @@ const PatientSettings = () => {
                                             placeholder="e.g. 5'10"
                                             value={profileForm.height}
                                             onChange={e => setProfileForm({ ...profileForm, height: e.target.value })}
-                                            className="w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none bg-transparent"
+                                            className="w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-slate-700 focus:ring-2 focus:ring-emerald-500 outline-none bg-transparent"
                                         />
                                     </div>
                                     <div>
@@ -251,13 +251,13 @@ const PatientSettings = () => {
                                             placeholder="e.g. 75kg"
                                             value={profileForm.weight}
                                             onChange={e => setProfileForm({ ...profileForm, weight: e.target.value })}
-                                            className="w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none bg-transparent"
+                                            className="w-full px-4 py-2 rounded-xl border border-gray-200 dark:border-slate-700 focus:ring-2 focus:ring-emerald-500 outline-none bg-transparent"
                                         />
                                     </div>
                                 </div>
 
                                 <div className="pt-4 flex justify-end">
-                                    <button type="submit" className="flex items-center gap-2 px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold transition-all">
+                                    <button type="submit" className="flex items-center gap-2 px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold transition-all">
                                         <Save size={18} /> Save Changes
                                     </button>
                                 </div>
@@ -268,7 +268,7 @@ const PatientSettings = () => {
                         {activeTab === 'notifications' && (
                             <div className="space-y-6">
                                 <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-                                    <Bell className="text-indigo-500" /> Notification Preferences
+                                    <Bell className="text-emerald-500" /> Notification Preferences
                                 </h2>
 
                                 <div className="space-y-4">
@@ -284,7 +284,7 @@ const PatientSettings = () => {
                                             </div>
                                             <div
                                                 onClick={() => handleToggle('notifications', item.id)}
-                                                className={`w-12 h-6 rounded-full p-1 cursor-pointer transition-colors duration-300 ${notifications[item.id] ? 'bg-indigo-600' : 'bg-gray-300'}`}
+                                                className={`w-12 h-6 rounded-full p-1 cursor-pointer transition-colors duration-300 ${notifications[item.id] ? 'bg-emerald-600' : 'bg-gray-300'}`}
                                             >
                                                 <div className={`w-4 h-4 rounded-full bg-white shadow-md transform transition-transform duration-300 ${notifications[item.id] ? 'translate-x-6' : 'translate-x-0'}`} />
                                             </div>
@@ -298,7 +298,7 @@ const PatientSettings = () => {
                         {activeTab === 'privacy' && (
                             <div className="space-y-6">
                                 <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-                                    <Shield className="text-indigo-500" /> Privacy Controls
+                                    <Shield className="text-emerald-500" /> Privacy Controls
                                 </h2>
 
                                 <div className="space-y-4">
@@ -313,7 +313,7 @@ const PatientSettings = () => {
                                             </div>
                                             <div
                                                 onClick={() => handleToggle('privacy', item.id)}
-                                                className={`w-12 h-6 rounded-full p-1 cursor-pointer transition-colors duration-300 ${privacy[item.id] ? 'bg-indigo-600' : 'bg-gray-300'}`}
+                                                className={`w-12 h-6 rounded-full p-1 cursor-pointer transition-colors duration-300 ${privacy[item.id] ? 'bg-emerald-600' : 'bg-gray-300'}`}
                                             >
                                                 <div className={`w-4 h-4 rounded-full bg-white shadow-md transform transition-transform duration-300 ${privacy[item.id] ? 'translate-x-6' : 'translate-x-0'}`} />
                                             </div>
@@ -327,7 +327,7 @@ const PatientSettings = () => {
                         {activeTab === 'account' && (
                             <div className="space-y-8">
                                 <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-                                    <Lock className="text-indigo-500" /> Account Actions
+                                    <Lock className="text-emerald-500" /> Account Actions
                                 </h2>
 
                                 <div className="space-y-4">
@@ -336,7 +336,7 @@ const PatientSettings = () => {
                                         className="w-full flex items-center justify-between p-4 rounded-xl border border-gray-200 dark:border-slate-700 hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors"
                                     >
                                         <span className="font-medium text-gray-700 dark:text-gray-200">Change Password</span>
-                                        <span className="text-indigo-600 text-sm font-bold">Update</span>
+                                        <span className="text-emerald-600 text-sm font-bold">Update</span>
                                     </button>
 
                                     <button
@@ -426,7 +426,7 @@ const PatientSettings = () => {
                                 </button>
                                 <button
                                     type="submit"
-                                    className="flex-1 py-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 font-bold shadow-lg shadow-indigo-500/20"
+                                    className="flex-1 py-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 font-bold shadow-lg shadow-emerald-500/20"
                                 >
                                     Update Password
                                 </button>

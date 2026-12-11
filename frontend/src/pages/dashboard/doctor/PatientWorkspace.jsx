@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import {
@@ -318,7 +318,7 @@ const PatientWorkspace = () => {
                     onClick={() => setActiveWorkspaceTab('plan')}
                     className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition-all ${
                         activeWorkspaceTab === 'plan'
-                            ? 'bg-indigo-600 text-white shadow-md'
+                            ? 'bg-emerald-600 text-white shadow-md'
                             : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-800'
                     }`}
                 >
@@ -328,7 +328,7 @@ const PatientWorkspace = () => {
                     onClick={() => setActiveWorkspaceTab('history')}
                     className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition-all ${
                         activeWorkspaceTab === 'history'
-                            ? 'bg-indigo-600 text-white shadow-md'
+                            ? 'bg-emerald-600 text-white shadow-md'
                             : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-800'
                     }`}
                 >
@@ -344,7 +344,7 @@ const PatientWorkspace = () => {
                     onClick={() => setActiveWorkspaceTab('updates')}
                     className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm transition-all ${
                         activeWorkspaceTab === 'updates'
-                            ? 'bg-indigo-600 text-white shadow-md'
+                            ? 'bg-emerald-600 text-white shadow-md'
                             : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-800'
                     }`}
                 >
@@ -380,7 +380,7 @@ const PatientWorkspace = () => {
                         </div>
                         <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-sm">
                             <span className="text-xs text-gray-400 font-bold uppercase block">Blood Pressure</span>
-                            <span className="text-xl font-extrabold text-indigo-600 mt-1 block">
+                            <span className="text-xl font-extrabold text-emerald-600 mt-1 block">
                                 {medicalHistory?.vitalsHistory?.[0]?.bloodPressureSys 
                                     ? `${medicalHistory.vitalsHistory[0].bloodPressureSys}/${medicalHistory.vitalsHistory[0].bloodPressureDia} mmHg` 
                                     : '120/80 mmHg'}
@@ -388,7 +388,7 @@ const PatientWorkspace = () => {
                         </div>
                         <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-sm">
                             <span className="text-xs text-gray-400 font-bold uppercase block">Heart Rate</span>
-                            <span className="text-xl font-extrabold text-cyan-600 mt-1 block">
+                            <span className="text-xl font-extrabold text-teal-600 mt-1 block">
                                 {medicalHistory?.vitalsHistory?.[0]?.heartRate ? `${medicalHistory.vitalsHistory[0].heartRate} BPM` : '72 BPM'}
                             </span>
                         </div>
@@ -427,7 +427,7 @@ const PatientWorkspace = () => {
                         {/* Prescribed Medications & Patient Daily Dosage Logs */}
                         <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-sm space-y-4">
                             <h4 className="font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                                <Pill className="text-cyan-500" size={18} /> Active Prescriptions & Daily Dosage
+                                <Pill className="text-teal-500" size={18} /> Active Prescriptions & Daily Dosage
                             </h4>
                             {medicalHistory?.currentMedications?.length === 0 ? (
                                 <p className="text-xs text-gray-400">No active medications recorded.</p>
@@ -452,7 +452,7 @@ const PatientWorkspace = () => {
 
                             {/* Doctor Prescribe / Suggest Medication Form */}
                             <form onSubmit={handleSuggestMedication} className="pt-3 border-t border-gray-100 dark:border-slate-800 space-y-2">
-                                <span className="text-[11px] font-bold text-indigo-600 dark:text-cyan-400 uppercase tracking-wider block">
+                                <span className="text-[11px] font-bold text-emerald-600 dark:text-teal-400 uppercase tracking-wider block">
                                     Suggest / Prescribe Medication
                                 </span>
                                 <div className="grid grid-cols-2 gap-2">
@@ -500,7 +500,7 @@ const PatientWorkspace = () => {
                         <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-sm space-y-3 md:col-span-2">
                             <div className="flex items-center justify-between">
                                 <h4 className="font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                                    <FileText className="text-indigo-500" size={18} /> Past Medical Documents Shared With You
+                                    <FileText className="text-emerald-500" size={18} /> Past Medical Documents Shared With You
                                 </h4>
                                 <span className="text-xs text-gray-400">
                                     {medicalHistory?.documents?.length || 0} Document(s) Accessible
@@ -516,7 +516,7 @@ const PatientWorkspace = () => {
                                         <div key={doc._id || i} className="p-3.5 rounded-xl bg-gray-50 dark:bg-slate-800/70 border border-gray-100 dark:border-slate-700/60 flex flex-col justify-between space-y-2">
                                             <div>
                                                 <div className="flex items-center justify-between text-[10px] mb-1">
-                                                    <span className="px-2 py-0.5 rounded bg-indigo-100 dark:bg-indigo-950/60 text-indigo-700 dark:text-cyan-300 font-bold uppercase">
+                                                    <span className="px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-teal-300 font-bold uppercase">
                                                         {doc.category}
                                                     </span>
                                                     <span className="text-gray-400">{new Date(doc.date).toLocaleDateString()}</span>
@@ -534,7 +534,7 @@ const PatientWorkspace = () => {
                                                     href={`http://localhost:5001${doc.fileUrl}`}
                                                     target="_blank"
                                                     rel="noreferrer"
-                                                    className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-cyan-400 hover:underline pt-2 border-t border-gray-200/60 dark:border-slate-700/60"
+                                                    className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-teal-400 hover:underline pt-2 border-t border-gray-200/60 dark:border-slate-700/60"
                                                 >
                                                     <Download size={13} /> View / Download File
                                                 </a>
@@ -548,7 +548,7 @@ const PatientWorkspace = () => {
                         {/* Surgical History */}
                         <div className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-sm space-y-3">
                             <h4 className="font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                                <Stethoscope className="text-indigo-500" size={18} /> Past Surgeries & Procedures
+                                <Stethoscope className="text-emerald-500" size={18} /> Past Surgeries & Procedures
                             </h4>
                             {medicalHistory?.pastSurgeries?.length === 0 ? (
                                 <p className="text-xs text-gray-400">No past surgeries recorded.</p>
@@ -580,7 +580,7 @@ const PatientWorkspace = () => {
                                 <button
                                     type="submit"
                                     disabled={savingNote}
-                                    className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold shadow-md transition-all"
+                                    className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-md transition-all"
                                 >
                                     {savingNote ? 'Saving...' : 'Append to Patient Clinical History'}
                                 </button>
@@ -589,7 +589,7 @@ const PatientWorkspace = () => {
                                 <div className="pt-3 border-t border-gray-100 dark:border-slate-800 space-y-2 max-h-48 overflow-y-auto">
                                     {medicalHistory.clinicalNotes.map((cn, idx) => (
                                         <div key={idx} className="p-2.5 rounded-xl bg-gray-50 dark:bg-slate-800/60 text-xs">
-                                            <div className="flex items-center justify-between text-[11px] text-indigo-600 dark:text-cyan-400 font-bold">
+                                            <div className="flex items-center justify-between text-[11px] text-emerald-600 dark:text-teal-400 font-bold">
                                                 <span>{cn.doctorName} ({cn.doctorDepartment})</span>
                                                 <span className="text-gray-400 font-normal">{new Date(cn.date).toLocaleDateString()}</span>
                                             </div>
@@ -610,17 +610,17 @@ const PatientWorkspace = () => {
                 {/* Left Col: Info */}
                 <div className="space-y-6">
                     <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-slate-800">
-                        <div className="flex items-center gap-2 mb-4 text-indigo-600 font-semibold uppercase text-xs tracking-wider"><User size={16} /> Patient Overview</div>
+                        <div className="flex items-center gap-2 mb-4 text-emerald-600 font-semibold uppercase text-xs tracking-wider"><User size={16} /> Patient Overview</div>
                         <div className="space-y-4">
                             <div><label className="text-xs text-gray-400 font-medium uppercase">Full Name</label><p className="text-gray-900 dark:text-white font-medium text-lg">{connection.patient.firstName} {connection.patient.lastName}</p></div>
                             <div><label className="text-xs text-gray-400 font-medium uppercase">Problem Domain</label><p className="text-gray-700 dark:text-gray-300 font-medium">{connection.problem}</p></div>
                         </div>
                     </div>
                     <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-slate-800">
-                        <div className="flex items-center gap-2 mb-4 text-indigo-600 font-semibold uppercase text-xs tracking-wider"><Activity size={16} /> Problem Context</div>
+                        <div className="flex items-center gap-2 mb-4 text-emerald-600 font-semibold uppercase text-xs tracking-wider"><Activity size={16} /> Problem Context</div>
                         <div className="space-y-4">
                             <div><label className="text-xs text-gray-400 font-medium uppercase">Problem Name</label><p className="text-gray-900 dark:text-white font-medium">{connection.problem}</p></div>
-                            <div><label className="text-xs text-gray-400 font-medium uppercase">System Description</label><div className="mt-1 p-3 bg-indigo-50 dark:bg-slate-800/50 rounded-xl text-sm text-indigo-700 dark:text-indigo-300 leading-relaxed">Ongoing rehabilitation program focusing on <strong>{connection.problem}</strong>.</div></div>
+                            <div><label className="text-xs text-gray-400 font-medium uppercase">System Description</label><div className="mt-1 p-3 bg-emerald-50 dark:bg-slate-800/50 rounded-xl text-sm text-emerald-700 dark:text-emerald-300 leading-relaxed">Ongoing rehabilitation program focusing on <strong>{connection.problem}</strong>.</div></div>
                         </div>
                     </div>
                 </div>
@@ -634,7 +634,7 @@ const PatientWorkspace = () => {
 
                     {/* Manual Task Builder */}
                     <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-slate-800">
-                        <h3 className="font-bold text-indigo-900 dark:text-white mb-4 flex items-center gap-2"><Plus size={18} className="text-indigo-600" /> Create Custom Task</h3>
+                        <h3 className="font-bold text-emerald-900 dark:text-white mb-4 flex items-center gap-2"><Plus size={18} className="text-emerald-600" /> Create Custom Task</h3>
                         <form onSubmit={handleCreateManualTask} className="space-y-4">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
@@ -666,20 +666,20 @@ const PatientWorkspace = () => {
                                     <input type="number" min="1" className="w-full p-2 rounded-lg border border-gray-200 dark:bg-slate-800 dark:border-slate-700 text-sm" value={newTask.reminderInterval} onChange={e => setNewTask({ ...newTask, reminderInterval: parseInt(e.target.value) || 24 })} />
                                 </div>
                             </div>
-                            <button type="submit" className="w-full bg-indigo-600 text-white rounded-lg py-2 font-bold hover:bg-indigo-700 transition-colors">Add Task</button>
+                            <button type="submit" className="w-full bg-emerald-600 text-white rounded-lg py-2 font-bold hover:bg-emerald-700 transition-colors">Add Task</button>
                         </form>
                     </div>
 
                     {/* Video Assigner */}
                     <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-slate-800">
-                        <div className="bg-indigo-50 dark:bg-slate-800 p-4 rounded-xl mb-6">
-                            <h3 className="font-bold text-indigo-900 dark:text-white mb-2">Assign Exercise Video</h3>
+                        <div className="bg-emerald-50 dark:bg-slate-800 p-4 rounded-xl mb-6">
+                            <h3 className="font-bold text-emerald-900 dark:text-white mb-2">Assign Exercise Video</h3>
                             <form onSubmit={handleSearchVideos} className="flex gap-2">
                                 <div className="relative flex-1">
                                     <Search className="absolute left-3 top-3 text-gray-400" size={18} />
                                     <input type="text" placeholder="Search exercises..." value={searchQuery} onChange={(e) => setSearchQuery(e.target.value)} className="w-full pl-10 pr-4 py-2 rounded-lg border border-gray-200 dark:bg-slate-700 dark:border-slate-600 dark:text-white" />
                                 </div>
-                                <button type="submit" className="bg-indigo-600 text-white px-6 rounded-lg font-medium hover:bg-indigo-700">Search</button>
+                                <button type="submit" className="bg-emerald-600 text-white px-6 rounded-lg font-medium hover:bg-emerald-700">Search</button>
                             </form>
                         </div>
                         <div className="space-y-4">
@@ -696,12 +696,12 @@ const PatientWorkspace = () => {
                                                     <span className="text-xs text-gray-500 font-bold uppercase mr-1">Reset In:</span>
                                                     {['d', 'h', 'm', 's'].map(u => (
                                                         <div key={u} className="flex items-center">
-                                                            <input type="number" min="0" placeholder="0" value={timer[u]} onChange={(e) => handleTimerChange(video._id, u, e.target.value)} className="w-10 h-8 text-center text-sm border border-gray-200 rounded-md focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500" />
+                                                            <input type="number" min="0" placeholder="0" value={timer[u]} onChange={(e) => handleTimerChange(video._id, u, e.target.value)} className="w-10 h-8 text-center text-sm border border-gray-200 rounded-md focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" />
                                                             <span className="text-xs text-gray-400 ml-1 mr-2">{u}</span>
                                                         </div>
                                                     ))}
                                                 </div>
-                                                <button onClick={() => handleAssignVideo(video)} className="flex items-center gap-1 bg-indigo-600 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-indigo-700 transition-colors ml-auto"><Plus size={16} /> Assign</button>
+                                                <button onClick={() => handleAssignVideo(video)} className="flex items-center gap-1 bg-emerald-600 text-white px-4 py-2 rounded-lg text-sm font-bold hover:bg-emerald-700 transition-colors ml-auto"><Plus size={16} /> Assign</button>
                                             </div>
                                         </div>
                                     </div>
@@ -716,11 +716,11 @@ const PatientWorkspace = () => {
             <div className="mt-8 border-t border-gray-200 dark:border-slate-800 pt-8">
                 <div className="flex items-center justify-between mb-6">
                     <h2 className="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                        <ClipboardList className="text-indigo-600" /> Recovery Plan & Progress
+                        <ClipboardList className="text-emerald-600" /> Recovery Plan & Progress
                     </h2>
                     <div className="flex gap-2">
                         {!isModifyingPlan ? (
-                            <button onClick={() => setIsModifyingPlan(true)} className="text-sm font-medium text-indigo-600 hover:bg-indigo-50 px-3 py-1.5 rounded-lg transition-colors border border-indigo-200">
+                            <button onClick={() => setIsModifyingPlan(true)} className="text-sm font-medium text-emerald-600 hover:bg-emerald-50 px-3 py-1.5 rounded-lg transition-colors border border-emerald-200">
                                 Modify Plan
                             </button>
                         ) : (
@@ -759,16 +759,16 @@ const PatientWorkspace = () => {
                                 <p className="text-gray-500 font-medium mb-1">Completion Rate</p>
                                 <h3 className="text-3xl font-bold text-gray-900 dark:text-white">{progressPercentage}%</h3>
                             </div>
-                            <div className="w-16 h-16 rounded-full bg-indigo-50 dark:bg-slate-800 flex items-center justify-center text-indigo-600 font-bold text-xl ring-4 ring-indigo-50/50">
+                            <div className="w-16 h-16 rounded-full bg-emerald-50 dark:bg-slate-800 flex items-center justify-center text-emerald-600 font-bold text-xl ring-4 ring-indigo-50/50">
                                 {completedTasks}/{totalTasks}
                             </div>
                         </div>
                         <div className="w-full bg-gray-100 dark:bg-slate-800 rounded-full h-3 mb-8 overflow-hidden">
-                            <div className="bg-indigo-600 h-3 rounded-full transition-all duration-1000 ease-out" style={{ width: `${progressPercentage}%` }}></div>
+                            <div className="bg-emerald-600 h-3 rounded-full transition-all duration-1000 ease-out" style={{ width: `${progressPercentage}%` }}></div>
                         </div>
 
                         <h4 className="font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-                            <List size={18} className="text-indigo-600" /> Assigned Tasks
+                            <List size={18} className="text-emerald-600" /> Assigned Tasks
                         </h4>
 
                         <div className="space-y-3 max-h-[600px] overflow-y-auto pr-2">
@@ -781,17 +781,17 @@ const PatientWorkspace = () => {
                                         <div key={task._id}
                                             onClick={() => isModifyingPlan && handleToggleTaskSelection(task._id)}
                                             className={`p-3 rounded-xl border transition-all 
-                                                ${isModifyingPlan && selectedTaskIds.has(task._id) ? 'bg-indigo-50 border-indigo-300 dark:bg-indigo-900/20' : 'bg-gray-50 dark:bg-slate-800 border-gray-100 dark:border-slate-700'}
-                                                ${isModifyingPlan ? 'cursor-pointer hover:border-indigo-200' : ''}
+                                                ${isModifyingPlan && selectedTaskIds.has(task._id) ? 'bg-emerald-50 border-emerald-300 dark:bg-emerald-900/20' : 'bg-gray-50 dark:bg-slate-800 border-gray-100 dark:border-slate-700'}
+                                                ${isModifyingPlan ? 'cursor-pointer hover:border-emerald-200' : ''}
                                         `}>
                                             <div className="flex items-start gap-3">
                                                 {isModifyingPlan && (
-                                                    <div className={`mt-1 w-5 h-5 rounded border flex items-center justify-center transition-colors ${selectedTaskIds.has(task._id) ? 'bg-indigo-600 border-indigo-600 text-white' : 'border-gray-300 bg-white'}`}>
+                                                    <div className={`mt-1 w-5 h-5 rounded border flex items-center justify-center transition-colors ${selectedTaskIds.has(task._id) ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-gray-300 bg-white'}`}>
                                                         {selectedTaskIds.has(task._id) && <CheckSquare size={12} />}
                                                     </div>
                                                 )}
 
-                                                <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${task._type === 'video' ? 'bg-indigo-100 text-indigo-600' : 'bg-yellow-100 text-yellow-600'}`}>
+                                                <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${task._type === 'video' ? 'bg-emerald-100 text-emerald-600' : 'bg-yellow-100 text-yellow-600'}`}>
                                                     {task._type === 'video' ? <Video size={20} /> : <FileText size={20} />}
                                                 </div>
 
@@ -827,7 +827,7 @@ const PatientWorkspace = () => {
                         {/* Updates Section */}
                         <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-slate-800">
                             <h4 className="font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-                                <Activity size={18} className="text-indigo-600" /> Recent Health Updates
+                                <Activity size={18} className="text-emerald-600" /> Recent Health Updates
                             </h4>
                             {updates.length === 0 ? (
                                 <p className="text-gray-400 italic text-sm">No health updates yet.</p>
@@ -853,7 +853,7 @@ const PatientWorkspace = () => {
                         <div className="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-slate-800">
                             <div className="flex items-center justify-between mb-4">
                                 <h4 className="font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                                    <FileText size={18} className="text-indigo-600" /> Uploaded Files
+                                    <FileText size={18} className="text-emerald-600" /> Uploaded Files
                                 </h4>
                                 <button onClick={async () => {
                                     if (!window.confirm("Are you sure you want to clear all updates logs and files?")) return;
@@ -874,7 +874,7 @@ const PatientWorkspace = () => {
                             ) : (
                                 <div className="flex flex-wrap gap-2">
                                     {updates.flatMap(u => u.files || []).map((file, idx) => (
-                                        <a key={idx} href={`http://localhost:5001${file.path}`} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-3 py-2 bg-indigo-50 dark:bg-slate-800 border border-indigo-100 dark:border-slate-700 rounded-lg text-sm text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 transition-colors">
+                                        <a key={idx} href={`http://localhost:5001${file.path}`} target="_blank" rel="noreferrer" className="flex items-center gap-2 px-3 py-2 bg-emerald-50 dark:bg-slate-800 border border-emerald-100 dark:border-slate-700 rounded-lg text-sm text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 transition-colors">
                                             {file.mimeType && file.mimeType.includes('image') ? <Plus size={14} /> : <FileText size={14} />}
                                             <span className="truncate max-w-[150px]">{file.originalName}</span>
                                             <Download size={12} className="opacity-50" />

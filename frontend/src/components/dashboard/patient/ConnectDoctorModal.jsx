@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, X, Stethoscope, ChevronRight, CheckCircle, ArrowRight, Activity, Star, Filter } from 'lucide-react';
 import { DEPARTMENTS, PROBLEM_DEPARTMENT_MAP, CURATED_SPECIALISTS } from '../../../data/departments';
@@ -178,7 +178,7 @@ const ConnectDoctorModal = ({ isOpen, onClose }) => {
                 {/* Header */}
                 <div className="p-6 border-b border-gray-100 dark:border-slate-800 flex justify-between items-center bg-gray-50/50 dark:bg-slate-800/40">
                     <div>
-                        <div className="flex items-center gap-2 text-indigo-600 dark:text-cyan-400 font-bold text-xs uppercase tracking-wider mb-1">
+                        <div className="flex items-center gap-2 text-emerald-600 dark:text-teal-400 font-bold text-xs uppercase tracking-wider mb-1">
                             <Activity size={14} /> MediTrack Specialist Network
                         </div>
                         <h2 className="text-xl font-extrabold text-gray-900 dark:text-white">
@@ -207,7 +207,7 @@ const ConnectDoctorModal = ({ isOpen, onClose }) => {
                                     onChange={(e) => setQuery(e.target.value)}
                                     onKeyDown={(e) => e.key === 'Enter' && handleSearch(suggestedDomain || selectedDepartment)}
                                     placeholder="e.g., lower back stiffness, knee rehab, chest tightness..."
-                                    className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 focus:ring-2 focus:ring-indigo-500 outline-none text-base text-gray-900 dark:text-white"
+                                    className="w-full pl-12 pr-4 py-3.5 rounded-2xl bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 focus:ring-2 focus:ring-emerald-500 outline-none text-base text-gray-900 dark:text-white"
                                 />
                             </div>
 
@@ -218,18 +218,18 @@ const ConnectDoctorModal = ({ isOpen, onClose }) => {
                                         initial={{ opacity: 0, y: 5 }}
                                         animate={{ opacity: 1, y: 0 }}
                                         onClick={() => { setSelectedDepartment(suggestedDomain); handleSearch(suggestedDomain); }}
-                                        className="w-full flex items-center justify-between p-3.5 bg-gradient-to-r from-indigo-50 to-cyan-50 dark:from-indigo-950/40 dark:to-cyan-950/40 rounded-2xl border border-indigo-200 dark:border-indigo-800 text-left group"
+                                        className="w-full flex items-center justify-between p-3.5 bg-gradient-to-r from-indigo-50 to-cyan-50 dark:from-indigo-950/40 dark:to-cyan-950/40 rounded-2xl border border-emerald-200 dark:border-emerald-800 text-left group"
                                     >
                                         <div className="flex items-center gap-3">
-                                            <div className="p-2 rounded-xl bg-indigo-600 text-white">
+                                            <div className="p-2 rounded-xl bg-emerald-600 text-white">
                                                 <Stethoscope size={18} />
                                             </div>
                                             <div>
-                                                <span className="text-xs text-indigo-600 dark:text-cyan-400 font-bold uppercase tracking-wider block">Recommended Department</span>
+                                                <span className="text-xs text-emerald-600 dark:text-teal-400 font-bold uppercase tracking-wider block">Recommended Department</span>
                                                 <span className="text-sm font-bold text-gray-900 dark:text-white">Consult a {suggestedDomain} Specialist</span>
                                             </div>
                                         </div>
-                                        <ChevronRight size={18} className="text-indigo-600 group-hover:translate-x-1 transition-transform" />
+                                        <ChevronRight size={18} className="text-emerald-600 group-hover:translate-x-1 transition-transform" />
                                     </motion.button>
                                 )}
                             </AnimatePresence>
@@ -242,7 +242,7 @@ const ConnectDoctorModal = ({ isOpen, onClose }) => {
                                 <div className="grid grid-cols-2 gap-2 max-h-56 overflow-y-auto pr-1">
                                     <button
                                         onClick={() => handleSearch('All')}
-                                        className="p-3 text-left rounded-xl bg-gray-50 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-slate-700 border border-transparent hover:border-indigo-300 transition-all font-semibold text-xs text-gray-800 dark:text-gray-200"
+                                        className="p-3 text-left rounded-xl bg-gray-50 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-slate-700 border border-transparent hover:border-emerald-300 transition-all font-semibold text-xs text-gray-800 dark:text-gray-200"
                                     >
                                         All Departments
                                     </button>
@@ -250,7 +250,7 @@ const ConnectDoctorModal = ({ isOpen, onClose }) => {
                                         <button
                                             key={dept.id}
                                             onClick={() => { setSelectedDepartment(dept.id); handleSearch(dept.id); }}
-                                            className="p-2.5 text-left rounded-xl bg-gray-50 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-slate-700 border border-transparent hover:border-indigo-300 transition-all font-medium text-xs text-gray-800 dark:text-gray-200 truncate"
+                                            className="p-2.5 text-left rounded-xl bg-gray-50 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-slate-700 border border-transparent hover:border-emerald-300 transition-all font-medium text-xs text-gray-800 dark:text-gray-200 truncate"
                                         >
                                             {dept.name}
                                         </button>
@@ -260,7 +260,7 @@ const ConnectDoctorModal = ({ isOpen, onClose }) => {
 
                             <button
                                 onClick={() => handleSearch(selectedDepartment)}
-                                className="w-full py-3.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-2xl font-bold shadow-lg shadow-indigo-500/20 transition-all flex items-center justify-center gap-2 text-sm"
+                                className="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-bold shadow-lg shadow-emerald-500/20 transition-all flex items-center justify-center gap-2 text-sm"
                             >
                                 Browse All Available Specialists <ArrowRight size={16} />
                             </button>
@@ -273,7 +273,7 @@ const ConnectDoctorModal = ({ isOpen, onClose }) => {
                             <div className="flex items-center justify-between pb-2">
                                 <button
                                     onClick={() => setStep(1)}
-                                    className="text-xs font-bold text-indigo-600 dark:text-cyan-400 hover:underline"
+                                    className="text-xs font-bold text-emerald-600 dark:text-teal-400 hover:underline"
                                 >
                                     ← Back to Departments
                                 </button>
@@ -288,17 +288,17 @@ const ConnectDoctorModal = ({ isOpen, onClose }) => {
                                 doctors.map(doc => (
                                     <div
                                         key={doc._id}
-                                        className="p-4 rounded-2xl bg-gray-50 dark:bg-slate-800/80 border border-gray-100 dark:border-slate-700/60 flex items-center justify-between hover:border-indigo-500 transition-all"
+                                        className="p-4 rounded-2xl bg-gray-50 dark:bg-slate-800/80 border border-gray-100 dark:border-slate-700/60 flex items-center justify-between hover:border-emerald-500 transition-all"
                                     >
                                         <div className="flex items-center gap-3">
-                                            <div className="w-12 h-12 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-lg">
+                                            <div className="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/50 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-lg">
                                                 {doc.firstName[0]}
                                             </div>
                                             <div>
                                                 <h4 className="font-bold text-sm text-gray-900 dark:text-white">
                                                     Dr. {doc.firstName} {doc.lastName}
                                                 </h4>
-                                                <p className="text-xs text-indigo-600 dark:text-cyan-400 font-semibold">{doc.domain}</p>
+                                                <p className="text-xs text-emerald-600 dark:text-teal-400 font-semibold">{doc.domain}</p>
                                                 <span className="text-xs text-gray-400">{doc.experience || '8+ Yrs'} • {doc.patientsTreated || '500+'} patients</span>
                                             </div>
                                         </div>
@@ -312,7 +312,7 @@ const ConnectDoctorModal = ({ isOpen, onClose }) => {
                                             </button>
                                             <button
                                                 onClick={() => handleSelectDoctor(doc)}
-                                                className="px-4 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs rounded-xl shadow-sm"
+                                                className="px-4 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-sm"
                                             >
                                                 Connect
                                             </button>
@@ -328,19 +328,19 @@ const ConnectDoctorModal = ({ isOpen, onClose }) => {
                         <div className="space-y-4">
                             <button
                                 onClick={() => setStep(2)}
-                                className="text-xs font-bold text-indigo-600 dark:text-cyan-400 hover:underline"
+                                className="text-xs font-bold text-emerald-600 dark:text-teal-400 hover:underline"
                             >
                                 ← Back to Doctors
                             </button>
 
                             <div className="text-center py-2">
-                                <div className="w-20 h-20 rounded-2xl bg-indigo-100 dark:bg-indigo-900/40 text-indigo-600 dark:text-indigo-400 font-bold text-3xl mx-auto flex items-center justify-center mb-3">
+                                <div className="w-20 h-20 rounded-2xl bg-emerald-100 dark:bg-emerald-900/40 text-emerald-600 dark:text-emerald-400 font-bold text-3xl mx-auto flex items-center justify-center mb-3">
                                     {selectedDoctor.firstName[0]}
                                 </div>
                                 <h3 className="text-xl font-bold text-gray-900 dark:text-white">
                                     Dr. {selectedDoctor.firstName} {selectedDoctor.lastName}
                                 </h3>
-                                <p className="text-sm font-semibold text-indigo-600 dark:text-cyan-400">{selectedDoctor.domain}</p>
+                                <p className="text-sm font-semibold text-emerald-600 dark:text-teal-400">{selectedDoctor.domain}</p>
                             </div>
 
                             <div className="bg-gray-50 dark:bg-slate-800 p-4 rounded-2xl text-sm space-y-2">
@@ -356,7 +356,7 @@ const ConnectDoctorModal = ({ isOpen, onClose }) => {
 
                             <button
                                 onClick={() => handleSelectDoctor(selectedDoctor)}
-                                className="w-full py-3.5 bg-indigo-600 text-white rounded-2xl font-bold text-sm shadow-md"
+                                className="w-full py-3.5 bg-emerald-600 text-white rounded-2xl font-bold text-sm shadow-md"
                             >
                                 Proceed to Request Consultation
                             </button>
@@ -376,12 +376,12 @@ const ConnectDoctorModal = ({ isOpen, onClose }) => {
                                 </div>
                             ) : (
                                 <>
-                                    <div className="flex items-center gap-3 p-3.5 bg-indigo-50 dark:bg-indigo-950/40 rounded-2xl border border-indigo-100 dark:border-indigo-900/50">
-                                        <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold">
+                                    <div className="flex items-center gap-3 p-3.5 bg-emerald-50 dark:bg-emerald-950/40 rounded-2xl border border-emerald-100 dark:border-emerald-900/50">
+                                        <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold">
                                             {selectedDoctor.firstName[0]}
                                         </div>
                                         <div>
-                                            <p className="text-xs text-indigo-600 dark:text-indigo-400 font-bold uppercase tracking-wider">{selectedDoctor.domain}</p>
+                                            <p className="text-xs text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-wider">{selectedDoctor.domain}</p>
                                             <p className="font-bold text-sm text-gray-900 dark:text-white">Dr. {selectedDoctor.firstName} {selectedDoctor.lastName}</p>
                                         </div>
                                     </div>
@@ -394,7 +394,7 @@ const ConnectDoctorModal = ({ isOpen, onClose }) => {
                                             value={connectionMsg}
                                             onChange={(e) => setConnectionMsg(e.target.value)}
                                             rows={3}
-                                            className="w-full p-3.5 border border-gray-200 dark:border-slate-700 rounded-2xl bg-gray-50 dark:bg-slate-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm resize-none"
+                                            className="w-full p-3.5 border border-gray-200 dark:border-slate-700 rounded-2xl bg-gray-50 dark:bg-slate-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-emerald-500 outline-none text-sm resize-none"
                                             placeholder="Describe current symptoms, recent treatments, or rehabilitation goals..."
                                         />
                                     </div>
@@ -420,10 +420,10 @@ const ConnectDoctorModal = ({ isOpen, onClose }) => {
                                                                     ? prev.filter(id => id !== doc._id)
                                                                     : [...prev, doc._id]
                                                             )}
-                                                            className="rounded text-indigo-600"
+                                                            className="rounded text-emerald-600"
                                                         />
                                                         <span className="font-semibold text-gray-800 dark:text-gray-200 truncate">{doc.title}</span>
-                                                        <span className="ml-auto text-[10px] font-bold text-indigo-600 dark:text-cyan-400 uppercase">{doc.category}</span>
+                                                        <span className="ml-auto text-[10px] font-bold text-emerald-600 dark:text-teal-400 uppercase">{doc.category}</span>
                                                     </label>
                                                 ))}
                                             </div>
@@ -446,7 +446,7 @@ const ConnectDoctorModal = ({ isOpen, onClose }) => {
                                         <button
                                             onClick={handleConnectSubmit}
                                             disabled={status === 'loading'}
-                                            className="flex-1 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-lg shadow-indigo-500/20 text-sm flex items-center justify-center gap-2"
+                                            className="flex-1 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-lg shadow-emerald-500/20 text-sm flex items-center justify-center gap-2"
                                         >
                                             {status === 'loading' ? 'Submitting...' : 'Send Request'}
                                             <ArrowRight size={16} />

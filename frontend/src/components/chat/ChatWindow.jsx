@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import { Send, X, MessageSquare, Check, CheckCheck } from 'lucide-react';
 import axios from 'axios';
 import { useSocket } from '../../context/SocketContext';
@@ -92,14 +92,14 @@ const ChatWindow = ({ connectionId, recipientName, currentUserRole, onClose }) =
     return (
         <div className="flex flex-col h-full bg-white dark:bg-slate-900 shadow-xl rounded-xl overflow-hidden border border-gray-200 dark:border-slate-800">
             {/* Header */}
-            <div className="bg-indigo-600 p-4 text-white flex justify-between items-center shrink-0">
+            <div className="bg-emerald-600 p-4 text-white flex justify-between items-center shrink-0">
                 <div className="flex items-center gap-2">
                     <MessageSquare size={20} />
                     <h3 className="font-bold">Chat with {recipientName}</h3>
                     <div className={`w-2 h-2 rounded-full ${socket?.connected ? 'bg-green-400' : 'bg-red-400 animate-pulse'}`} title={socket?.connected ? 'Connected' : 'Disconnected'}></div>
                 </div>
                 {onClose && (
-                    <button onClick={onClose} className="hover:bg-indigo-700 p-1 rounded transition-colors">
+                    <button onClick={onClose} className="hover:bg-emerald-700 p-1 rounded transition-colors">
                         <X size={20} />
                     </button>
                 )}
@@ -118,12 +118,12 @@ const ChatWindow = ({ connectionId, recipientName, currentUserRole, onClose }) =
                             <div key={index} className={`flex ${isMe ? 'justify-end' : 'justify-start'}`}>
                                 <div
                                     className={`max-w-[80%] rounded-2xl px-4 py-2 text-sm shadow-sm ${isMe
-                                        ? 'bg-indigo-600 text-white rounded-br-none'
+                                        ? 'bg-emerald-600 text-white rounded-br-none'
                                         : 'bg-white dark:bg-slate-800 text-gray-800 dark:text-gray-200 border border-gray-100 dark:border-slate-700 rounded-bl-none'
                                         }`}
                                 >
                                     <p>{msg.message}</p>
-                                    <div className={`flex items-center justify-end gap-1 mt-1 ${isMe ? 'text-indigo-200' : 'text-gray-400'}`}>
+                                    <div className={`flex items-center justify-end gap-1 mt-1 ${isMe ? 'text-emerald-200' : 'text-gray-400'}`}>
                                         <span className="text-[10px]">{new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
                                         {isMe && (
                                             msg.read ? <CheckCheck size={12} /> : <Check size={12} />
@@ -144,12 +144,12 @@ const ChatWindow = ({ connectionId, recipientName, currentUserRole, onClose }) =
                     value={newMessage}
                     onChange={(e) => setNewMessage(e.target.value)}
                     placeholder="Type a message..."
-                    className="flex-1 p-2 bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 dark:text-white"
+                    className="flex-1 p-2 bg-gray-50 dark:bg-slate-800 border border-gray-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 dark:text-white"
                 />
                 <button
                     type="submit"
                     disabled={!newMessage.trim()}
-                    className="bg-indigo-600 text-white p-2.5 rounded-lg hover:bg-indigo-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="bg-emerald-600 text-white p-2.5 rounded-lg hover:bg-emerald-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                     <Send size={20} />
                 </button>

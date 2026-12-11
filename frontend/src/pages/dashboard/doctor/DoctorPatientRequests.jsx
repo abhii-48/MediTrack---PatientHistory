@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Check, X, Clock, AlertCircle, Search, User, Filter } from 'lucide-react';
@@ -90,7 +90,7 @@ const DoctorPatientRequests = () => {
                             key={tab}
                             onClick={() => setActiveTab(tab)}
                             className={`px-5 py-2 rounded-lg text-sm font-medium transition-all duration-200 capitalize ${activeTab === tab
-                                    ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20'
+                                    ? 'bg-emerald-600 text-white shadow-md shadow-emerald-500/20'
                                     : 'text-gray-500 hover:text-gray-800 dark:hover:text-gray-300'
                                 }`}
                         >
@@ -122,7 +122,7 @@ const DoctorPatientRequests = () => {
                                 {/* Patient Info */}
                                 <div className="flex-1">
                                     <div className="flex items-center gap-3 mb-2">
-                                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-indigo-500 flex items-center justify-center text-white font-bold">
+                                        <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-emerald-500 flex items-center justify-center text-white font-bold">
                                             {req.patient?.firstName?.[0] || 'P'}
                                         </div>
                                         <div>
@@ -135,7 +135,7 @@ const DoctorPatientRequests = () => {
 
                                     <div className="bg-gray-50 dark:bg-slate-800/50 p-4 rounded-xl mt-3">
                                         <div className="mb-2">
-                                            <span className="text-xs font-semibold text-indigo-500 uppercase tracking-wide">Problem Domain</span>
+                                            <span className="text-xs font-semibold text-emerald-500 uppercase tracking-wide">Problem Domain</span>
                                             <p className="text-sm font-medium text-gray-800 dark:text-gray-200">{req.problem}</p>
                                         </div>
                                         <div>
@@ -150,7 +150,7 @@ const DoctorPatientRequests = () => {
                                     <div className="flex flex-col justify-center gap-3 min-w-[140px]">
                                         <button
                                             onClick={() => handleAccept(req._id)}
-                                            className="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold text-sm transition-colors flex items-center justify-center gap-2"
+                                            className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-semibold text-sm transition-colors flex items-center justify-center gap-2"
                                         >
                                             <Check size={16} /> Accept
                                         </button>
@@ -202,7 +202,7 @@ const DoctorPatientRequests = () => {
                                 value={declineReason}
                                 onChange={(e) => setDeclineReason(e.target.value)}
                                 placeholder="E.g., I am not specializing in this area..."
-                                className="w-full h-32 p-4 rounded-xl bg-gray-50 dark:bg-slate-800 border-none outline-none focus:ring-2 ring-indigo-500/50 resize-none text-gray-700 dark:text-gray-200 mb-6"
+                                className="w-full h-32 p-4 rounded-xl bg-gray-50 dark:bg-slate-800 border-none outline-none focus:ring-2 ring-emerald-500/50 resize-none text-gray-700 dark:text-gray-200 mb-6"
                             />
                             <div className="flex gap-3">
                                 <button

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import axios from 'axios'; // We should probably use a global axios instance or fetch
 import { Bell, X, CheckCircle, AlertCircle, Info } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -98,7 +98,7 @@ const NotificationCenter = () => {
                                                 // Unread: Transparent Red as requested by user for Decline/Critical
                                                 ? notif.type === 'decline'
                                                     ? 'bg-red-500/10 hover:bg-red-500/20'
-                                                    : 'bg-indigo-50 dark:bg-indigo-900/10'
+                                                    : 'bg-emerald-50 dark:bg-emerald-900/10'
                                                 : 'hover:bg-gray-50 dark:hover:bg-slate-800'
                                             }
                                         `}
@@ -107,7 +107,7 @@ const NotificationCenter = () => {
                                             <div className="mt-0.5 shrink-0">
                                                 {notif.type === 'decline' && <AlertCircle size={18} className="text-red-500" />}
                                                 {notif.type === 'success' && <CheckCircle size={18} className="text-green-500" />}
-                                                {notif.type === 'info' && <Info size={18} className="text-blue-500" />}
+                                                {notif.type === 'info' && <Info size={18} className="text-teal-500" />}
                                             </div>
                                             <div>
                                                 <p className={`text-sm ${!notif.read ? 'font-semibold text-gray-900 dark:text-white' : 'text-gray-600 dark:text-gray-400'}`}>

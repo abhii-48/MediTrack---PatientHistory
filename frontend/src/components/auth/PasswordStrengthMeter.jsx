@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion';
+﻿import { motion } from 'framer-motion';
 import { Check, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
@@ -30,7 +30,7 @@ const PasswordStrengthMeter = ({ password }) => {
     const getStrengthColor = () => {
         if (strength <= 1) return 'bg-red-500';
         if (strength <= 3) return 'bg-yellow-500';
-        if (strength === 4) return 'bg-blue-500';
+        if (strength === 4) return 'bg-teal-500';
         return 'bg-green-500';
     };
 
@@ -56,7 +56,7 @@ const PasswordStrengthMeter = ({ password }) => {
 
             <p className={`text-xs text-right font-medium transition-colors ${strength <= 1 ? 'text-red-500' :
                     strength <= 3 ? 'text-yellow-600' :
-                        strength === 4 ? 'text-blue-600' : 'text-green-600'
+                        strength === 4 ? 'text-emerald-600' : 'text-green-600'
                 }`}>
                 {getLabel()}
             </p>

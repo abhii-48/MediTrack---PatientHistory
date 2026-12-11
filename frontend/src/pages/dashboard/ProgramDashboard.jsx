@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import {
@@ -164,7 +164,7 @@ const ProgramDashboard = () => {
             <p className="text-sm bg-red-50 px-4 py-2 rounded-lg border border-red-100">{error}</p>
             <button
                 onClick={() => window.location.reload()}
-                className="mt-4 text-indigo-600 hover:underline"
+                className="mt-4 text-emerald-600 hover:underline"
             >
                 Retry
             </button>
@@ -240,7 +240,7 @@ const ProgramDashboard = () => {
                 <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-800 h-full flex flex-col justify-between">
                     <div>
                         <h2 className="font-bold text-lg mb-4 flex items-center gap-2">
-                            <Activity className="text-indigo-600" size={20} /> Current Check-in
+                            <Activity className="text-emerald-600" size={20} /> Current Check-in
                         </h2>
                         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2 flex justify-between">
                             <span>Pain Level</span>
@@ -265,7 +265,7 @@ const ProgramDashboard = () => {
                     <button
                         onClick={handleUpdatePain}
                         disabled={isUpdatingPain || program.status !== 'accepted'}
-                        className="w-full py-3 bg-indigo-600 text-white rounded-xl font-bold hover:bg-indigo-700 transition-colors shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full py-3 bg-emerald-600 text-white rounded-xl font-bold hover:bg-emerald-700 transition-colors shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         {isUpdatingPain ? 'Updating...' : 'Update Pain Level'}
                     </button>
@@ -275,7 +275,7 @@ const ProgramDashboard = () => {
                 <div className="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-gray-100 dark:border-slate-800 h-full flex flex-col justify-between">
                     <div>
                         <h2 className="font-bold text-lg mb-4 flex items-center gap-2">
-                            <FileText className="text-blue-500" size={20} /> Upload Reports
+                            <FileText className="text-teal-500" size={20} /> Upload Reports
                         </h2>
                         <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
                             Upload Progress (Optional)
@@ -309,7 +309,7 @@ const ProgramDashboard = () => {
                     <button
                         onClick={handleUploadFiles}
                         disabled={isUploadingFiles || files.length === 0 || program.status !== 'accepted'}
-                        className="w-full py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-colors shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full py-3 bg-emerald-600 text-white rounded-xl font-bold hover:bg-emerald-700 transition-colors shadow-lg disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                         {isUploadingFiles ? 'Uploading...' : 'Upload Files'}
                     </button>
@@ -341,7 +341,7 @@ const ProgramDashboard = () => {
                                     alert("Doctor notified of your progress!");
                                 } catch (e) { console.error(e); alert("Failed to notify."); }
                             }}
-                            className="text-sm text-indigo-600 font-bold hover:text-indigo-800 transition-colors"
+                            className="text-sm text-emerald-600 font-bold hover:text-indigo-800 transition-colors"
                         >
                             Notify Doctor of Progress
                         </button>
@@ -376,7 +376,7 @@ const ProgramDashboard = () => {
                                                 className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 transition-colors cursor-pointer 
                                                 ${isCompleted
                                                         ? 'bg-green-100 text-green-600'
-                                                        : isVideo ? 'bg-indigo-50 text-indigo-600 hover:bg-indigo-100' : 'bg-orange-50 text-orange-600'}`}
+                                                        : isVideo ? 'bg-emerald-50 text-emerald-600 hover:bg-emerald-100' : 'bg-orange-50 text-orange-600'}`}
                                                 onClick={() => isVideo && setActiveVideo({ youtubeId: task.youtubeId, title: task.videoTitle })}
                                             >
                                                 {isCompleted ? <CheckCircle size={22} fill="currentColor" /> : (
@@ -411,7 +411,7 @@ const ProgramDashboard = () => {
                                                 className={`flex items-center gap-2 px-4 py-2 rounded-lg font-bold text-sm transition-all
                                                 ${isCompleted
                                                         ? 'bg-transparent text-green-600 cursor-default'
-                                                        : 'bg-indigo-600 text-white hover:bg-indigo-700 shadow-md active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 disabled:bg-indigo-400'}`}
+                                                        : 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-md active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 disabled:bg-emerald-400'}`}
                                             >
                                                 {isCompleted ? (
                                                     <>

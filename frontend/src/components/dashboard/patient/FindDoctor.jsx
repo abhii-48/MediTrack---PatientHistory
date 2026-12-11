@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
     Search, 
@@ -196,15 +196,15 @@ const FindDoctor = () => {
     return (
         <div className="space-y-8 min-h-[85vh] max-w-7xl mx-auto pb-16">
             {/* Header Banner */}
-            <div className="relative rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 md:p-12 text-white shadow-xl overflow-hidden border border-slate-800">
-                <div className="absolute right-0 top-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="relative rounded-3xl bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 p-8 md:p-12 text-white shadow-xl overflow-hidden border border-slate-800">
+                <div className="absolute right-0 top-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
                 <div className="relative z-10 max-w-3xl">
-                    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-500/20 text-indigo-300 text-xs font-semibold uppercase tracking-wider mb-4 border border-indigo-500/30">
+                    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold uppercase tracking-wider mb-4 border border-emerald-500/30">
                         <Sparkles size={14} /> Multi-Department Clinical Network
                     </div>
                     <h1 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">
                         Find Specialists & <br className="hidden sm:block" />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-indigo-400">
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-teal-400 to-emerald-400">
                             Coordinate Your Care Team
                         </span>
                     </h1>
@@ -227,7 +227,7 @@ const FindDoctor = () => {
                         </div>
                         <button
                             onClick={() => fetchDoctors(selectedDepartment, query)}
-                            className="px-6 py-3.5 bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2 whitespace-nowrap"
+                            className="px-6 py-3.5 bg-gradient-to-r from-teal-500 to-emerald-600 hover:from-teal-400 hover:to-emerald-500 text-white font-bold rounded-2xl shadow-lg transition-all flex items-center justify-center gap-2 whitespace-nowrap"
                         >
                             <Search size={18} /> Search Specialists
                         </button>
@@ -240,13 +240,13 @@ const FindDoctor = () => {
                                 initial={{ opacity: 0, y: 8 }}
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0, y: -8 }}
-                                className="mt-4 inline-flex items-center gap-3 bg-white/15 backdrop-blur-md px-4 py-2 rounded-xl border border-cyan-400/30 text-sm"
+                                className="mt-4 inline-flex items-center gap-3 bg-white/15 backdrop-blur-md px-4 py-2 rounded-xl border border-teal-400/30 text-sm"
                             >
-                                <Sparkles size={16} className="text-cyan-400" />
+                                <Sparkles size={16} className="text-teal-400" />
                                 <span>Suggested department based on symptoms:</span>
                                 <button
                                     onClick={() => handleDepartmentSelect(suggestedDepartment)}
-                                    className="font-bold text-cyan-300 hover:text-white underline underline-offset-2 flex items-center gap-1"
+                                    className="font-bold text-teal-300 hover:text-white underline underline-offset-2 flex items-center gap-1"
                                 >
                                     {suggestedDepartment} <ArrowRight size={14} />
                                 </button>
@@ -260,7 +260,7 @@ const FindDoctor = () => {
             <div className="space-y-3">
                 <div className="flex items-center justify-between">
                     <h3 className="text-base font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                        <Filter size={18} className="text-indigo-600 dark:text-indigo-400" />
+                        <Filter size={18} className="text-emerald-600 dark:text-emerald-400" />
                         Browse by Clinical Department
                     </h3>
                     <span className="text-xs text-gray-500">{doctors.length} Specialists Available</span>
@@ -271,8 +271,8 @@ const FindDoctor = () => {
                         onClick={() => handleDepartmentSelect('All')}
                         className={`px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all border ${
                             selectedDepartment === 'All'
-                                ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-500/20'
-                                : 'bg-white dark:bg-slate-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-slate-700 hover:border-indigo-400'
+                                ? 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-500/20'
+                                : 'bg-white dark:bg-slate-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-slate-700 hover:border-emerald-400'
                         }`}
                     >
                         All Departments
@@ -283,8 +283,8 @@ const FindDoctor = () => {
                             onClick={() => handleDepartmentSelect(dept.id)}
                             className={`px-4 py-2 rounded-xl text-sm font-semibold whitespace-nowrap transition-all border flex items-center gap-2 ${
                                 selectedDepartment === dept.id
-                                    ? 'bg-indigo-600 text-white border-indigo-600 shadow-md shadow-indigo-500/20'
-                                    : 'bg-white dark:bg-slate-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-slate-700 hover:border-indigo-400'
+                                    ? 'bg-emerald-600 text-white border-emerald-600 shadow-md shadow-emerald-500/20'
+                                    : 'bg-white dark:bg-slate-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-slate-700 hover:border-emerald-400'
                             }`}
                         >
                             <span>{dept.name}</span>
@@ -308,7 +308,7 @@ const FindDoctor = () => {
                         <p className="text-gray-500 text-sm max-w-sm mb-4">Try clearing your search query or selecting "All Departments".</p>
                         <button
                             onClick={() => { setSelectedDepartment('All'); setQuery(''); fetchDoctors('All', ''); }}
-                            className="px-6 py-2 bg-indigo-600 text-white text-sm font-bold rounded-xl"
+                            className="px-6 py-2 bg-emerald-600 text-white text-sm font-bold rounded-xl"
                         >
                             Reset Filters
                         </button>
@@ -317,7 +317,7 @@ const FindDoctor = () => {
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {doctors.map(doc => {
                             const deptMatch = DEPARTMENTS.find(d => d.id === doc.domain) || {
-                                badgeColor: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/40 dark:text-indigo-300 border-indigo-200 dark:border-indigo-900'
+                                badgeColor: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 border-emerald-200 dark:border-emerald-900'
                             };
 
                             return (
@@ -325,17 +325,17 @@ const FindDoctor = () => {
                                     key={doc._id}
                                     initial={{ opacity: 0, y: 15 }}
                                     animate={{ opacity: 1, y: 0 }}
-                                    className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-gray-100 dark:border-slate-800 hover:border-indigo-500/50 dark:hover:border-indigo-500/50 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
+                                    className="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-gray-100 dark:border-slate-800 hover:border-emerald-500/50 dark:hover:border-emerald-500/50 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group"
                                 >
                                     <div>
                                         {/* Card Top: Avatar & Department */}
                                         <div className="flex items-start justify-between gap-3 mb-4">
                                             <div className="flex items-center gap-3">
-                                                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-cyan-500 text-white flex items-center justify-center font-bold text-xl shadow-md">
+                                                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white flex items-center justify-center font-bold text-xl shadow-md">
                                                     {doc.firstName ? doc.firstName[0] : 'D'}
                                                 </div>
                                                 <div>
-                                                    <h3 className="font-bold text-lg text-gray-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-cyan-400 transition-colors">
+                                                    <h3 className="font-bold text-lg text-gray-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-teal-400 transition-colors">
                                                         Dr. {doc.firstName} {doc.lastName}
                                                     </h3>
                                                     <span className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-semibold border ${deptMatch.badgeColor} mt-1`}>
@@ -385,7 +385,7 @@ const FindDoctor = () => {
                                         </button>
                                         <button
                                             onClick={() => { setSelectedDoctor(doc); setConnectionMsg(`Hello Dr. ${doc.lastName}, I would like to consult with you regarding ${query || doc.domain}.`); }}
-                                            className="flex-1 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-md shadow-indigo-500/20 transition-all flex items-center justify-center gap-1.5"
+                                            className="flex-1 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-500/20 transition-all flex items-center justify-center gap-1.5"
                                         >
                                             Connect <ArrowRight size={14} />
                                         </button>
@@ -414,14 +414,14 @@ const FindDoctor = () => {
                         >
                             <div className="flex items-start justify-between">
                                 <div className="flex items-center gap-4">
-                                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-indigo-500 to-cyan-500 text-white flex items-center justify-center font-bold text-2xl shadow-lg">
+                                    <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white flex items-center justify-center font-bold text-2xl shadow-lg">
                                         {profileModalDoc.firstName[0]}
                                     </div>
                                     <div>
                                         <h3 className="text-xl font-bold text-gray-900 dark:text-white">
                                             Dr. {profileModalDoc.firstName} {profileModalDoc.lastName}
                                         </h3>
-                                        <p className="text-sm font-semibold text-indigo-600 dark:text-cyan-400">
+                                        <p className="text-sm font-semibold text-emerald-600 dark:text-teal-400">
                                             {profileModalDoc.domain}
                                         </p>
                                         <span className="text-xs text-gray-400 font-mono">
@@ -472,7 +472,7 @@ const FindDoctor = () => {
                                         setConnectionMsg(`Hello Dr. ${profileModalDoc.lastName}, I would like to consult with you regarding ${query || profileModalDoc.domain}.`);
                                         setProfileModalDoc(null);
                                     }}
-                                    className="flex-1 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-lg shadow-indigo-500/20"
+                                    className="flex-1 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-lg shadow-emerald-500/20"
                                 >
                                     Connect Now
                                 </button>
@@ -511,12 +511,12 @@ const FindDoctor = () => {
                             </div>
 
                             <div className="p-6 space-y-4">
-                                <div className="flex items-center gap-4 bg-indigo-50/70 dark:bg-indigo-950/40 p-4 rounded-2xl border border-indigo-100 dark:border-indigo-900/50">
-                                    <div className="w-12 h-12 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-bold text-lg">
+                                <div className="flex items-center gap-4 bg-emerald-50/70 dark:bg-emerald-950/40 p-4 rounded-2xl border border-emerald-100 dark:border-emerald-900/50">
+                                    <div className="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-lg">
                                         {selectedDoctor.firstName[0]}
                                     </div>
                                     <div>
-                                        <p className="text-xs text-indigo-600 dark:text-indigo-400 font-bold uppercase tracking-wider">{selectedDoctor.domain}</p>
+                                        <p className="text-xs text-emerald-600 dark:text-emerald-400 font-bold uppercase tracking-wider">{selectedDoctor.domain}</p>
                                         <p className="font-bold text-gray-900 dark:text-white text-base">Dr. {selectedDoctor.firstName} {selectedDoctor.lastName}</p>
                                         <p className="text-xs text-gray-500">ID: {selectedDoctor.doctorId || 'VERIFIED'}</p>
                                     </div>
@@ -530,7 +530,7 @@ const FindDoctor = () => {
                                         rows="3"
                                         value={connectionMsg}
                                         onChange={(e) => setConnectionMsg(e.target.value)}
-                                        className="w-full px-4 py-3 rounded-2xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 outline-none text-sm resize-none"
+                                        className="w-full px-4 py-3 rounded-2xl border border-gray-200 dark:border-slate-700 bg-gray-50 dark:bg-slate-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-emerald-500 outline-none text-sm resize-none"
                                         placeholder="Briefly state your symptoms, current treatment, or rehabilitation goals..."
                                     />
                                 </div>
@@ -556,10 +556,10 @@ const FindDoctor = () => {
                                                                 ? prev.filter(id => id !== doc._id)
                                                                 : [...prev, doc._id]
                                                         )}
-                                                        className="rounded text-indigo-600"
+                                                        className="rounded text-emerald-600"
                                                     />
                                                     <span className="font-semibold text-gray-800 dark:text-gray-200 truncate">{doc.title}</span>
-                                                    <span className="ml-auto text-[10px] font-bold text-indigo-600 dark:text-cyan-400 uppercase">{doc.category}</span>
+                                                    <span className="ml-auto text-[10px] font-bold text-emerald-600 dark:text-teal-400 uppercase">{doc.category}</span>
                                                 </label>
                                             ))}
                                         </div>
@@ -587,7 +587,7 @@ const FindDoctor = () => {
                                 </button>
                                 <button
                                     onClick={handleConnect}
-                                    className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-lg shadow-indigo-500/20 transition-all flex items-center gap-2"
+                                    className="px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-lg shadow-emerald-500/20 transition-all flex items-center gap-2"
                                 >
                                     Send Connection Request <ArrowRight size={16} />
                                 </button>

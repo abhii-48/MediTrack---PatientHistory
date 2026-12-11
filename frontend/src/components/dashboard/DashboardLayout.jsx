@@ -2,6 +2,7 @@ import { Outlet } from 'react-router-dom';
 import Sidebar from './Sidebar';
 import ConnectDoctorModal from './patient/ConnectDoctorModal';
 import NotificationCenter from './NotificationCenter';
+import AiAssistant from './AiAssistant';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { ShieldCheck } from 'lucide-react';
@@ -75,6 +76,7 @@ const DashboardLayout = () => {
                 isOpen={isConnectModalOpen}
                 onClose={() => setIsConnectModalOpen(false)}
             />
+            <AiAssistant />
         </div>
     );
 };

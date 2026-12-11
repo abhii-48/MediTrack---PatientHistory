@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { motion } from 'framer-motion';
 import { User, Bell, Clock, Lock, Shield, Activity, Save, LogOut } from 'lucide-react';
@@ -132,7 +132,7 @@ const DoctorSettings = () => {
         <button
             onClick={() => setActiveTab(id)}
             className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all font-medium ${activeTab === id
-                ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-500/30'
+                ? 'bg-emerald-600 text-white shadow-lg shadow-emerald-500/30'
                 : 'bg-white dark:bg-slate-800 text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-slate-700'
                 }`}
         >
@@ -169,12 +169,12 @@ const DoctorSettings = () => {
                         {activeTab === 'profile' && (
                             <div className="space-y-8">
                                 <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
-                                    <User className="text-indigo-500" /> Doctor Profile
+                                    <User className="text-emerald-500" /> Doctor Profile
                                 </h2>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 bg-gray-50 dark:bg-slate-800/50 p-6 rounded-2xl">
                                     <div className="md:col-span-2 flex items-center gap-4 mb-2">
-                                        <div className="w-16 h-16 rounded-full bg-indigo-100 dark:bg-indigo-900 flex items-center justify-center text-indigo-600 text-2xl font-bold">
+                                        <div className="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-900 flex items-center justify-center text-emerald-600 text-2xl font-bold">
                                             {user?.firstName?.[0]}
                                         </div>
                                         <div>
@@ -204,7 +204,7 @@ const DoctorSettings = () => {
                                                     handleUpdate('availabilityStatus', status);
                                                 }}
                                                 className={`py-3 rounded-xl border-2 font-bold text-sm transition-all ${availability === status
-                                                    ? 'border-indigo-600 bg-indigo-50 text-indigo-700'
+                                                    ? 'border-emerald-600 bg-emerald-50 text-emerald-700'
                                                     : 'border-gray-200 dark:border-slate-700 text-gray-500 hover:border-gray-300'
                                                     }`}
                                             >
@@ -220,7 +220,7 @@ const DoctorSettings = () => {
                         {activeTab === 'notifications' && (
                             <div className="space-y-6">
                                 <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-                                    <Bell className="text-indigo-500" /> Notification Preferences
+                                    <Bell className="text-emerald-500" /> Notification Preferences
                                 </h2>
 
                                 <div className="space-y-4">
@@ -237,7 +237,7 @@ const DoctorSettings = () => {
                                             </div>
                                             <div
                                                 onClick={() => handleToggle(item.id)}
-                                                className={`w-12 h-6 rounded-full p-1 cursor-pointer transition-colors duration-300 ${notifications[item.id] ? 'bg-indigo-600' : 'bg-gray-300'}`}
+                                                className={`w-12 h-6 rounded-full p-1 cursor-pointer transition-colors duration-300 ${notifications[item.id] ? 'bg-emerald-600' : 'bg-gray-300'}`}
                                             >
                                                 <div className={`w-4 h-4 rounded-full bg-white shadow-md transform transition-transform duration-300 ${notifications[item.id] ? 'translate-x-6' : 'translate-x-0'}`} />
                                             </div>
@@ -251,7 +251,7 @@ const DoctorSettings = () => {
                         {activeTab === 'defaults' && (
                             <div className="space-y-6">
                                 <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-                                    <Clock className="text-indigo-500" /> Program Defaults
+                                    <Clock className="text-emerald-500" /> Program Defaults
                                 </h2>
 
                                 <div className="space-y-6">
@@ -288,7 +288,7 @@ const DoctorSettings = () => {
                                     <div className="flex justify-end pt-4">
                                         <button
                                             onClick={() => handleUpdate('programDefaults', programDefaults)}
-                                            className="flex items-center gap-2 px-6 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold"
+                                            className="flex items-center gap-2 px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold"
                                         >
                                             <Save size={18} /> Save Defaults
                                         </button>
@@ -301,7 +301,7 @@ const DoctorSettings = () => {
                         {activeTab === 'security' && (
                             <div className="space-y-8">
                                 <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-6 flex items-center gap-2">
-                                    <Shield className="text-indigo-500" /> Security
+                                    <Shield className="text-emerald-500" /> Security
                                 </h2>
 
                                 <div className="space-y-4">
@@ -310,7 +310,7 @@ const DoctorSettings = () => {
                                         className="w-full flex items-center justify-between p-4 rounded-xl border border-gray-200 dark:border-slate-700 hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors"
                                     >
                                         <span className="font-medium text-gray-700 dark:text-gray-200">Change Password</span>
-                                        <span className="text-indigo-600 text-sm font-bold">Update</span>
+                                        <span className="text-emerald-600 text-sm font-bold">Update</span>
                                     </button>
 
                                     <button
@@ -400,7 +400,7 @@ const DoctorSettings = () => {
                                 </button>
                                 <button
                                     type="submit"
-                                    className="flex-1 py-2 rounded-xl bg-indigo-600 text-white hover:bg-indigo-700 font-bold shadow-lg shadow-indigo-500/20"
+                                    className="flex-1 py-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 font-bold shadow-lg shadow-emerald-500/20"
                                 >
                                     Update Password
                                 </button>

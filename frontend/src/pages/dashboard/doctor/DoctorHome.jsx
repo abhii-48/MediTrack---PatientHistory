@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import axios from 'axios';
 import { Activity, User, ChevronRight, Clock } from 'lucide-react';
@@ -57,7 +57,7 @@ const DoctorHome = () => {
 
             {patients.length === 0 ? (
                 <div className="bg-white dark:bg-slate-900 rounded-3xl p-12 text-center border border-gray-100 dark:border-slate-800 shadow-sm flex flex-col items-center">
-                    <div className="w-20 h-20 bg-indigo-50 dark:bg-slate-800 rounded-full flex items-center justify-center mb-6 text-indigo-600">
+                    <div className="w-20 h-20 bg-emerald-50 dark:bg-slate-800 rounded-full flex items-center justify-center mb-6 text-emerald-600">
                         <User size={40} />
                     </div>
                     <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
@@ -73,14 +73,14 @@ const DoctorHome = () => {
                         <div
                             key={p.connectionId}
                             onClick={() => navigate(`/dashboard/doctor/patient/${p.connectionId}`)}
-                            className="group bg-white dark:bg-slate-900 p-6 rounded-2xl border border-gray-100 dark:border-slate-800 hover:border-indigo-500 dark:hover:border-indigo-500 cursor-pointer transition-all hover:shadow-lg relative"
+                            className="group bg-white dark:bg-slate-900 p-6 rounded-2xl border border-gray-100 dark:border-slate-800 hover:border-emerald-500 dark:hover:border-emerald-500 cursor-pointer transition-all hover:shadow-lg relative"
                         >
                             <div className="flex items-center gap-4 mb-4">
-                                <div className="w-12 h-12 rounded-xl bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 flex items-center justify-center font-bold text-lg">
+                                <div className="w-12 h-12 rounded-xl bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 flex items-center justify-center font-bold text-lg">
                                     {p.patient.firstName[0]}
                                 </div>
                                 <div>
-                                    <h3 className="font-bold text-lg text-gray-900 dark:text-white group-hover:text-indigo-600 transition-colors">
+                                    <h3 className="font-bold text-lg text-gray-900 dark:text-white group-hover:text-emerald-600 transition-colors">
                                         {p.patient.firstName} {p.patient.lastName}
                                     </h3>
                                     <p className="text-xs text-gray-400 font-mono mb-1">ID: {p.patient.patientId}</p>
@@ -92,7 +92,7 @@ const DoctorHome = () => {
                                 <div className="flex items-center gap-2 text-xs font-bold text-green-600 bg-green-50 px-2 py-1 rounded">
                                     <Activity size={14} /> Active
                                 </div>
-                                <div className="text-indigo-600 opacity-0 group-hover:opacity-100 transition-opacity">
+                                <div className="text-emerald-600 opacity-0 group-hover:opacity-100 transition-opacity">
                                     <ChevronRight size={20} />
                                 </div>
                             </div>

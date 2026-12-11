@@ -3,6 +3,7 @@ import { Outlet, useNavigate, useLocation } from 'react-router-dom';
 import { LogOut, Users, Calendar, Activity, User, Settings, Clock, Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
 import axios from 'axios';
+import AiAssistant from './AiAssistant';
 
 const DoctorSidebar = () => {
     const navigate = useNavigate();
@@ -145,6 +146,7 @@ const DoctorDashboardLayout = () => {
                     <Outlet />
                 </main>
             </div>
+            <AiAssistant />
         </div>
     );
 };

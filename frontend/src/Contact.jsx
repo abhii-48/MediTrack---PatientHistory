@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import Navbar from './components/landing/Navbar';
 import { motion } from 'framer-motion';
 
@@ -93,7 +93,7 @@ const Contact = () => {
                                         required
                                         value={formData.name}
                                         onChange={handleChange}
-                                        className="block w-full rounded-md border-gray-300 dark:border-slate-600 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-slate-700 dark:text-white py-3 px-4"
+                                        className="block w-full rounded-md border-gray-300 dark:border-slate-600 shadow-sm focus:border-teal-500 focus:ring-blue-500 dark:bg-slate-700 dark:text-white py-3 px-4"
                                         placeholder="John Doe"
                                     />
                                 </div>
@@ -112,7 +112,7 @@ const Contact = () => {
                                         required
                                         value={formData.email}
                                         onChange={handleChange}
-                                        className="block w-full rounded-md border-gray-300 dark:border-slate-600 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-slate-700 dark:text-white py-3 px-4"
+                                        className="block w-full rounded-md border-gray-300 dark:border-slate-600 shadow-sm focus:border-teal-500 focus:ring-blue-500 dark:bg-slate-700 dark:text-white py-3 px-4"
                                         placeholder="john@example.com"
                                     />
                                 </div>
@@ -129,7 +129,7 @@ const Contact = () => {
                                         id="subject"
                                         value={formData.subject}
                                         onChange={handleChange}
-                                        className="block w-full rounded-md border-gray-300 dark:border-slate-600 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-slate-700 dark:text-white py-3 px-4"
+                                        className="block w-full rounded-md border-gray-300 dark:border-slate-600 shadow-sm focus:border-teal-500 focus:ring-blue-500 dark:bg-slate-700 dark:text-white py-3 px-4"
                                     >
                                         <option value="General Inquiry">General Inquiry</option>
                                         <option value="Technical Issue">Technical Issue</option>
@@ -152,7 +152,7 @@ const Contact = () => {
                                         required
                                         value={formData.message}
                                         onChange={handleChange}
-                                        className="block w-full rounded-md border-gray-300 dark:border-slate-600 shadow-sm focus:border-blue-500 focus:ring-blue-500 dark:bg-slate-700 dark:text-white py-3 px-4"
+                                        className="block w-full rounded-md border-gray-300 dark:border-slate-600 shadow-sm focus:border-teal-500 focus:ring-blue-500 dark:bg-slate-700 dark:text-white py-3 px-4"
                                         placeholder="How can we help you?"
                                     />
                                 </div>
@@ -194,7 +194,7 @@ const Contact = () => {
                                 <button
                                     type="submit"
                                     disabled={status === 'loading'}
-                                    className={`w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors ${status === 'loading' ? 'opacity-75 cursor-not-allowed' : ''
+                                    className={`w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors ${status === 'loading' ? 'opacity-75 cursor-not-allowed' : ''
                                         }`}
                                 >
                                     {status === 'loading' ? (

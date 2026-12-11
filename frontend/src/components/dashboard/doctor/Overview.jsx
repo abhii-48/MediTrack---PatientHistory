@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { User, Clock, CheckCircle, XCircle, MessageSquare } from 'lucide-react';
 
@@ -53,7 +53,7 @@ const DoctorOverview = () => {
                         >
                             {/* Patient Info */}
                             <div className="flex items-center gap-4 min-w-[200px]">
-                                <div className="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center text-indigo-600 font-bold text-lg">
+                                <div className="w-12 h-12 bg-emerald-100 rounded-full flex items-center justify-center text-emerald-600 font-bold text-lg">
                                     {req.patient?.firstName?.[0] || 'P'}
                                 </div>
                                 <div>

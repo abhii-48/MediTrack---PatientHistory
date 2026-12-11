@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import {
     Clock,
@@ -353,7 +353,7 @@ const History = () => {
             case 'Critical': return 'bg-red-100 text-red-800 dark:bg-red-950/60 dark:text-red-300 border-red-300';
             case 'Severe': return 'bg-rose-100 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border-rose-300';
             case 'Moderate': return 'bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300 border-amber-300';
-            default: return 'bg-blue-100 text-blue-800 dark:bg-blue-950/60 dark:text-blue-300 border-blue-200';
+            default: return 'bg-teal-100 text-teal-800 dark:bg-teal-950/60 dark:text-teal-300 border-teal-200';
         }
     };
 
@@ -386,17 +386,17 @@ const History = () => {
     return (
         <div className="max-w-6xl mx-auto py-6 space-y-8 pb-20">
             {/* Header & Medical ID Passport Card */}
-            <div className="relative rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white p-6 md:p-8 shadow-xl border border-slate-800 overflow-hidden">
-                <div className="absolute right-0 top-0 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="relative rounded-3xl bg-gradient-to-r from-slate-900 via-emerald-950 to-slate-900 text-white p-6 md:p-8 shadow-xl border border-slate-800 overflow-hidden">
+                <div className="absolute right-0 top-0 w-80 h-80 bg-teal-500/10 rounded-full blur-3xl pointer-events-none" />
 
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
                     <div className="flex items-center gap-4">
-                        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-cyan-400 to-indigo-600 text-white flex items-center justify-center font-bold text-2xl shadow-lg shadow-indigo-500/20">
+                        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-teal-400 to-emerald-600 text-white flex items-center justify-center font-bold text-2xl shadow-lg shadow-emerald-500/20">
                             {userData?.firstName ? userData.firstName[0] : 'P'}
                         </div>
                         <div>
                             <div className="flex items-center gap-2 mb-1">
-                                <span className="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 text-xs font-bold uppercase tracking-wider">
+                                <span className="px-2.5 py-0.5 rounded-full bg-teal-500/20 text-teal-300 border border-teal-500/30 text-xs font-bold uppercase tracking-wider">
                                     MediTrack Health Passport
                                 </span>
                                 <span className="text-xs text-slate-400 font-mono">
@@ -407,7 +407,7 @@ const History = () => {
                                 {userData?.firstName} {userData?.lastName}
                             </h1>
                             <p className="text-xs md:text-sm text-slate-300 mt-0.5">
-                                Blood Group: <span className="font-bold text-cyan-300">{medicalHistory?.bloodGroup || 'O+'}</span> • Emergency: <span className="text-slate-300">{medicalHistory?.emergencyContact?.name || 'Sarah Jenkins'} ({medicalHistory?.emergencyContact?.phone || '+1 555-0192'})</span>
+                                Blood Group: <span className="font-bold text-teal-300">{medicalHistory?.bloodGroup || 'O+'}</span> • Emergency: <span className="text-slate-300">{medicalHistory?.emergencyContact?.name || 'Sarah Jenkins'} ({medicalHistory?.emergencyContact?.phone || '+1 555-0192'})</span>
                             </p>
                         </div>
                     </div>
@@ -416,7 +416,7 @@ const History = () => {
                     <div className="flex flex-wrap items-center gap-2.5">
                         <button
                             onClick={() => setIsVitalsModalOpen(true)}
-                            className="px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs md:text-sm shadow-md transition-all flex items-center gap-1.5"
+                            className="px-4 py-2.5 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-xs md:text-sm shadow-md transition-all flex items-center gap-1.5"
                         >
                             <HeartPulse size={16} /> Log Vitals
                         </button>
@@ -428,7 +428,7 @@ const History = () => {
                         </button>
                         <button
                             onClick={() => { setRecordCategory('allergies'); setIsAddRecordModalOpen(true); }}
-                            className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs md:text-sm shadow-md transition-all flex items-center gap-1.5"
+                            className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs md:text-sm shadow-md transition-all flex items-center gap-1.5"
                         >
                             <Plus size={16} /> Add Clinical Record
                         </button>
@@ -459,14 +459,14 @@ const History = () => {
                     </div>
                     <div className="bg-white/5 rounded-2xl p-3 border border-white/10">
                         <span className="text-xs text-slate-400 block">Active Prescriptions</span>
-                        <span className="text-lg font-bold text-cyan-400 flex items-center gap-1.5 mt-0.5">
+                        <span className="text-lg font-bold text-teal-400 flex items-center gap-1.5 mt-0.5">
                             <Pill size={16} />
                             {medicalHistory?.currentMedications?.filter(m => m.active)?.length || 0} Active
                         </span>
                     </div>
                     <div className="bg-white/5 rounded-2xl p-3 border border-white/10">
                         <span className="text-xs text-slate-400 block">Latest Blood Pressure</span>
-                        <span className="text-lg font-bold text-indigo-300 flex items-center gap-1.5 mt-0.5">
+                        <span className="text-lg font-bold text-emerald-300 flex items-center gap-1.5 mt-0.5">
                             <HeartPulse size={16} />
                             {latestVitals?.bloodPressureSys && latestVitals?.bloodPressureDia
                                 ? `${latestVitals.bloodPressureSys}/${latestVitals.bloodPressureDia} mmHg`
@@ -490,7 +490,7 @@ const History = () => {
                         onClick={() => setActiveTab(tab.id)}
                         className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-xs md:text-sm whitespace-nowrap transition-all ${
                             activeTab === tab.id
-                                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-500/20'
+                                ? 'bg-emerald-600 text-white shadow-md shadow-emerald-500/20'
                                 : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-slate-800'
                         }`}
                     >
@@ -505,15 +505,15 @@ const History = () => {
                 <div className="space-y-6">
                     {/* Doctor Suggestions & Clinical Notes Banner */}
                     {medicalHistory?.clinicalNotes?.length > 0 && (
-                        <div className="bg-indigo-50/70 dark:bg-indigo-950/30 rounded-3xl p-6 border border-indigo-200 dark:border-indigo-900/60 space-y-3">
-                            <h3 className="font-bold text-base text-indigo-900 dark:text-cyan-300 flex items-center gap-2">
+                        <div className="bg-emerald-50/70 dark:bg-emerald-950/30 rounded-3xl p-6 border border-emerald-200 dark:border-emerald-900/60 space-y-3">
+                            <h3 className="font-bold text-base text-emerald-900 dark:text-teal-300 flex items-center gap-2">
                                 <Stethoscope size={18} /> Doctor Suggestions & Consultation Notes
                             </h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                                 {medicalHistory.clinicalNotes.map((cn, idx) => (
-                                    <div key={idx} className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-indigo-100 dark:border-slate-800 shadow-sm">
+                                    <div key={idx} className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-emerald-100 dark:border-slate-800 shadow-sm">
                                         <div className="flex items-center justify-between text-xs mb-1">
-                                            <span className="font-bold text-indigo-600 dark:text-cyan-400">
+                                            <span className="font-bold text-emerald-600 dark:text-teal-400">
                                                 {cn.doctorName} • {cn.doctorDepartment}
                                             </span>
                                             <span className="text-gray-400">{new Date(cn.date).toLocaleDateString()}</span>
@@ -535,7 +535,7 @@ const History = () => {
                                 </h3>
                                 <button
                                     onClick={() => { setRecordCategory('allergies'); setIsAddRecordModalOpen(true); }}
-                                    className="p-1.5 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-lg text-indigo-600 text-xs font-bold flex items-center gap-1"
+                                    className="p-1.5 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-lg text-emerald-600 text-xs font-bold flex items-center gap-1"
                                 >
                                     <Plus size={14} /> Add
                                 </button>
@@ -580,7 +580,7 @@ const History = () => {
                                 </h3>
                                 <button
                                     onClick={() => { setRecordCategory('chronicConditions'); setIsAddRecordModalOpen(true); }}
-                                    className="p-1.5 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-lg text-indigo-600 text-xs font-bold flex items-center gap-1"
+                                    className="p-1.5 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-lg text-emerald-600 text-xs font-bold flex items-center gap-1"
                                 >
                                     <Plus size={14} /> Add
                                 </button>
@@ -619,19 +619,19 @@ const History = () => {
                         <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-gray-100 dark:border-slate-800 shadow-sm space-y-4">
                             <div className="flex items-center justify-between">
                                 <h3 className="font-bold text-lg text-gray-900 dark:text-white flex items-center gap-2">
-                                    <Pill className="text-cyan-500" size={20} />
+                                    <Pill className="text-teal-500" size={20} />
                                     Current Medications & Prescriptions
                                 </h3>
                                 <div className="flex items-center gap-2">
                                     <button
                                         onClick={() => setActiveTab('medications')}
-                                        className="px-2.5 py-1 rounded-lg bg-cyan-50 dark:bg-cyan-950/40 text-cyan-700 dark:text-cyan-300 text-xs font-bold"
+                                        className="px-2.5 py-1 rounded-lg bg-teal-50 dark:bg-cyan-950/40 text-cyan-700 dark:text-teal-300 text-xs font-bold"
                                     >
                                         Update Daily Dosage
                                     </button>
                                     <button
                                         onClick={() => { setRecordCategory('currentMedications'); setIsAddRecordModalOpen(true); }}
-                                        className="p-1.5 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-lg text-indigo-600 text-xs font-bold flex items-center gap-1"
+                                        className="p-1.5 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-lg text-emerald-600 text-xs font-bold flex items-center gap-1"
                                     >
                                         <Plus size={14} /> Add
                                     </button>
@@ -647,7 +647,7 @@ const History = () => {
                                             <div>
                                                 <div className="flex items-center gap-2">
                                                     <span className="font-bold text-sm text-gray-900 dark:text-white">{item.name}</span>
-                                                    <span className="text-xs font-bold text-cyan-600 dark:text-cyan-400">({item.dosage})</span>
+                                                    <span className="text-xs font-bold text-teal-600 dark:text-teal-400">({item.dosage})</span>
                                                 </div>
                                                 <p className="text-xs text-gray-500 mt-1">
                                                     {item.frequency} • Prescribed by: {item.prescribedBy || 'Physician'}
@@ -672,12 +672,12 @@ const History = () => {
                         <div className="bg-white dark:bg-slate-900 rounded-3xl p-6 border border-gray-100 dark:border-slate-800 shadow-sm space-y-4">
                             <div className="flex items-center justify-between">
                                 <h3 className="font-bold text-lg text-gray-900 dark:text-white flex items-center gap-2">
-                                    <Stethoscope className="text-indigo-500" size={20} />
+                                    <Stethoscope className="text-emerald-500" size={20} />
                                     Past Surgeries & Medical Procedures
                                 </h3>
                                 <button
                                     onClick={() => { setRecordCategory('pastSurgeries'); setIsAddRecordModalOpen(true); }}
-                                    className="p-1.5 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-lg text-indigo-600 text-xs font-bold flex items-center gap-1"
+                                    className="p-1.5 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-lg text-emerald-600 text-xs font-bold flex items-center gap-1"
                                 >
                                     <Plus size={14} /> Add
                                 </button>
@@ -719,7 +719,7 @@ const History = () => {
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-6 rounded-3xl border border-gray-100 dark:border-slate-800 shadow-sm">
                         <div>
                             <h3 className="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
-                                <Pill className="text-cyan-500" /> Daily Medication & Dosage Tracker
+                                <Pill className="text-teal-500" /> Daily Medication & Dosage Tracker
                             </h3>
                             <p className="text-xs text-gray-500 mt-1">
                                 Update your daily medication dosage, mark doses taken for today ({todayDateStr}), and share real-time adherence with your doctors.
@@ -727,7 +727,7 @@ const History = () => {
                         </div>
                         <button
                             onClick={() => { setRecordCategory('currentMedications'); setIsAddRecordModalOpen(true); }}
-                            className="px-4 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 whitespace-nowrap"
+                            className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 whitespace-nowrap"
                         >
                             <Plus size={15} /> Add New Medication
                         </button>
@@ -740,7 +740,7 @@ const History = () => {
                             <p className="text-xs text-gray-500 mt-1 mb-4">Add your active medications or wait for your appointed specialist to suggest one.</p>
                             <button
                                 onClick={() => { setRecordCategory('currentMedications'); setIsAddRecordModalOpen(true); }}
-                                className="px-5 py-2.5 bg-indigo-600 text-white rounded-xl text-xs font-bold"
+                                className="px-5 py-2.5 bg-emerald-600 text-white rounded-xl text-xs font-bold"
                             >
                                 Add Medication
                             </button>
@@ -762,7 +762,7 @@ const History = () => {
                                             <div>
                                                 <div className="flex items-center gap-2 flex-wrap">
                                                     <h4 className="font-extrabold text-lg text-gray-900 dark:text-white">{med.name}</h4>
-                                                    <span className="px-2.5 py-0.5 rounded-full bg-cyan-50 dark:bg-cyan-950/50 text-cyan-700 dark:text-cyan-300 text-xs font-bold border border-cyan-200 dark:border-cyan-900">
+                                                    <span className="px-2.5 py-0.5 rounded-full bg-teal-50 dark:bg-cyan-950/50 text-cyan-700 dark:text-teal-300 text-xs font-bold border border-cyan-200 dark:border-cyan-900">
                                                         {med.dosage || 'Standard Dose'}
                                                     </span>
                                                     {isTakenToday ? (
@@ -793,7 +793,7 @@ const History = () => {
                                                             instructions: med.instructions || ''
                                                         });
                                                     }}
-                                                    className="p-2 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-xl text-indigo-600 dark:text-cyan-400 text-xs font-bold flex items-center gap-1"
+                                                    className="p-2 hover:bg-gray-100 dark:hover:bg-slate-800 rounded-xl text-emerald-600 dark:text-teal-400 text-xs font-bold flex items-center gap-1"
                                                     title="Edit Dosage Plan"
                                                 >
                                                     <Edit3 size={14} /> Edit
@@ -810,8 +810,8 @@ const History = () => {
 
                                         {/* Inline Dosage Schedule Editor */}
                                         {editingMedId === med._id && (
-                                            <div className="p-4 rounded-2xl bg-indigo-50/70 dark:bg-slate-800 border border-indigo-200 dark:border-slate-700 space-y-3">
-                                                <p className="text-xs font-bold text-indigo-700 dark:text-cyan-400 uppercase tracking-wider">Update Prescribed Dosage Plan</p>
+                                            <div className="p-4 rounded-2xl bg-emerald-50/70 dark:bg-slate-800 border border-emerald-200 dark:border-slate-700 space-y-3">
+                                                <p className="text-xs font-bold text-emerald-700 dark:text-teal-400 uppercase tracking-wider">Update Prescribed Dosage Plan</p>
                                                 <div className="grid grid-cols-2 gap-2">
                                                     <div>
                                                         <label className="text-[11px] font-bold text-gray-600 dark:text-gray-300 block mb-1">Daily Dosage</label>
@@ -856,7 +856,7 @@ const History = () => {
                                                         type="button"
                                                         onClick={() => handleSaveMedicationEdit(med._id)}
                                                         disabled={savingMedId === med._id}
-                                                        className="px-4 py-1.5 bg-indigo-600 text-white rounded-xl text-xs font-bold"
+                                                        className="px-4 py-1.5 bg-emerald-600 text-white rounded-xl text-xs font-bold"
                                                     >
                                                         {savingMedId === med._id ? 'Saving...' : 'Save Plan'}
                                                     </button>
@@ -970,7 +970,7 @@ const History = () => {
                         </div>
                         <button
                             onClick={() => { setRecordCategory('documents'); setIsAddRecordModalOpen(true); }}
-                            className="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center gap-2 whitespace-nowrap shadow-md"
+                            className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center gap-2 whitespace-nowrap shadow-md"
                         >
                             <Upload size={15} /> Upload Medical File
                         </button>
@@ -987,7 +987,7 @@ const History = () => {
                                 <div key={doc._id} className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-sm flex flex-col justify-between space-y-4">
                                     <div className="space-y-2.5">
                                         <div className="flex items-center justify-between gap-2">
-                                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-cyan-400">
+                                            <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-teal-400">
                                                 {doc.category}
                                             </span>
                                             <div className="flex items-center gap-1.5">
@@ -1013,12 +1013,12 @@ const History = () => {
                                         {/* Doctor Access Indicator */}
                                         <div className="p-2.5 rounded-xl bg-gray-50 dark:bg-slate-800/70 border border-gray-100 dark:border-slate-700/60 text-[11px]">
                                             <span className="font-bold text-gray-700 dark:text-gray-300 flex items-center gap-1 mb-0.5">
-                                                <Users size={12} className="text-indigo-500" /> Doctor Access:
+                                                <Users size={12} className="text-emerald-500" /> Doctor Access:
                                             </span>
                                             {doc.shareWithAllConnected ? (
                                                 <span className="text-emerald-600 font-semibold">All connected appointment doctors</span>
                                             ) : sharedDoctorNames.length > 0 ? (
-                                                <span className="text-indigo-600 dark:text-cyan-400 font-semibold">
+                                                <span className="text-emerald-600 dark:text-teal-400 font-semibold">
                                                     {sharedDoctorNames.join(', ')}
                                                 </span>
                                             ) : (
@@ -1033,7 +1033,7 @@ const History = () => {
                                                 href={`http://localhost:5001${doc.fileUrl}`}
                                                 target="_blank"
                                                 rel="noreferrer"
-                                                className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-cyan-400 hover:underline"
+                                                className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 dark:text-teal-400 hover:underline"
                                             >
                                                 <Eye size={14} /> Open / Download
                                             </a>
@@ -1044,7 +1044,7 @@ const History = () => {
                                         <div className="flex items-center gap-1.5">
                                             <button
                                                 onClick={() => openShareModal(doc)}
-                                                className="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-cyan-400 text-[11px] font-bold hover:bg-indigo-100 flex items-center gap-1"
+                                                className="px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-teal-400 text-[11px] font-bold hover:bg-emerald-100 flex items-center gap-1"
                                                 title="Choose which doctors can access this file"
                                             >
                                                 <Share2 size={12} /> Access
@@ -1081,7 +1081,7 @@ const History = () => {
                         </div>
 
                         <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-sm text-center">
-                            <Activity className="mx-auto text-indigo-500 mb-2" size={24} />
+                            <Activity className="mx-auto text-emerald-500 mb-2" size={24} />
                             <span className="text-xs text-gray-400 block font-medium">Heart Rate</span>
                             <span className="text-lg font-bold text-gray-900 dark:text-white">
                                 {latestVitals?.heartRate || '72'}
@@ -1090,7 +1090,7 @@ const History = () => {
                         </div>
 
                         <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-sm text-center">
-                            <Droplet className="mx-auto text-cyan-500 mb-2" size={24} />
+                            <Droplet className="mx-auto text-teal-500 mb-2" size={24} />
                             <span className="text-xs text-gray-400 block font-medium">Oxygen (SpO2)</span>
                             <span className="text-lg font-bold text-gray-900 dark:text-white">
                                 {latestVitals?.spO2 || '98'}%
@@ -1135,7 +1135,7 @@ const History = () => {
                             </div>
                             <button
                                 onClick={() => setIsVitalsModalOpen(true)}
-                                className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5"
+                                className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5"
                             >
                                 <Plus size={14} /> New Check-in
                             </button>
@@ -1164,8 +1164,8 @@ const History = () => {
                                             <td className="py-3 px-4 font-bold text-rose-600">
                                                 {v.bloodPressureSys && v.bloodPressureDia ? `${v.bloodPressureSys}/${v.bloodPressureDia} mmHg` : '—'}
                                             </td>
-                                            <td className="py-3 px-4 text-indigo-600 font-semibold">{v.heartRate ? `${v.heartRate} bpm` : '—'}</td>
-                                            <td className="py-3 px-4 text-cyan-600 font-semibold">{v.spO2 ? `${v.spO2}%` : '—'}</td>
+                                            <td className="py-3 px-4 text-emerald-600 font-semibold">{v.heartRate ? `${v.heartRate} bpm` : '—'}</td>
+                                            <td className="py-3 px-4 text-teal-600 font-semibold">{v.spO2 ? `${v.spO2}%` : '—'}</td>
                                             <td className="py-3 px-4 text-amber-600 font-semibold">{v.bloodSugar ? `${v.bloodSugar} mg/dL` : '—'}</td>
                                             <td className="py-3 px-4 text-orange-600 font-semibold">{v.temperature ? `${v.temperature}°F` : '—'}</td>
                                             <td className="py-3 px-4 text-emerald-600 font-semibold">{v.weight ? `${v.weight} kg` : '—'}</td>
@@ -1199,17 +1199,17 @@ const History = () => {
                                 <div
                                     key={prog.connectionId}
                                     onClick={() => navigate(`/dashboard/patient/program/${prog.connectionId}`)}
-                                    className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 hover:border-indigo-500 cursor-pointer shadow-sm hover:shadow-md transition-all flex items-center justify-between group"
+                                    className="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 hover:border-emerald-500 cursor-pointer shadow-sm hover:shadow-md transition-all flex items-center justify-between group"
                                 >
                                     <div className="flex items-center gap-4">
                                         <div className="w-12 h-12 rounded-xl bg-gray-100 dark:bg-slate-800 text-gray-600 dark:text-gray-300 flex items-center justify-center font-bold text-lg">
                                             {prog.doctor.firstName[0]}
                                         </div>
                                         <div>
-                                            <h4 className="font-bold text-base text-gray-900 dark:text-white group-hover:text-indigo-600 transition-colors">
+                                            <h4 className="font-bold text-base text-gray-900 dark:text-white group-hover:text-emerald-600 transition-colors">
                                                 Dr. {prog.doctor.firstName} {prog.doctor.lastName}
                                             </h4>
-                                            <p className="text-xs text-indigo-600 dark:text-cyan-400 font-semibold">{prog.doctor.domain}</p>
+                                            <p className="text-xs text-emerald-600 dark:text-teal-400 font-semibold">{prog.doctor.domain}</p>
                                             <p className="text-xs text-gray-500 mt-0.5">Treated: {prog.problem}</p>
                                         </div>
                                     </div>
@@ -1223,7 +1223,7 @@ const History = () => {
                                                 Ended {new Date(prog.updatedAt).toLocaleDateString()}
                                             </span>
                                         </div>
-                                        <ChevronRight size={18} className="text-gray-400 group-hover:text-indigo-600 transition-colors" />
+                                        <ChevronRight size={18} className="text-gray-400 group-hover:text-emerald-600 transition-colors" />
                                     </div>
                                 </div>
                             ))}
@@ -1325,7 +1325,7 @@ const History = () => {
 
                             <button
                                 type="submit"
-                                className="w-full py-3 bg-indigo-600 text-white rounded-xl font-bold text-sm shadow-md"
+                                className="w-full py-3 bg-emerald-600 text-white rounded-xl font-bold text-sm shadow-md"
                             >
                                 Save Biometric Entry
                             </button>
@@ -1364,7 +1364,7 @@ const History = () => {
                                         onClick={() => setRecordCategory(cat.id)}
                                         className={`p-2.5 rounded-xl border text-left transition-all ${
                                             recordCategory === cat.id
-                                                ? 'bg-indigo-600 text-white border-indigo-600'
+                                                ? 'bg-emerald-600 text-white border-emerald-600'
                                                 : 'bg-gray-50 dark:bg-slate-800 text-gray-700 dark:text-gray-300 border-gray-200 dark:border-slate-700'
                                         }`}
                                     >
@@ -1573,11 +1573,11 @@ const History = () => {
                                         <label className="text-xs font-bold text-gray-700 dark:text-gray-300 block mb-1.5">
                                             Upload Past Medical File (PDF, JPG, JPEG, DOCX) <span className="text-red-500">*</span>
                                         </label>
-                                        <label className="flex flex-col items-center justify-center w-full p-5 border-2 border-dashed border-indigo-300 dark:border-indigo-700 rounded-2xl bg-indigo-50/40 dark:bg-slate-800/60 hover:bg-indigo-50 dark:hover:bg-slate-800 cursor-pointer transition-colors">
-                                            <Upload size={26} className="text-indigo-600 dark:text-cyan-400 mb-2" />
+                                        <label className="flex flex-col items-center justify-center w-full p-5 border-2 border-dashed border-emerald-300 dark:border-indigo-700 rounded-2xl bg-emerald-50/40 dark:bg-slate-800/60 hover:bg-emerald-50 dark:hover:bg-slate-800 cursor-pointer transition-colors">
+                                            <Upload size={26} className="text-emerald-600 dark:text-teal-400 mb-2" />
                                             {selectedFile ? (
                                                 <div className="text-center">
-                                                    <span className="text-sm font-bold text-indigo-700 dark:text-cyan-300 block">
+                                                    <span className="text-sm font-bold text-emerald-700 dark:text-teal-300 block">
                                                         {selectedFile.name}
                                                     </span>
                                                     <span className="text-[11px] text-gray-500">
@@ -1645,7 +1645,7 @@ const History = () => {
                                     {/* Doctor Access Selector */}
                                     <div className="p-3.5 rounded-2xl bg-gray-50 dark:bg-slate-800/70 border border-gray-200 dark:border-slate-700 space-y-2">
                                         <label className="text-xs font-bold text-gray-700 dark:text-gray-200 flex items-center gap-1.5">
-                                            <Users size={14} className="text-indigo-500" />
+                                            <Users size={14} className="text-emerald-500" />
                                             Allow Specific Appointed Doctors to Access This Document
                                         </label>
 
@@ -1654,7 +1654,7 @@ const History = () => {
                                                 type="checkbox"
                                                 checked={shareWithAll}
                                                 onChange={(e) => setShareWithAll(e.target.checked)}
-                                                className="rounded text-indigo-600"
+                                                className="rounded text-emerald-600"
                                             />
                                             <span>Share with all my connected appointment doctors</span>
                                         </label>
@@ -1672,12 +1672,12 @@ const History = () => {
                                                                 type="checkbox"
                                                                 checked={uploadDoctors.includes(doc.doctorId)}
                                                                 onChange={() => toggleDoctorSelection(doc.doctorId)}
-                                                                className="rounded text-indigo-600"
+                                                                className="rounded text-emerald-600"
                                                             />
                                                             <span className="font-semibold text-gray-800 dark:text-gray-200">
                                                                 Dr. {doc.firstName} {doc.lastName}
                                                             </span>
-                                                            <span className="text-[11px] text-indigo-600 dark:text-cyan-400 ml-auto">
+                                                            <span className="text-[11px] text-emerald-600 dark:text-teal-400 ml-auto">
                                                                 {doc.domain}
                                                             </span>
                                                         </label>
@@ -1692,7 +1692,7 @@ const History = () => {
                             <button
                                 type="submit"
                                 disabled={uploadingDoc}
-                                className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-bold text-sm shadow-md mt-4 disabled:opacity-50"
+                                className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-sm shadow-md mt-4 disabled:opacity-50"
                             >
                                 {uploadingDoc
                                     ? 'Uploading Document...'
@@ -1711,7 +1711,7 @@ const History = () => {
                     <div className="bg-white dark:bg-slate-900 w-full max-w-md rounded-3xl p-6 shadow-2xl border border-gray-100 dark:border-slate-800 space-y-4">
                         <div className="flex justify-between items-center">
                             <h3 className="font-bold text-base text-gray-900 dark:text-white flex items-center gap-2">
-                                <Share2 className="text-indigo-500" size={18} /> Manage Doctor Access
+                                <Share2 className="text-emerald-500" size={18} /> Manage Doctor Access
                             </h3>
                             <button onClick={() => setShareModalDoc(null)} className="text-gray-400 hover:text-gray-600">
                                 <X size={18} />
@@ -1727,7 +1727,7 @@ const History = () => {
                                 type="checkbox"
                                 checked={shareModalAll}
                                 onChange={(e) => setShareModalAll(e.target.checked)}
-                                className="rounded text-indigo-600"
+                                className="rounded text-emerald-600"
                             />
                             <span>Allow all connected doctors to view</span>
                         </label>
@@ -1749,11 +1749,11 @@ const History = () => {
                                                         ? prev.filter(id => id !== doc.doctorId)
                                                         : [...prev, doc.doctorId]
                                                 )}
-                                                className="rounded text-indigo-600"
+                                                className="rounded text-emerald-600"
                                             />
                                             <div>
                                                 <span className="font-bold text-gray-900 dark:text-white block">Dr. {doc.firstName} {doc.lastName}</span>
-                                                <span className="text-[11px] text-indigo-600 dark:text-cyan-400">{doc.domain}</span>
+                                                <span className="text-[11px] text-emerald-600 dark:text-teal-400">{doc.domain}</span>
                                             </div>
                                         </label>
                                     ))
@@ -1770,7 +1770,7 @@ const History = () => {
                             </button>
                             <button
                                 onClick={handleSaveDocShare}
-                                className="px-5 py-2 bg-indigo-600 text-white rounded-xl text-xs font-bold"
+                                className="px-5 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold"
                             >
                                 Save Access Settings
                             </button>
@@ -1785,7 +1785,7 @@ const History = () => {
                     <div className="bg-white text-slate-900 w-full max-w-3xl rounded-3xl p-8 shadow-2xl space-y-6 max-h-[90vh] overflow-y-auto print:p-0 print:shadow-none">
                         <div className="flex justify-between items-start border-b border-gray-200 pb-4">
                             <div>
-                                <div className="flex items-center gap-2 text-indigo-600 font-extrabold text-xl">
+                                <div className="flex items-center gap-2 text-emerald-600 font-extrabold text-xl">
                                     <Activity size={24} /> MediTrack Clinical Health Passport
                                 </div>
                                 <p className="text-xs text-gray-500">Official Patient Clinical Summary Document</p>
@@ -1793,7 +1793,7 @@ const History = () => {
                             <div className="flex items-center gap-2 print:hidden">
                                 <button
                                     onClick={() => window.print()}
-                                    className="px-4 py-2 bg-indigo-600 text-white rounded-xl text-xs font-bold flex items-center gap-1.5"
+                                    className="px-4 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold flex items-center gap-1.5"
                                 >
                                     <Printer size={14} /> Print Document
                                 </button>
