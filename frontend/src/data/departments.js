@@ -334,6 +334,19 @@ export const CURATED_SPECIALISTS = [
         availabilityStatus: 'Available',
         rating: 4.9,
         about: 'Clinical Health Psychologist specializing in chronic illness adaptation, somatic symptom management, and cognitive behavioral therapy for pain.'
+    },
+    {
+        _id: 'doc-physician-1',
+        firstName: 'Maya',
+        lastName: 'Patel',
+        domain: 'General Medicine & Internal Care',
+        doctorId: 'MT-D-482176',
+        experience: '12+ Years',
+        patientsTreated: '1,400+',
+        successRate: '98.1%',
+        availabilityStatus: 'Available',
+        rating: 4.9,
+        about: 'Experienced physician providing comprehensive primary care, preventive health screenings, and coordinated support for chronic conditions.'
     }
 ];
 
