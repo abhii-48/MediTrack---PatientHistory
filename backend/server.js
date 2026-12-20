@@ -18,6 +18,7 @@ import patientRoutes from './routes/patientRoutes.js';
 import chatRoutes from './routes/chatRoutes.js';
 import contactRoutes from './routes/contactRoutes.js';
 import aiRoutes from './routes/aiRoutes.js';
+import appointmentRoutes from './routes/appointmentRoutes.js';
 import Message from './models/Message.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -71,6 +72,7 @@ app.use('/api/patient', patientRoutes);
 app.use('/api/chat', chatRoutes);
 app.use('/api/contact', contactRoutes);
 app.use('/api/ai', aiRoutes);
+app.use('/api/appointments', appointmentRoutes);
 
 // Socket.io Logic
 io.use((socket, next) => {

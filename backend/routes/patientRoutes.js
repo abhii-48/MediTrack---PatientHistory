@@ -10,6 +10,9 @@ import Connection from '../models/Connection.js';
 import ManualTask from '../models/ManualTask.js';
 import MedicalHistory from '../models/MedicalHistory.js';
 import User from '../models/User.js';
+import Appointment from '../models/Appointment.js';
+import DailyPlan from '../models/DailyPlan.js';
+import Notification from '../models/Notification.js';
 
 const router = express.Router();
 const __filename = fileURLToPath(import.meta.url);
@@ -698,6 +701,490 @@ router.put('/medical-history/medication/:medId/dosage', auth, async (req, res) =
     } catch (err) {
         console.error('Error updating medication dosage:', err.message);
         res.status(500).send('Server Error');
+    }
+});
+
+// ==========================================
+// DAILY PLANS & RECOVERY OVERVIEW ROUTES
+// ==========================================
+
+const getTodayStr = () => new Date().toISOString().split('T')[0];
+
+const getOrCreateDailyPlan = async (patientId, dateStr) => {
+    let plan = await DailyPlan.findOne({ patientId, date: dateStr });
+    if (!plan) {
+        plan = await DailyPlan.create({
+            patientId,
+            date: dateStr,
+            tests: [
+                {
+                    title: 'Morning Blood Pressure Check',
+                    category: 'Vital Check',
+                    scheduledTime: 'Morning',
+                    notes: 'Sit calmly for 5 minutes before checking.',
+                    completed: false
+                },
+                {
+                    title: 'Fasting Blood Glucose Test',
+                    category: 'Blood Test',
+                    scheduledTime: 'Morning',
+                    notes: 'Record before breakfast if applicable.',
+                    completed: false
+                }
+            ],
+            painLogs: []
+        });
+    }
+    return plan;
+};
+
+// @route   GET /api/patient/daily-plan
+// @desc    Get today's medicines, exercises, tests, and appointment reminders
+router.get('/daily-plan', auth, async (req, res) => {
+    try {
+        const dateStr = req.query.date || getTodayStr();
+        const tomorrowDate = new Date();
+        tomorrowDate.setDate(tomorrowDate.getDate() + 1);
+        const tomorrowStr = tomorrowDate.toISOString().split('T')[0];
+
+        const [history, dailyPlan, connections, appointments] = await Promise.all([
+            MedicalHistory.findOne({ patientId: req.user.id }),
+            getOrCreateDailyPlan(req.user.id, dateStr),
+            Connection.find({ patientId: req.user.id, status: 'accepted' }),
+            Appointment.find({
+                patientId: req.user.id,
+                status: 'upcoming',
+                date: { $in: [dateStr, tomorrowStr] }
+            }).sort({ date: 1, timeSlot: 1 })
+        ]);
+
+        // Auto-trigger notification reminder for today's appointments
+        const createdReminders = [];
+        for (const appt of appointments) {
+            if (appt.date === dateStr && !appt.reminderSent) {
+                const notif = await Notification.create({
+                    userId: req.user.id,
+                    type: 'info',
+                    message: `Reminder: Appointment today at ${appt.timeSlot} with ${appt.doctorName} (${appt.department}).`,
+                    reason: appt.visitType
+                });
+                appt.reminderSent = true;
+                await appt.save();
+                createdReminders.push(notif);
+            }
+        }
+
+        // Gather exercises & manual tasks across all active connections
+        const connectionIds = connections.map(c => c._id);
+        const [videoTasks, manualTasks] = connectionIds.length > 0
+            ? await Promise.all([
+                AssignedTask.find({ connectionId: { $in: connectionIds } }),
+                ManualTask.find({ connectionId: { $in: connectionIds } })
+            ])
+            : [[], []];
+
+        // Map doctor info to tasks for context
+        const doctorNameByConn = {};
+        for (const conn of connections) {
+            let label = conn.problem || 'Recovery Plan';
+            if (mongoose.Types.ObjectId.isValid(conn.doctorId)) {
+                const d = await User.findById(conn.doctorId).select('firstName lastName domain');
+                if (d) label = `Dr. ${d.firstName} ${d.lastName} (${d.domain || 'Specialist'})`;
+            }
+            doctorNameByConn[conn._id.toString()] = label;
+        }
+
+        const todayMedications = (history?.currentMedications || [])
+            .filter(m => m.active !== false)
+            .map(m => ({
+                _id: m._id,
+                name: m.name,
+                dosage: m.dosage,
+                frequency: m.frequency,
+                prescribedBy: m.prescribedBy,
+                instructions: m.instructions,
+                todayLogs: (m.dailyLogs || []).filter(l => l.date === dateStr),
+                takenToday: (m.dailyLogs || []).some(l => l.date === dateStr && l.taken)
+            }));
+
+        const exercises = [
+            ...videoTasks.map(t => ({
+                _id: t._id,
+                kind: 'video',
+                title: t.videoTitle || 'Guided Exercise Video',
+                youtubeId: t.youtubeId,
+                completed: Boolean(t.isCompleted),
+                source: doctorNameByConn[t.connectionId.toString()] || 'Doctor Plan',
+                frequency: `${t.frequencyHours || 24}h cycle`
+            })),
+            ...manualTasks.map(t => ({
+                _id: t._id,
+                kind: 'manual',
+                title: t.title,
+                description: t.description,
+                taskType: t.type,
+                completed: t.status === 'Completed',
+                source: doctorNameByConn[t.connectionId.toString()] || 'Doctor Plan',
+                frequency: t.frequency || 'Daily'
+            }))
+        ];
+
+        const todayAppointments = appointments.filter(a => a.date === dateStr);
+        const tomorrowAppointments = appointments.filter(a => a.date === tomorrowStr);
+
+        res.json({
+            date: dateStr,
+            medications: todayMedications,
+            exercises,
+            tests: dailyPlan.tests,
+            painLogs: dailyPlan.painLogs,
+            todayAppointments,
+            tomorrowAppointments,
+            newReminders: createdReminders.length
+        });
+    } catch (err) {
+        console.error('Error loading daily plan:', err.message);
+        res.status(500).json({ msg: 'Server Error' });
+    }
+});
+
+// @route   POST /api/patient/daily-plan/tests
+// @desc    Add a test/lab check to today's daily plan
+router.post('/daily-plan/tests', auth, async (req, res) => {
+    try {
+        const { title, category, scheduledTime, notes, date } = req.body;
+        if (!title || !title.trim()) {
+            return res.status(400).json({ msg: 'Test title is required.' });
+        }
+
+        const dateStr = date || getTodayStr();
+        const plan = await getOrCreateDailyPlan(req.user.id, dateStr);
+        plan.tests.unshift({
+            title: title.trim(),
+            category: category || 'Vital Check',
+            scheduledTime: scheduledTime || 'Morning',
+            notes: notes || '',
+            completed: false
+        });
+        await plan.save();
+        res.json(plan.tests);
+    } catch (err) {
+        console.error('Error adding daily test:', err.message);
+        res.status(500).json({ msg: 'Server Error' });
+    }
+});
+
+// @route   PUT /api/patient/daily-plan/tests/:testId
+// @desc    Toggle completion or update result value for a daily test
+router.put('/daily-plan/tests/:testId', auth, async (req, res) => {
+    try {
+        const { date, completed, resultValue, notes } = req.body;
+        const dateStr = date || getTodayStr();
+        const plan = await getOrCreateDailyPlan(req.user.id, dateStr);
+        const test = plan.tests.id(req.params.testId);
+        if (!test) return res.status(404).json({ msg: 'Test item not found' });
+
+        if (typeof completed === 'boolean') test.completed = completed;
+        if (resultValue !== undefined) test.resultValue = resultValue;
+        if (notes !== undefined) test.notes = notes;
+        await plan.save();
+        res.json(plan.tests);
+    } catch (err) {
+        console.error('Error updating daily test:', err.message);
+        res.status(500).json({ msg: 'Server Error' });
+    }
+});
+
+// @route   DELETE /api/patient/daily-plan/tests/:testId
+// @desc    Remove a test from today's daily plan
+router.delete('/daily-plan/tests/:testId', auth, async (req, res) => {
+    try {
+        const dateStr = req.query.date || getTodayStr();
+        const plan = await getOrCreateDailyPlan(req.user.id, dateStr);
+        plan.tests = plan.tests.filter(t => t._id.toString() !== req.params.testId);
+        await plan.save();
+        res.json(plan.tests);
+    } catch (err) {
+        console.error('Error deleting daily test:', err.message);
+        res.status(500).json({ msg: 'Server Error' });
+    }
+});
+
+// @route   POST /api/patient/daily-plan/pain
+// @desc    Log a pain level entry for recovery tracking
+router.post('/daily-plan/pain', auth, async (req, res) => {
+    try {
+        const { painLevel, area, note, date } = req.body;
+        const level = Number(painLevel);
+        if (Number.isNaN(level) || level < 0 || level > 10) {
+            return res.status(400).json({ msg: 'Pain level must be between 0 and 10.' });
+        }
+
+        const dateStr = date || getTodayStr();
+        const plan = await getOrCreateDailyPlan(req.user.id, dateStr);
+        plan.painLogs.unshift({
+            painLevel: level,
+            area: area || 'General',
+            note: note || '',
+            loggedAt: new Date()
+        });
+        await plan.save();
+        res.json(plan.painLogs);
+    } catch (err) {
+        console.error('Error logging pain:', err.message);
+        res.status(500).json({ msg: 'Server Error' });
+    }
+});
+
+// @route   GET /api/patient/recovery-overview
+// @desc    Aggregated recovery score, points, pain trend, vitals trend, milestones, and program stats
+router.get('/recovery-overview', auth, async (req, res) => {
+    try {
+        const [history, connections, dailyPlans, appointments] = await Promise.all([
+            MedicalHistory.findOne({ patientId: req.user.id }),
+            Connection.find({ patientId: req.user.id, status: { $in: ['accepted', 'completed'] } }),
+            DailyPlan.find({ patientId: req.user.id }).sort({ date: -1 }).limit(30),
+            Appointment.find({ patientId: req.user.id }).sort({ date: -1 })
+        ]);
+
+        const connIds = connections.map(c => c._id);
+        const [videoTasks, manualTasks, updates] = connIds.length > 0
+            ? await Promise.all([
+                AssignedTask.find({ connectionId: { $in: connIds } }),
+                ManualTask.find({ connectionId: { $in: connIds } }),
+                PatientUpdate.find({ connectionId: { $in: connIds } }).sort({ createdAt: 1 })
+            ])
+            : [[], [], []];
+
+        // Combine pain entries from both PatientUpdate and DailyPlan.painLogs
+        const painEntries = [
+            ...updates
+                .filter(u => typeof u.painLevel === 'number' && u.painLevel >= 0)
+                .map(u => ({
+                    date: new Date(u.createdAt).toISOString().split('T')[0],
+                    timestamp: new Date(u.createdAt).getTime(),
+                    painLevel: u.painLevel,
+                    area: 'Program Update',
+                    note: u.note || ''
+                })),
+            ...dailyPlans.flatMap(plan =>
+                (plan.painLogs || []).map(p => ({
+                    date: plan.date,
+                    timestamp: new Date(p.loggedAt || plan.updatedAt).getTime(),
+                    painLevel: p.painLevel,
+                    area: p.area || 'General',
+                    note: p.note || ''
+                }))
+            )
+        ].sort((a, b) => a.timestamp - b.timestamp);
+
+        const latestPain = painEntries.length > 0 ? painEntries[painEntries.length - 1].painLevel : 3;
+        const firstPain = painEntries.length > 0 ? painEntries[0].painLevel : latestPain;
+        const painImprovement = Math.max(0, firstPain - latestPain);
+
+        // Task & Exercise stats
+        const totalExercises = videoTasks.length + manualTasks.length;
+        const completedExercises = videoTasks.filter(t => t.isCompleted).length + manualTasks.filter(t => t.status === 'Completed').length;
+        const exerciseRate = totalExercises > 0 ? Math.round((completedExercises / totalExercises) * 100) : 0;
+
+        // Medication adherence stats (last 7 days)
+        const meds = history?.currentMedications || [];
+        const allMedLogs = meds.flatMap(m => m.dailyLogs || []);
+        const takenMedLogs = allMedLogs.filter(l => l.taken).length;
+        const medAdherence = allMedLogs.length > 0
+            ? Math.round((takenMedLogs / allMedLogs.length) * 100)
+            : (meds.length > 0 ? 75 : 0);
+
+        // Tests stats
+        const allTests = dailyPlans.flatMap(p => p.tests || []);
+        const completedTests = allTests.filter(t => t.completed).length;
+
+        // Active days streak (unique dates with any med log, test completion, pain log, or vital check)
+        const activeDates = new Set();
+        allMedLogs.filter(l => l.taken).forEach(l => activeDates.add(l.date));
+        dailyPlans.forEach(p => {
+            if ((p.painLogs || []).length > 0 || (p.tests || []).some(t => t.completed)) {
+                activeDates.add(p.date);
+            }
+        });
+        (history?.vitalsHistory || []).forEach(v => {
+            activeDates.add(new Date(v.date).toISOString().split('T')[0]);
+        });
+        const streakDays = activeDates.size;
+
+        // Recovery Points System (meaningful gamified breakdown)
+        const pointsBreakdown = {
+            medications: takenMedLogs * 25,
+            exercises: completedExercises * 40,
+            tests: completedTests * 30,
+            vitalsLogged: (history?.vitalsHistory || []).length * 20,
+            painCheckIns: painEntries.length * 15,
+            appointmentsCompleted: appointments.filter(a => a.status === 'completed').length * 60
+        };
+        const totalPoints = Object.values(pointsBreakdown).reduce((sum, n) => sum + n, 0);
+
+        // Level tier based on total points
+        let tier = 'Getting Started';
+        let nextTierPoints = 200;
+        if (totalPoints >= 1000) {
+            tier = 'Recovery Champion';
+            nextTierPoints = 1500;
+        } else if (totalPoints >= 500) {
+            tier = 'Consistent Achiever';
+            nextTierPoints = 1000;
+        } else if (totalPoints >= 200) {
+            tier = 'Momentum Builder';
+            nextTierPoints = 500;
+        }
+
+        // Overall recovery rate (0-100)
+        const painScore = Math.max(0, Math.min(100, (10 - latestPain) * 10));
+        const consistencyScore = Math.min(100, Math.round((streakDays / 7) * 100));
+        const overallScore = Math.round(
+            (painScore * 0.35) +
+            ((totalExercises > 0 ? exerciseRate : 70) * 0.25) +
+            ((meds.length > 0 ? medAdherence : 75) * 0.25) +
+            (consistencyScore * 0.15)
+        );
+
+        // Milestones / Badges
+        const milestones = [
+            {
+                id: 'first-log',
+                title: 'First Pain Check-In',
+                description: 'Logged your baseline pain level',
+                earned: painEntries.length > 0,
+                points: 15
+            },
+            {
+                id: 'med-streak',
+                title: 'Medication Discipline',
+                description: 'Logged at least 1 daily medication dose',
+                earned: takenMedLogs > 0,
+                points: 25
+            },
+            {
+                id: 'vitals-pro',
+                title: 'Vitals Tracker',
+                description: 'Recorded 2+ biometric vital checks',
+                earned: (history?.vitalsHistory || []).length >= 2,
+                points: 40
+            },
+            {
+                id: 'doc-vault',
+                title: 'Prepared Patient',
+                description: 'Uploaded past medical documents for doctors',
+                earned: (history?.documents || []).length > 0,
+                points: 30
+            },
+            {
+                id: 'test-complete',
+                title: 'Diagnostics Ready',
+                description: 'Completed a scheduled daily medical test',
+                earned: completedTests > 0,
+                points: 30
+            },
+            {
+                id: 'care-team',
+                title: 'Connected Care Team',
+                description: 'Active consultation with a specialist',
+                earned: connections.length > 0 || appointments.length > 0,
+                points: 50
+            }
+        ];
+
+        // Program Breakdown
+        const programs = await Promise.all(connections.map(async (conn) => {
+            let doctorLabel = 'Assigned Specialist';
+            let department = conn.problem || 'General';
+            if (mongoose.Types.ObjectId.isValid(conn.doctorId)) {
+                const d = await User.findById(conn.doctorId).select('firstName lastName domain');
+                if (d) {
+                    doctorLabel = `Dr. ${d.firstName} ${d.lastName}`;
+                    department = d.domain || department;
+                }
+            }
+            const cVideo = videoTasks.filter(t => t.connectionId.toString() === conn._id.toString());
+            const cManual = manualTasks.filter(t => t.connectionId.toString() === conn._id.toString());
+            const total = cVideo.length + cManual.length;
+            const done = cVideo.filter(t => t.isCompleted).length + cManual.filter(t => t.status === 'Completed').length;
+            return {
+                connectionId: conn._id,
+                doctorName: doctorLabel,
+                department,
+                problem: conn.problem,
+                status: conn.status,
+                tasksDone: done,
+                tasksTotal: total,
+                completionPct: total > 0 ? Math.round((done / total) * 100) : 0
+            };
+        }));
+
+        // Smart Recommendations
+        const recommendations = [];
+        if (latestPain >= 7) {
+            recommendations.push({
+                priority: 'high',
+                title: 'Elevated Pain Reported',
+                text: 'Your latest pain score is 7+/10. Consider messaging your specialist or booking a follow-up appointment.'
+            });
+        }
+        if (meds.length > 0 && medAdherence < 80) {
+            recommendations.push({
+                priority: 'medium',
+                title: 'Improve Medication Consistency',
+                text: 'Logging daily medication dosages in Daily Plans helps your doctors fine-tune your treatment plan.'
+            });
+        }
+        if ((history?.vitalsHistory || []).length < 3) {
+            recommendations.push({
+                priority: 'low',
+                title: 'Record More Baseline Vitals',
+                text: 'Add blood pressure, heart rate, and SpO2 readings to unlock clearer biometric trend graphs.'
+            });
+        }
+        if (recommendations.length === 0) {
+            recommendations.push({
+                priority: 'good',
+                title: 'Great Recovery Momentum',
+                text: 'Your adherence and check-ins are on track. Keep following your daily plan and stay hydrated!'
+            });
+        }
+
+        res.json({
+            overallScore,
+            totalPoints,
+            tier,
+            nextTierPoints,
+            pointsBreakdown,
+            streakDays,
+            latestPain,
+            painImprovement,
+            exerciseRate,
+            completedExercises,
+            totalExercises,
+            medAdherence,
+            takenMedLogs,
+            completedTests,
+            totalTests: allTests.length,
+            painTrend: painEntries.slice(-14),
+            vitalsTrend: [...(history?.vitalsHistory || [])].reverse().slice(-10).map(v => ({
+                date: new Date(v.date).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }),
+                bpSys: v.bloodPressureSys,
+                bpDia: v.bloodPressureDia,
+                heartRate: v.heartRate,
+                spO2: v.spO2,
+                bloodSugar: v.bloodSugar,
+                weight: v.weight
+            })),
+            milestones,
+            programs,
+            clinicalNotes: history?.clinicalNotes || [],
+            recommendations
+        });
+    } catch (err) {
+        console.error('Error fetching recovery overview:', err.message);
+        res.status(500).json({ msg: 'Server Error' });
     }
 });
 
