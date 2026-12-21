@@ -5,10 +5,13 @@ import NotificationCenter from './NotificationCenter';
 import AiAssistant from './AiAssistant';
 import { useState, useEffect } from 'react';
 import axios from 'axios';
-import { ShieldCheck } from 'lucide-react';
+import { ChevronDown, UserRound } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 const PatientNavbar = () => {
     const [patient, setPatient] = useState(null);
+    const [profileOpen, setProfileOpen] = useState(false);
+    const navigate = useNavigate();
 
     useEffect(() => {
         const fetchUser = async () => {
@@ -47,8 +50,18 @@ const PatientNavbar = () => {
                 </div>
                 <div className="flex items-center gap-4">
                     <NotificationCenter />
-                    <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center font-bold text-base shadow-md">
-                        {patient.firstName ? patient.firstName[0] : 'P'}
+                    <div className="relative">
+                        <button type="button" aria-label="Open patient menu" aria-expanded={profileOpen} onClick={() => setProfileOpen(open => !open)} className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center font-bold text-base shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all focus:outline-none focus:ring-4 focus:ring-emerald-200">
+                            {patient.firstName ? patient.firstName[0].toUpperCase() : 'P'}
+                            <ChevronDown size={13} className="absolute bottom-1 right-1" />
+                        </button>
+                        {profileOpen && <>
+                            <button aria-label="Close profile menu" className="fixed inset-0 z-40 cursor-default" onClick={() => setProfileOpen(false)} />
+                            <div className="absolute right-0 top-14 z-50 w-64 rounded-2xl border border-slate-100 bg-white p-2 shadow-xl dark:border-slate-700 dark:bg-slate-900">
+                                <div className="border-b border-slate-100 px-3 py-3 dark:border-slate-700"><p className="font-bold text-slate-900 dark:text-white">{patient.firstName} {patient.lastName}</p><p className="mt-0.5 truncate text-xs text-slate-500">{patient.email}</p></div>
+                                {[['My Profile','/dashboard/patient/profile'],['Appointments','/dashboard/patient/appointments'],['Daily Plans','/dashboard/patient/daily-plan'],['Recovery Details','/dashboard/patient/recovery']].map(([label,path]) => <button key={path} onClick={() => { setProfileOpen(false); navigate(path); }} className="flex w-full items-center gap-2 rounded-xl px-3 py-2.5 text-left text-sm font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700 dark:text-slate-200 dark:hover:bg-slate-800"><UserRound size={15}/>{label}</button>)}
+                            </div>
+                        </>}
                     </div>
                 </div>
             </div>

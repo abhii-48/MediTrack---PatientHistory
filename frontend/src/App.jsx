@@ -17,6 +17,7 @@ import DoctorPatientRequests from './pages/dashboard/doctor/DoctorPatientRequest
 import PatientWorkspace from './pages/dashboard/doctor/PatientWorkspace';
 import PatientSettings from './pages/dashboard/patient/Settings';
 import DoctorSettings from './pages/dashboard/doctor/Settings';
+import PatientPortal from './components/dashboard/patient/PatientPortal';
 import { SocketProvider } from './context/SocketContext';
 
 function App() {
@@ -37,6 +38,10 @@ function App() {
               <Route path="specialists" element={<FindDoctor />} />
               <Route path="program/:id" element={<ProgramDashboard />} />
               <Route path="settings" element={<PatientSettings />} />
+              <Route path="profile" element={<PatientPortal section="profile" />} />
+              <Route path="appointments" element={<PatientPortal section="appointments" />} />
+              <Route path="daily-plan" element={<PatientPortal section="daily-plan" />} />
+              <Route path="recovery" element={<PatientPortal section="recovery" />} />
             </Route>
 
             {/* Doctor Dashboard Routes */}
