@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { User, Stethoscope, ArrowRight, Dna, Lock, Mail, Hash, AlertCircle } from 'lucide-react';
+import { User, Stethoscope, ArrowRight, Dna, Lock, Mail, Hash, AlertCircle, Eye, EyeOff } from 'lucide-react';
 import PasswordStrengthMeter from './PasswordStrengthMeter';
 
 const RegisterPage = () => {
@@ -12,6 +12,8 @@ const RegisterPage = () => {
         confirmPassword: '', patientId: '', doctorId: '', domain: ''
     });
     const [error, setError] = useState('');
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
     const domains = [
         'Cardiology','Neurology','Orthopedics & Joint Care','Physiotherapy & Rehabilitation',
@@ -203,10 +205,13 @@ const RegisterPage = () => {
                                         <Lock size={16} className="text-gray-400" />
                                     </div>
                                     <input
-                                        name="password" type="password" required value={formData.password} onChange={handleChange}
-                                        className="block w-full pl-10 px-3 py-2 border border-gray-300 dark:border-slate-600 rounded-lg focus:ring-emerald-500 focus:border-emerald-500 dark:bg-slate-700 dark:text-white sm:text-sm"
+                                        name="password" type={showPassword ? 'text' : 'password'} required value={formData.password} onChange={handleChange}
+                                        className="block w-full pl-10 pr-10 px-3 py-2 border border-gray-300 dark:border-slate-600 rounded-lg focus:ring-emerald-500 focus:border-emerald-500 dark:bg-slate-700 dark:text-white sm:text-sm"
                                         placeholder="Enter password"
                                     />
+                                    <button type="button" onClick={() => setShowPassword(value => !value)} aria-label={showPassword ? 'Hide password' : 'Show password'} className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-gray-700 dark:hover:text-gray-200">
+                                        {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                                    </button>
                                 </div>
                                 <PasswordStrengthMeter password={formData.password} />
                             </div>
@@ -217,10 +222,13 @@ const RegisterPage = () => {
                                         <Lock size={16} className="text-gray-400" />
                                     </div>
                                     <input
-                                        name="confirmPassword" type="password" required value={formData.confirmPassword} onChange={handleChange}
-                                        className="block w-full pl-10 px-3 py-2 border border-gray-300 dark:border-slate-600 rounded-lg focus:ring-emerald-500 focus:border-emerald-500 dark:bg-slate-700 dark:text-white sm:text-sm"
+                                        name="confirmPassword" type={showConfirmPassword ? 'text' : 'password'} required value={formData.confirmPassword} onChange={handleChange}
+                                        className="block w-full pl-10 pr-10 px-3 py-2 border border-gray-300 dark:border-slate-600 rounded-lg focus:ring-emerald-500 focus:border-emerald-500 dark:bg-slate-700 dark:text-white sm:text-sm"
                                         placeholder="Confirm password"
                                     />
+                                    <button type="button" onClick={() => setShowConfirmPassword(value => !value)} aria-label={showConfirmPassword ? 'Hide confirm password' : 'Show confirm password'} className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-gray-700 dark:hover:text-gray-200">
+                                        {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                                    </button>
                                 </div>
                             </div>
                         </div>

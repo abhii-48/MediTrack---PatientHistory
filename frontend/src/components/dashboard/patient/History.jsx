@@ -25,6 +25,7 @@ import {
     Share2,
     Users,
     Check,
+    Copy,
     Edit3
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
@@ -42,6 +43,7 @@ const History = () => {
     const [isVitalsModalOpen, setIsVitalsModalOpen] = useState(false);
     const [isAddRecordModalOpen, setIsAddRecordModalOpen] = useState(false);
     const [isPrintModalOpen, setIsPrintModalOpen] = useState(false);
+    const [emergencyInfoCopied, setEmergencyInfoCopied] = useState(false);
     const [shareModalDoc, setShareModalDoc] = useState(null);
 
     // Document Upload State
@@ -130,6 +132,32 @@ const History = () => {
     useEffect(() => {
         fetchAllData();
     }, []);
+
+    const copyEmergencyInfo = async () => {
+        const allergies = medicalHistory?.allergies?.length
+            ? medicalHistory.allergies.map(item => `${item.name}${item.reaction ? ` (${item.reaction})` : ''}`).join(', ')
+            : 'None listed';
+        const medications = medicalHistory?.currentMedications?.filter(item => item.active)
+            .map(item => `${item.name}${item.dosage ? ` — ${item.dosage}` : ''}`);
+        const contact = medicalHistory?.emergencyContact;
+        const summary = [
+            'MEDICAL EMERGENCY INFO',
+            `Patient: ${[userData?.firstName, userData?.lastName].filter(Boolean).join(' ') || 'Not listed'}`,
+            `Patient ID: ${userData?.patientId || 'Not listed'}`,
+            `Blood group: ${medicalHistory?.bloodGroup || 'Not listed'}`,
+            `Emergency contact: ${contact?.name || 'Not listed'}${contact?.phone ? ` — ${contact.phone}` : ''}`,
+            `Allergies: ${allergies}`,
+            `Active medications: ${medications?.length ? medications.join(', ') : 'None listed'}`
+        ].join('\n');
+
+        try {
+            await navigator.clipboard.writeText(summary);
+            setEmergencyInfoCopied(true);
+            window.setTimeout(() => setEmergencyInfoCopied(false), 2000);
+        } catch {
+            alert('Could not copy emergency information. Please check clipboard permissions.');
+        }
+    };
 
     const handleLogVitals = async (e) => {
         e.preventDefault();
@@ -437,6 +465,13 @@ const History = () => {
                             className="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs md:text-sm transition-all flex items-center gap-1.5"
                         >
                             <Printer size={16} /> Export Summary
+                        </button>
+                        <button
+                            onClick={copyEmergencyInfo}
+                            className="px-4 py-2.5 rounded-xl bg-white text-slate-900 hover:bg-teal-50 font-bold text-xs md:text-sm transition-all flex items-center gap-1.5"
+                        >
+                            {emergencyInfoCopied ? <Check size={16} /> : <Copy size={16} />}
+                            {emergencyInfoCopied ? 'Copied' : 'Copy Emergency Info'}
                         </button>
                     </div>
                 </div>
