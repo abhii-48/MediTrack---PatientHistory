@@ -1,4 +1,5 @@
 ﻿import { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
     Search, 
@@ -17,7 +18,8 @@ import {
     Brain, 
     Bone, 
     Wind, 
-    Filter
+    Filter,
+    CalendarDays
 } from 'lucide-react';
 import { DEPARTMENTS, PROBLEM_DEPARTMENT_MAP, CURATED_SPECIALISTS } from '../../../data/departments';
 
@@ -31,6 +33,7 @@ const departmentIconMap = {
 };
 
 const FindDoctor = () => {
+    const navigate = useNavigate();
     const [query, setQuery] = useState('');
     const [selectedDepartment, setSelectedDepartment] = useState('All');
     const [suggestedDepartment, setSuggestedDepartment] = useState(null);
@@ -376,7 +379,7 @@ const FindDoctor = () => {
                                     </div>
 
                                     {/* Action Buttons */}
-                                    <div className="flex gap-2 pt-2">
+                                    <div className="flex flex-wrap gap-2 pt-2">
                                         <button
                                             onClick={() => setProfileModalDoc(doc)}
                                             className="px-4 py-2.5 rounded-xl text-xs font-bold border border-gray-200 dark:border-slate-700 text-gray-700 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors"
@@ -385,9 +388,15 @@ const FindDoctor = () => {
                                         </button>
                                         <button
                                             onClick={() => { setSelectedDoctor(doc); setConnectionMsg(`Hello Dr. ${doc.lastName}, I would like to consult with you regarding ${query || doc.domain}.`); }}
-                                            className="flex-1 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-500/20 transition-all flex items-center justify-center gap-1.5"
+                                            className="flex-1 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 dark:bg-slate-800 dark:text-slate-200 transition-all flex items-center justify-center gap-1.5"
                                         >
                                             Connect <ArrowRight size={14} />
+                                        </button>
+                                        <button
+                                            onClick={() => navigate('/dashboard/patient/appointments', { state: { doctorId: /^[a-f\d]{24}$/i.test(String(doc._id)) ? doc._id : undefined } })}
+                                            className="flex-1 py-2.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-md shadow-emerald-500/20 transition-all flex items-center justify-center gap-1.5"
+                                        >
+                                            Book appointment <CalendarDays size={14} />
                                         </button>
                                     </div>
                                 </motion.div>

@@ -1,5 +1,5 @@
 import { useNavigate, useLocation } from 'react-router-dom';
-import { Activity, LogOut, Stethoscope, Settings, HeartPulse, Clock, FileText, Users, Sparkles } from 'lucide-react';
+import { Activity, LogOut, Stethoscope, Settings, HeartPulse, Clock, FileText, Users, Sparkles, CalendarDays } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const NavItem = ({ icon: Icon, label, path, action, badge }) => {
@@ -60,6 +60,7 @@ const Sidebar = ({ onOpenConnectModal }) => {
 
             <nav className="flex-1 px-4 space-y-1.5 overflow-y-auto pt-5">
                 <NavItem icon={HeartPulse} label="My Recovery" path="/dashboard/patient" />
+                <NavItem icon={CalendarDays} label="Appointments" path="/dashboard/patient/appointments" />
                 <NavItem icon={FileText} label="Medical History" path="/dashboard/patient/history" badge="Vitals" />
                 <NavItem icon={Users} label="Find Specialists" path="/dashboard/patient/specialists" />
                 <NavItem icon={Stethoscope} label="Quick Connect" action={onOpenConnectModal} />

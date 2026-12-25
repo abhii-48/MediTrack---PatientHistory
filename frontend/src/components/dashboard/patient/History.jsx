@@ -503,9 +503,9 @@ const History = () => {
                         <span className="text-xs text-slate-400 block">Latest Blood Pressure</span>
                         <span className="text-lg font-bold text-emerald-300 flex items-center gap-1.5 mt-0.5">
                             <HeartPulse size={16} />
-                            {latestVitals?.bloodPressureSys && latestVitals?.bloodPressureDia
+                            {latestVitals?.bloodPressureSys != null && latestVitals?.bloodPressureDia != null
                                 ? `${latestVitals.bloodPressureSys}/${latestVitals.bloodPressureDia} mmHg`
-                                : '120/80 mmHg'}
+                                : 'Not recorded'}
                         </span>
                     </div>
                 </div>
@@ -1108,9 +1108,9 @@ const History = () => {
                             <HeartPulse className="mx-auto text-rose-500 mb-2" size={24} />
                             <span className="text-xs text-gray-400 block font-medium">Blood Pressure</span>
                             <span className="text-lg font-bold text-gray-900 dark:text-white">
-                                {latestVitals?.bloodPressureSys && latestVitals?.bloodPressureDia
+                                    {latestVitals?.bloodPressureSys != null && latestVitals?.bloodPressureDia != null
                                     ? `${latestVitals.bloodPressureSys}/${latestVitals.bloodPressureDia}`
-                                    : '120/80'}
+                                        : '—'}
                             </span>
                             <span className="text-[10px] text-gray-400 block">mmHg</span>
                         </div>
@@ -1119,7 +1119,7 @@ const History = () => {
                             <Activity className="mx-auto text-emerald-500 mb-2" size={24} />
                             <span className="text-xs text-gray-400 block font-medium">Heart Rate</span>
                             <span className="text-lg font-bold text-gray-900 dark:text-white">
-                                {latestVitals?.heartRate || '72'}
+                                {latestVitals?.heartRate ?? '—'}
                             </span>
                             <span className="text-[10px] text-gray-400 block">BPM</span>
                         </div>
@@ -1128,16 +1128,16 @@ const History = () => {
                             <Droplet className="mx-auto text-teal-500 mb-2" size={24} />
                             <span className="text-xs text-gray-400 block font-medium">Oxygen (SpO2)</span>
                             <span className="text-lg font-bold text-gray-900 dark:text-white">
-                                {latestVitals?.spO2 || '98'}%
+                                {latestVitals?.spO2 != null ? `${latestVitals.spO2}%` : '—'}
                             </span>
-                            <span className="text-[10px] text-emerald-600 font-bold block">Normal</span>
+                            <span className="text-[10px] text-gray-400 font-medium block">Latest recorded</span>
                         </div>
 
                         <div className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-gray-100 dark:border-slate-800 shadow-sm text-center">
                             <Sparkles className="mx-auto text-amber-500 mb-2" size={24} />
                             <span className="text-xs text-gray-400 block font-medium">Blood Glucose</span>
                             <span className="text-lg font-bold text-gray-900 dark:text-white">
-                                {latestVitals?.bloodSugar || '98'}
+                                {latestVitals?.bloodSugar ?? '—'}
                             </span>
                             <span className="text-[10px] text-gray-400 block">mg/dL (Fasting)</span>
                         </div>
@@ -1146,7 +1146,7 @@ const History = () => {
                             <Thermometer className="mx-auto text-orange-500 mb-2" size={24} />
                             <span className="text-xs text-gray-400 block font-medium">Body Temp</span>
                             <span className="text-lg font-bold text-gray-900 dark:text-white">
-                                {latestVitals?.temperature || '98.6'}°F
+                                {latestVitals?.temperature != null ? `${latestVitals.temperature}°F` : '—'}
                             </span>
                             <span className="text-[10px] text-gray-400 block">Oral Check</span>
                         </div>
@@ -1155,9 +1155,9 @@ const History = () => {
                             <Scale className="mx-auto text-emerald-500 mb-2" size={24} />
                             <span className="text-xs text-gray-400 block font-medium">Weight</span>
                             <span className="text-lg font-bold text-gray-900 dark:text-white">
-                                {latestVitals?.weight || '72'} kg
+                                {latestVitals?.weight != null ? `${latestVitals.weight} kg` : '—'}
                             </span>
-                            <span className="text-[10px] text-gray-400 block">Stable</span>
+                            <span className="text-[10px] text-gray-400 block">Latest recorded</span>
                         </div>
                     </div>
 

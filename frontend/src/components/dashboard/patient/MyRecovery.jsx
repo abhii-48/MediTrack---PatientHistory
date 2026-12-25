@@ -15,7 +15,13 @@ import {
     Brain,
     Bone,
     Wind,
-    ShieldCheck
+    ShieldCheck,
+    Droplet,
+    Thermometer,
+    Scale,
+    Pill,
+    CalendarDays,
+    AlertTriangle
 } from 'lucide-react';
 import ConnectDoctorModal from './ConnectDoctorModal';
 
@@ -25,6 +31,11 @@ const MyRecovery = () => {
     const [loading, setLoading] = useState(true);
     const [isConnectModalOpen, setIsConnectModalOpen] = useState(false);
     const [userData, setUserData] = useState(null);
+    const [medicalHistory, setMedicalHistory] = useState(null);
+    const [appointments, setAppointments] = useState([]);
+    const [painCheckin, setPainCheckin] = useState({ painLevel: 0, area: 'General', chestPain: false, severeBreathing: false, fainting: false });
+    const [checkinSaved, setCheckinSaved] = useState(false);
+    const [checkinError, setCheckinError] = useState('');
 
     useEffect(() => {
         const fetchPrograms = async () => {
@@ -33,10 +44,15 @@ const MyRecovery = () => {
                 const userStr = localStorage.getItem('user');
                 if (userStr) setUserData(JSON.parse(userStr));
 
-                const res = await axios.get('http://localhost:5001/api/doctors/active-doctors', {
-                    headers: { 'x-auth-token': token }
-                });
-                setPrograms(res.data);
+                const headers = { 'x-auth-token': token };
+                const [programRes, historyRes, appointmentRes] = await Promise.allSettled([
+                    axios.get('http://localhost:5001/api/doctors/active-doctors', { headers }),
+                    axios.get('http://localhost:5001/api/patient/medical-history', { headers }),
+                    axios.get('http://localhost:5001/api/appointments', { headers })
+                ]);
+                if (programRes.status === 'fulfilled') setPrograms(programRes.value.data || []);
+                if (historyRes.status === 'fulfilled') setMedicalHistory(historyRes.value.data);
+                if (appointmentRes.status === 'fulfilled') setAppointments(appointmentRes.value.data || []);
                 setLoading(false);
             } catch (err) {
                 console.error("Failed to fetch programs", err);
@@ -48,6 +64,42 @@ const MyRecovery = () => {
 
     // Unique departments patient is connected with
     const activeDepartments = Array.from(new Set(programs.map(p => p.doctor?.domain).filter(Boolean)));
+    const latestVitals = medicalHistory?.vitalsHistory?.[0];
+    const activeMedications = (medicalHistory?.currentMedications || []).filter(med => med.active !== false);
+    const nowDate = new Date().toLocaleDateString('en-CA');
+    const upcomingAppointments = appointments.filter(item => item.status === 'upcoming' && item.date >= nowDate).sort((a, b) => `${a.date} ${a.timeSlot}`.localeCompare(`${b.date} ${b.timeSlot}`));
+    const submitCheckin = async event => {
+        event.preventDefault();
+        setCheckinError('');
+        try {
+            await axios.post('http://localhost:5001/api/patient/daily-plan/pain', {
+                painLevel: painCheckin.painLevel,
+                area: painCheckin.area,
+                note: [painCheckin.chestPain && 'chest pain', painCheckin.severeBreathing && 'severe breathing difficulty', painCheckin.fainting && 'fainting or near-fainting'].filter(Boolean).join(', ')
+            }, { headers: { 'x-auth-token': localStorage.getItem('token') } });
+            setCheckinSaved(true);
+        } catch (err) {
+            setCheckinError(err.response?.data?.msg || 'Could not save this check-in. Please try again.');
+        }
+    };
+    const redFlag = painCheckin.chestPain || painCheckin.severeBreathing || painCheckin.fainting || Number(latestVitals?.spO2) <= 92;
+    const orangeFlag = Number(painCheckin.painLevel) >= 7 || (Number(latestVitals?.spO2) >= 93 && Number(latestVitals?.spO2) <= 94);
+    const zone = !checkinSaved
+        ? { label: 'Check-in needed', color: 'slate', detail: 'Complete a symptom check-in to see your indicator.' }
+        : redFlag
+            ? { label: 'Red zone · urgent', color: 'rose', detail: 'A serious symptom or low oxygen reading was reported. Seek urgent medical help now.' }
+            : orangeFlag
+                ? { label: 'Orange zone · contact your care team', color: 'amber', detail: 'Your check-in needs prompt review by your doctor or care team.' }
+                : { label: 'Green zone · no urgent flags reported', color: 'emerald', detail: 'This check-in did not report the selected urgent flags. It is not a medical clearance.' };
+
+    const vitalCards = [
+        ['Blood group', medicalHistory?.bloodGroup && !['Unknown', 'Not Specified'].includes(medicalHistory.bloodGroup) ? medicalHistory.bloodGroup : null, ''],
+        ['Blood pressure', latestVitals?.bloodPressureSys != null && latestVitals?.bloodPressureDia != null ? `${latestVitals.bloodPressureSys}/${latestVitals.bloodPressureDia}` : null, 'mmHg'],
+        ['Heart rate', latestVitals?.heartRate, 'bpm'],
+        ['Oxygen level', latestVitals?.spO2, '%'],
+        ['Body temperature', latestVitals?.temperature, '°F'],
+        ['Current weight', latestVitals?.weight, 'kg']
+    ];
 
     if (loading) return (
         <div className="flex items-center justify-center h-full py-24 text-gray-400">
@@ -113,6 +165,42 @@ const MyRecovery = () => {
                     </div>
                 </div>
             </div>
+
+            <section className="grid gap-5 lg:grid-cols-[1.1fr_0.9fr]">
+                <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                    <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                        <div><h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white"><HeartPulse size={19} className="text-rose-500"/>Latest health readings</h2><p className="mt-1 text-xs text-slate-500">Most recent recorded values. Missing readings are not estimated.</p></div>
+                        <button onClick={() => navigate('/dashboard/patient/history')} className="text-xs font-bold text-emerald-700 dark:text-emerald-400">View medical history →</button>
+                    </div>
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{vitalCards.map(([label, value, unit]) => <div key={label} className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800"><p className="text-xs font-semibold text-slate-500">{label}</p><p className="mt-1 text-xl font-extrabold text-slate-900 dark:text-white">{value != null && value !== '' ? `${value}${unit ? ` ${unit}` : ''}` : 'Not recorded'}</p></div>)}</div>
+                    <p className="mt-3 text-[11px] text-slate-400">{latestVitals?.date ? `Last vitals check: ${new Date(latestVitals.date).toLocaleString()}` : 'Record readings in Medical History to see them here.'}</p>
+                </div>
+                <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                    <div className="mb-4 flex items-center justify-between gap-3"><div><h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white"><Pill size={19} className="text-emerald-600"/>Current conditions & prescriptions</h2><p className="mt-1 text-xs text-slate-500">Your active care programs and doctors are listed below.</p></div><button onClick={() => navigate('/dashboard/patient/history')} className="text-xs font-bold text-emerald-700 dark:text-emerald-400">Manage</button></div>
+                    <div className="mb-4"><p className="mb-2 text-[11px] font-bold uppercase tracking-wide text-slate-400">Current conditions</p>{medicalHistory?.chronicConditions?.filter(item => !['Resolved', 'In Remission'].includes(item.status)).length ? medicalHistory.chronicConditions.filter(item => !['Resolved', 'In Remission'].includes(item.status)).map((item, index) => <p key={item._id || index} className="mb-1 rounded-xl bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-800 dark:bg-slate-800 dark:text-slate-200">{item.condition} <span className="text-xs font-medium text-slate-500">· {item.status || 'Active'}</span></p>) : <p className="text-sm text-slate-500">No current conditions recorded.</p>}</div>
+                    <div><p className="mb-2 text-[11px] font-bold uppercase tracking-wide text-slate-400">Active prescriptions</p>{activeMedications.length ? <div className="max-h-36 space-y-2 overflow-y-auto">{activeMedications.map((med, index) => <div key={med._id || index} className="rounded-xl bg-emerald-50/70 px-3 py-2 dark:bg-emerald-950/30"><p className="text-sm font-bold text-slate-900 dark:text-white">{med.name} {med.dosage && <span className="font-semibold text-slate-600 dark:text-slate-300">· {med.dosage}</span>}</p><p className="text-xs text-slate-500">{[med.frequency, med.instructions, med.prescribedBy ? `Prescribed by ${med.prescribedBy}` : ''].filter(Boolean).join(' · ') || 'Prescription details not added'}</p></div>)}</div> : <p className="text-sm text-slate-500">No active prescriptions recorded.</p>}</div>
+                </div>
+            </section>
+
+            <section className="grid gap-5 lg:grid-cols-[1fr_1fr]">
+                <div className={`rounded-3xl border p-6 shadow-sm ${zone.color === 'rose' ? 'border-rose-200 bg-rose-50 dark:border-rose-900 dark:bg-rose-950/30' : zone.color === 'amber' ? 'border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/30' : zone.color === 'emerald' ? 'border-emerald-200 bg-emerald-50 dark:border-emerald-900 dark:bg-emerald-950/30' : 'border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900'}`}>
+                    <h2 className="flex items-center gap-2 font-bold text-slate-900 dark:text-white"><ShieldCheck size={18}/>Patient status indicator</h2><p className="mt-3 text-lg font-extrabold text-slate-900 dark:text-white">{zone.label}</p><p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{zone.detail}</p><p className="mt-3 text-[11px] text-slate-500">Informational self-check only; it does not diagnose or confirm that you are out of danger. Follow your clinician's personal instructions.</p>
+                    {redFlag && checkinSaved && <p role="alert" className="mt-3 rounded-xl bg-rose-100 p-3 text-sm font-bold text-rose-900 dark:bg-rose-900/50 dark:text-rose-100">If symptoms are severe or sudden, contact your local emergency service immediately.</p>}
+                </div>
+                <form onSubmit={submitCheckin} className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                    <h2 className="flex items-center gap-2 font-bold text-slate-900 dark:text-white"><AlertTriangle size={18} className="text-amber-600"/>Quick symptom check-in</h2><p className="mb-4 mt-1 text-xs text-slate-500">Tell us how you feel now. This is not an emergency assessment.</p>
+                    <label className="block text-xs font-semibold text-slate-600 dark:text-slate-300">Pain level · {painCheckin.painLevel}/10<input type="range" min="0" max="10" value={painCheckin.painLevel} onChange={event => { setCheckinSaved(false); setPainCheckin(current => ({ ...current, painLevel: Number(event.target.value) })); }} className="mt-2 block w-full accent-emerald-600"/></label>
+                    <label className="mt-3 block text-xs font-semibold text-slate-600 dark:text-slate-300">Pain area<input value={painCheckin.area} onChange={event => setPainCheckin(current => ({ ...current, area: event.target.value }))} className="mt-1 block w-full rounded-xl border border-slate-200 bg-white p-2.5 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white"/></label>
+                    <div className="mt-3 grid gap-2 sm:grid-cols-3">{[['chestPain', 'Chest pain'], ['severeBreathing', 'Severe breathing difficulty'], ['fainting', 'Fainting / near-fainting']].map(([key, label]) => <label key={key} className="flex items-center gap-2 rounded-xl bg-slate-50 p-2 text-xs font-semibold text-slate-700 dark:bg-slate-800 dark:text-slate-200"><input type="checkbox" checked={painCheckin[key]} onChange={event => { setCheckinSaved(false); setPainCheckin(current => ({ ...current, [key]: event.target.checked })); }} className="accent-emerald-600"/>{label}</label>)}</div>
+                    {checkinError && <p role="alert" className="mt-3 text-xs font-semibold text-rose-600">{checkinError}</p>}<button className="mt-4 w-full rounded-xl bg-emerald-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-emerald-700">Save check-in</button>
+                </form>
+            </section>
+
+            <section className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <div className="mb-4 flex flex-wrap items-center justify-between gap-3"><div><h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white"><CalendarDays size={19} className="text-emerald-600"/>Appointments</h2><p className="mt-1 text-xs text-slate-500">Your next booked visit and appointment history.</p></div><button onClick={() => navigate('/dashboard/patient/appointments')} className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white">View appointments</button></div>
+                {upcomingAppointments.length ? upcomingAppointments.slice(0, 2).map(item => <div key={item._id} className="mb-2 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl bg-emerald-50 p-4 dark:bg-emerald-950/30"><span className="text-sm font-bold text-slate-900 dark:text-white">{item.date} · {item.timeSlot}</span><span className="text-sm text-slate-700 dark:text-slate-300">{item.doctorName}</span><span className="text-xs text-slate-500">{item.department} · {item.visitType}</span></div>) : <p className="mb-4 text-sm text-slate-500">No upcoming appointments booked.</p>}
+                <button onClick={() => navigate('/dashboard/patient/appointments')} className="text-sm font-bold text-emerald-700 dark:text-emerald-400">Book appointment <ArrowRight className="ml-1 inline" size={15}/></button>
+            </section>
 
             {/* Care Team Section */}
             <div>
