@@ -5,11 +5,14 @@ import { Link as ScrollLink } from 'react-scroll';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Activity, Sun, Moon, ArrowRight, Stethoscope } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
+import { useLanguage } from '../../context/LanguageContext';
+import LanguageSelector from '../LanguageSelector';
 
 const Navbar = () => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
     const { isDark, toggleTheme } = useTheme();
+    const { t } = useLanguage();
     const location = useLocation();
     const isHomePage = location.pathname === '/';
 
@@ -22,12 +25,12 @@ const Navbar = () => {
     }, []);
 
     const navLinks = [
-        { name: 'Home', to: 'home', type: 'scroll' },
-        { name: 'About Us', to: 'about-us', type: 'scroll' },
-        { name: 'Departments', to: 'departments', type: 'scroll' },
-        { name: 'Features', to: 'about', type: 'scroll' },
-        { name: 'How It Works', to: 'how-it-works', type: 'scroll' },
-        { name: 'Contact', to: '/contact', type: 'router' },
+        { name: t('home'), to: 'home', type: 'scroll' },
+        { name: t('aboutUs'), to: 'about-us', type: 'scroll' },
+        { name: t('departments'), to: 'departments', type: 'scroll' },
+        { name: t('features'), to: 'about', type: 'scroll' },
+        { name: t('howItWorks'), to: 'how-it-works', type: 'scroll' },
+        { name: t('contact'), to: '/contact', type: 'router' },
     ];
 
     return (
@@ -51,6 +54,7 @@ const Navbar = () => {
 
                 {/* Desktop Nav */}
                 <div className="hidden md:flex items-center gap-8">
+                    <LanguageSelector compact />
                     {navLinks.map((link) => {
                         if (link.type === 'scroll') {
                             if (isHomePage) {
@@ -105,13 +109,13 @@ const Navbar = () => {
                             to="/login"
                             className="px-4 py-2 text-sm font-bold text-slate-700 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-teal-400 transition-colors"
                         >
-                            Log In
+                            {t('login')}
                         </Link>
                         <Link
                             to="/register"
                             className="px-5 py-2.5 rounded-2xl bg-gradient-to-r from-emerald-600 via-emerald-700 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-500/25 transition-all transform hover:-translate-y-0.5"
                         >
-                            Get Started
+                            {t('getStarted')}
                         </Link>
                     </div>
                 </div>
@@ -135,6 +139,7 @@ const Navbar = () => {
                         className="md:hidden bg-white dark:bg-slate-900 border-t border-gray-100 dark:border-slate-800 shadow-xl overflow-hidden"
                     >
                         <div className="px-6 py-5 flex flex-col gap-3">
+                            <LanguageSelector />
                             {navLinks.map((link) => (
                                 <Link
                                     key={link.name}
@@ -147,7 +152,7 @@ const Navbar = () => {
                             ))}
 
                             <div className="flex items-center justify-between py-2 text-slate-600 dark:text-slate-300 border-t border-gray-100 dark:border-slate-800 mt-2 pt-3">
-                                <span className="font-bold text-sm">Theme</span>
+                                <span className="font-bold text-sm">{t('theme')}</span>
                                 <button
                                     onClick={toggleTheme}
                                     className="p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
@@ -162,14 +167,14 @@ const Navbar = () => {
                                     onClick={() => setMobileMenuOpen(false)}
                                     className="text-center py-2.5 rounded-xl border border-gray-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 font-bold text-sm"
                                 >
-                                    Log In
+                                    {t('login')}
                                 </Link>
                                 <Link
                                     to="/register"
                                     onClick={() => setMobileMenuOpen(false)}
                                     className="text-center py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm shadow-md"
                                 >
-                                    Get Started
+                                    {t('getStarted')}
                                 </Link>
                             </div>
                         </div>

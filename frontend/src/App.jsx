@@ -19,9 +19,11 @@ import PatientSettings from './pages/dashboard/patient/Settings';
 import DoctorSettings from './pages/dashboard/doctor/Settings';
 import PatientPortal from './components/dashboard/patient/PatientPortal';
 import { SocketProvider } from './context/SocketContext';
+import { LanguageProvider } from './context/LanguageContext';
 
 function App() {
   return (
+    <LanguageProvider>
     <SocketProvider>
       <ThemeProvider>
         <Router>
@@ -56,6 +58,7 @@ function App() {
         </Router>
       </ThemeProvider>
     </SocketProvider>
+    </LanguageProvider>
   );
 }
 

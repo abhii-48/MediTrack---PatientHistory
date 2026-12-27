@@ -7,11 +7,14 @@ import { useState, useEffect } from 'react';
 import axios from 'axios';
 import { ChevronDown, UserRound } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { useLanguage } from '../../context/LanguageContext';
+import LanguageSelector from '../LanguageSelector';
 
 const PatientNavbar = () => {
     const [patient, setPatient] = useState(null);
     const [profileOpen, setProfileOpen] = useState(false);
     const navigate = useNavigate();
+    const { t } = useLanguage();
 
     useEffect(() => {
         const fetchUser = async () => {
@@ -41,7 +44,7 @@ const PatientNavbar = () => {
             <div className="flex items-center justify-between">
                 <div>
                     <h1 className="text-xl font-extrabold text-gray-900 dark:text-white flex items-center gap-2">
-                        Welcome Back, {patient.firstName}
+                        {t('welcomeBack')}, {patient.firstName}
                     </h1>
                     <p className="text-xs text-gray-500 font-mono mt-0.5 flex items-center gap-1.5">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
@@ -49,6 +52,7 @@ const PatientNavbar = () => {
                     </p>
                 </div>
                 <div className="flex items-center gap-4">
+                    <LanguageSelector compact />
                     <NotificationCenter />
                     <div className="relative">
                         <button type="button" aria-label="Open patient menu" aria-expanded={profileOpen} onClick={() => setProfileOpen(open => !open)} className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 text-white flex items-center justify-center font-bold text-base shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all focus:outline-none focus:ring-4 focus:ring-emerald-200">

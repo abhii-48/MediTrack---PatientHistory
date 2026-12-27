@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { User, Stethoscope, ArrowRight, Activity, Lock, Mail, AlertCircle, ArrowLeft } from 'lucide-react';
+import LanguageSelector from '../LanguageSelector';
 
 const LoginPage = () => {
     const navigate = useNavigate();
@@ -65,6 +66,7 @@ const LoginPage = () => {
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-slate-900 py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-300 relative">
+            <div className="absolute right-5 top-5"><LanguageSelector /></div>
             <Link
                 to="/"
                 className="absolute top-6 left-6 flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium transition-colors"

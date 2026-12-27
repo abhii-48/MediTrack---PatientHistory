@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { User, Stethoscope, ArrowRight, Dna, Lock, Mail, Hash, AlertCircle, Eye, EyeOff } from 'lucide-react';
 import PasswordStrengthMeter from './PasswordStrengthMeter';
+import LanguageSelector from '../LanguageSelector';
 
 const RegisterPage = () => {
     const navigate = useNavigate();
@@ -67,6 +68,7 @@ const RegisterPage = () => {
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-slate-900 py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-300">
+            <div className="absolute right-5 top-5"><LanguageSelector /></div>
             <div className="max-w-4xl w-full space-y-8">
                 <div className="text-center">
                     <h2 className="mt-6 text-3xl font-extrabold text-gray-900 dark:text-white">

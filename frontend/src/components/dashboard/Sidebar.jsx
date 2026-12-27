@@ -1,6 +1,8 @@
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Activity, LogOut, Stethoscope, Settings, HeartPulse, Clock, FileText, Users, Sparkles, CalendarDays } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useLanguage } from '../../context/LanguageContext';
+import LanguageSelector from '../LanguageSelector';
 
 const NavItem = ({ icon: Icon, label, path, action, badge }) => {
     const location = useLocation();
@@ -32,6 +34,7 @@ const NavItem = ({ icon: Icon, label, path, action, badge }) => {
 
 const Sidebar = ({ onOpenConnectModal }) => {
     const navigate = useNavigate();
+    const { t } = useLanguage();
 
     const handleLogout = () => {
         localStorage.removeItem('token');
@@ -53,30 +56,31 @@ const Sidebar = ({ onOpenConnectModal }) => {
                         <span className="text-xl font-extrabold tracking-tight text-gray-900 dark:text-white">
                             Medi<span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-500 dark:from-emerald-400 dark:to-teal-400">Track</span>
                         </span>
-                        <span className="block text-[10px] font-bold uppercase tracking-wider text-gray-400">Patient Portal</span>
+                        <span className="block text-[10px] font-bold uppercase tracking-wider text-gray-400">{t('patientPortal')}</span>
                     </div>
                 </div>
             </div>
 
             <nav className="flex-1 px-4 space-y-1.5 overflow-y-auto pt-5">
-                <NavItem icon={HeartPulse} label="My Recovery" path="/dashboard/patient" />
-                <NavItem icon={CalendarDays} label="Appointments" path="/dashboard/patient/appointments" />
-                <NavItem icon={FileText} label="Medical History" path="/dashboard/patient/history" badge="Vitals" />
-                <NavItem icon={Users} label="Find Specialists" path="/dashboard/patient/specialists" />
-                <NavItem icon={Stethoscope} label="Quick Connect" action={onOpenConnectModal} />
+                <NavItem icon={HeartPulse} label={t('myRecovery')} path="/dashboard/patient" />
+                <NavItem icon={CalendarDays} label={t('appointments')} path="/dashboard/patient/appointments" />
+                <NavItem icon={FileText} label={t('medicalHistory')} path="/dashboard/patient/history" badge="Vitals" />
+                <NavItem icon={Users} label={t('findSpecialists')} path="/dashboard/patient/specialists" />
+                <NavItem icon={Stethoscope} label={t('quickConnect')} action={onOpenConnectModal} />
 
                 <div className="pt-4 mt-4 border-t border-gray-100 dark:border-slate-800/80">
-                    <NavItem icon={Settings} label="Settings" path="/dashboard/patient/settings" />
+                    <NavItem icon={Settings} label={t('settings')} path="/dashboard/patient/settings" />
                 </div>
             </nav>
 
             <div className="p-4 border-t border-gray-100 dark:border-slate-800">
+                <div className="mb-2 px-2"><LanguageSelector /></div>
                 <button
                     onClick={handleLogout}
                     className="w-full flex items-center gap-3 px-4 py-3 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/20 rounded-2xl transition-all font-semibold text-sm"
                 >
                     <LogOut size={18} />
-                    <span>Log Out</span>
+                    <span>{t('logout')}</span>
                 </button>
             </div>
         </aside>
