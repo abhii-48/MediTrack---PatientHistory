@@ -3,10 +3,12 @@ import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { User, Stethoscope, ArrowRight, Activity, Lock, Mail, AlertCircle, ArrowLeft } from 'lucide-react';
 import LanguageSelector from '../LanguageSelector';
+import { useLanguage } from '../../context/LanguageContext';
 
 const LoginPage = () => {
     const navigate = useNavigate();
     const location = useLocation();
+    const { t } = useLanguage();
 
     const initialRole = location.state?.role || 'patient';
     const [role, setRole] = useState(initialRole);
@@ -71,7 +73,7 @@ const LoginPage = () => {
                 to="/"
                 className="absolute top-6 left-6 flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-emerald-600 dark:hover:text-emerald-400 font-medium transition-colors"
             >
-                <ArrowLeft size={20} /> Back to Home
+                <ArrowLeft size={20} /> {t('backHome')}
             </Link>
             <div className="max-w-md w-full space-y-8">
                 <div className="text-center">
@@ -81,10 +83,10 @@ const LoginPage = () => {
                         </div>
                     </div>
                     <h2 className="text-3xl font-extrabold text-gray-900 dark:text-white">
-                        Welcome to MediTrack
+                        {t('welcome')}
                     </h2>
                     <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
-                        Sign in to access your multi-department health portal.
+                        {t('signInIntro')}
                     </p>
                 </div>
 
@@ -98,7 +100,7 @@ const LoginPage = () => {
                                 : 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'
                                 }`}
                         >
-                            <User size={18} /> Patient
+                            <User size={18} /> {t('patient')}
                         </button>
                         <button
                             onClick={() => setRole('doctor')}
@@ -107,7 +109,7 @@ const LoginPage = () => {
                                 : 'text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white'
                                 }`}
                         >
-                            <Stethoscope size={18} /> Doctor
+                            <Stethoscope size={18} /> {t('doctor')}
                         </button>
                     </div>
                 </div>
@@ -137,7 +139,7 @@ const LoginPage = () => {
                                     className="space-y-6 overflow-hidden"
                                 >
                                     <div>
-                                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Doctor ID</label>
+                                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">{t('doctorId')}</label>
                                         <input
                                             name="doctorId"
                                             type="text"
@@ -148,7 +150,7 @@ const LoginPage = () => {
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Domain</label>
+                                        <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">{t('domain')}</label>
                                         <select
                                             name="domain"
                                             required
@@ -156,7 +158,7 @@ const LoginPage = () => {
                                             onChange={handleChange}
                                             className="mt-1 block w-full px-3 py-2 border border-gray-300 dark:border-slate-600 rounded-lg shadow-sm focus:ring-emerald-500 focus:border-emerald-500 dark:bg-slate-700 dark:text-white"
                                         >
-                                            <option value="">Select Domain</option>
+                                            <option value="">{t('selectDomain')}</option>
                                             {domains.map(d => <option key={d} value={d}>{d}</option>)}
                                         </select>
                                     </div>
@@ -165,7 +167,7 @@ const LoginPage = () => {
                         </AnimatePresence>
 
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Email Address</label>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">{t('email')}</label>
                             <div className="mt-1 relative rounded-md shadow-sm">
                                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                     <Mail size={16} className="text-gray-400" />
@@ -178,13 +180,13 @@ const LoginPage = () => {
                                     value={formData.email}
                                     onChange={handleChange}
                                     className="block w-full pl-10 px-3 py-2 border border-gray-300 dark:border-slate-600 rounded-lg focus:ring-emerald-500 focus:border-emerald-500 dark:bg-slate-700 dark:text-white sm:text-sm"
-                                    placeholder="Enter your email"
+                                    placeholder={t('enterEmail')}
                                 />
                             </div>
                         </div>
 
                         <div>
-                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">Password</label>
+                            <label className="block text-sm font-medium text-gray-700 dark:text-gray-300">{t('password')}</label>
                             <div className="mt-1 relative rounded-md shadow-sm">
                                 <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                                     <Lock size={16} className="text-gray-400" />
@@ -197,7 +199,7 @@ const LoginPage = () => {
                                     value={formData.password}
                                     onChange={handleChange}
                                     className="block w-full pl-10 px-3 py-2 border border-gray-300 dark:border-slate-600 rounded-lg focus:ring-emerald-500 focus:border-emerald-500 dark:bg-slate-700 dark:text-white sm:text-sm"
-                                    placeholder="Enter password"
+                                    placeholder={t('enterPassword')}
                                 />
                             </div>
                         </div>
@@ -207,16 +209,16 @@ const LoginPage = () => {
                                 type="submit"
                                 className="w-full flex justify-center py-3 px-4 border border-transparent rounded-xl shadow-sm text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-emerald-500 transition-all hover:scale-[1.02]"
                             >
-                                Sign In <ArrowRight size={18} className="ml-2" />
+                                {t('signIn')} <ArrowRight size={18} className="ml-2" />
                             </button>
                         </div>
                     </form>
 
                     <div className="mt-6 text-center">
                         <p className="text-sm text-gray-600 dark:text-gray-400">
-                            Don't have an account?{' '}
+                            {t('noAccount')}{' '}
                             <Link to="/register" className="font-medium text-emerald-600 hover:text-emerald-500 dark:text-emerald-400">
-                                Create an account
+                                {t('createAccount')}
                             </Link>
                         </p>
                     </div>
