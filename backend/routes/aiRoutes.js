@@ -6,9 +6,13 @@ import User from '../models/User.js';
 
 const router = express.Router();
 
-const openai = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY,
-});
+// Construct the client only when a request arrives. This lets the rest of the
+// API start even when the optional AI integration has not been configured.
+const getOpenAIClient = () => {
+    const apiKey = process.env.OPENAI_API_KEY?.trim();
+    if (!apiKey) return null;
+    return new OpenAI({ apiKey });
+};
 
 // @route   POST /api/ai/chat
 // @desc    AI assistant - reads user's medical context and answers questions
@@ -18,6 +22,14 @@ router.post('/chat', auth, async (req, res) => {
 
     if (!message || !message.trim()) {
         return res.status(400).json({ msg: 'Message is required.' });
+    }
+
+    const openai = getOpenAIClient();
+    if (!openai) {
+        return res.status(503).json({
+            msg: 'AI service is not configured.',
+            reply: 'The AI assistant is unavailable because OPENAI_API_KEY is not configured on the server.'
+        });
     }
 
     try {
@@ -120,9 +132,15 @@ Rules:
 ${medicalContext}`;
 
         // Build messages array for multi-turn conversation
+        const history = Array.isArray(conversationHistory)
+            ? conversationHistory
+                .filter(item => ['user', 'assistant'].includes(item?.role) && typeof item?.content === 'string')
+                .slice(-10)
+            : [];
+
         const messages = [
             { role: 'system', content: systemPrompt },
-            ...conversationHistory.slice(-10), // keep last 10 exchanges for context
+            ...history,
             { role: 'user', content: message }
         ];
 
@@ -143,11 +161,17 @@ ${medicalContext}`;
     } catch (err) {
         console.error('AI Route Error:', err);
 
-        // Handle missing API key gracefully
         if (err?.status === 401 || err?.code === 'invalid_api_key') {
             return res.status(503).json({
                 msg: 'AI service is not configured. Please add your OpenAI API key.',
-                reply: 'AI assistant is currently unavailable. Please configure your OpenAI API key in backend/.env (OPENAI_API_KEY).'
+                reply: 'The AI provider rejected its server credentials. Please check OPENAI_API_KEY in backend/.env.'
+            });
+        }
+
+        if (err?.status === 429) {
+            return res.status(503).json({
+                msg: 'AI service is temporarily unavailable.',
+                reply: 'The AI service is busy or its usage limit has been reached. Please try again later.'
             });
         }
 

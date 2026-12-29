@@ -3,6 +3,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Bot, X, Send, Sparkles, Loader2, AlertCircle, ChevronDown, Trash2, Upload } from 'lucide-react';
 import axios from 'axios';
 
+const API_BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5001').replace(/\/$/, '');
+
 const SUGGESTED_PROMPTS = [
     "Explain my latest vitals",
     "Are any of my medications conflicting?",
@@ -88,10 +90,11 @@ const AiAssistant = () => {
 
         try {
             const token = localStorage.getItem('token');
-            const conversationHistory = newMessages.slice(1); // skip initial greeting
+            // The API appends the current message itself; only send earlier turns.
+            const conversationHistory = newMessages.slice(1, -1);
 
             const res = await axios.post(
-                'http://localhost:5001/api/ai/chat',
+                `${API_BASE_URL}/api/ai/chat`,
                 {
                     message: userText,
                     conversationHistory: conversationHistory.slice(-10),
@@ -101,7 +104,10 @@ const AiAssistant = () => {
 
             setMessages(prev => [...prev, { role: 'assistant', content: res.data.reply }]);
         } catch (err) {
-            const errMsg = err.response?.data?.reply || err.response?.data?.msg || 'Connection failed. Please try again.';
+            const errMsg = err.response?.data?.reply || err.response?.data?.msg ||
+                (err.code === 'ERR_NETWORK'
+                    ? `Can't reach the MediTrack server at ${API_BASE_URL}. Check that the backend is running.`
+                    : 'Connection failed. Please try again.');
             setMessages(prev => [...prev, { role: 'assistant', content: `⚠️ ${errMsg}` }]);
             setError(errMsg);
         } finally {
