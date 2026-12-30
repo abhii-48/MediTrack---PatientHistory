@@ -86,11 +86,11 @@ const ProgramDashboard = () => {
                 }
             });
 
-            alert("Pain level updated!");
+            alert("Pain level updated successfully ");
             setIsUpdatingPain(false);
         } catch (err) {
             console.error(err);
-            alert("Failed to update pain level.");
+            alert("Failed to update pain level !");
             setIsUpdatingPain(false);
         }
     };
@@ -111,12 +111,12 @@ const ProgramDashboard = () => {
                 }
             });
 
-            alert("Files uploaded successfully!");
+            alert("Files uploaded successfully ");
             setFiles([]);
             setIsUploadingFiles(false);
         } catch (err) {
             console.error("Upload Error:", err);
-            const msg = err.response?.data || err.message || "Failed to upload files.";
+            const msg = err.response?.data || err.message || "Failed to upload files !";
             // If it's a multer error it might be an HTML string if using standard express error handler without json, 
             // but usually we want to see the text.
             // Let's rely on checking if it's an object or string.
