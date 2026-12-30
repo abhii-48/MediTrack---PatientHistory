@@ -118,13 +118,48 @@ const MyRecovery = () => {
                 ? { label: 'Orange zone · contact your care team', color: 'amber', detail: 'Your check-in needs prompt review by your doctor or care team.' }
                 : { label: 'Green zone · no urgent flags reported', color: 'emerald', detail: 'This check-in did not report the selected urgent flags. It is not a medical clearance.' };
 
+    const vitalTone = (kind) => {
+        const tones = {
+            normal: 'border-emerald-200 bg-emerald-50 dark:border-emerald-900 dark:bg-emerald-950/30',
+            caution: 'border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/30',
+            high: 'border-rose-200 bg-rose-50 dark:border-rose-900 dark:bg-rose-950/30',
+            neutral: 'border-slate-100 bg-slate-50 dark:border-slate-800 dark:bg-slate-800'
+        };
+        return tones[kind] || tones.neutral;
+    };
     const vitalCards = [
-        ['Blood group', medicalHistory?.bloodGroup && !['Unknown', 'Not Specified'].includes(medicalHistory.bloodGroup) ? medicalHistory.bloodGroup : null, ''],
-        ['Blood pressure', latestVitals?.bloodPressureSys != null && latestVitals?.bloodPressureDia != null ? `${latestVitals.bloodPressureSys}/${latestVitals.bloodPressureDia}` : null, 'mmHg'],
-        ['Heart rate', latestVitals?.heartRate, 'bpm'],
-        ['Oxygen level', latestVitals?.spO2, '%'],
-        ['Body temperature', latestVitals?.temperature, '°F'],
-        ['Current weight', latestVitals?.weight, 'kg']
+        { label: 'Blood group', value: medicalHistory?.bloodGroup && !['Unknown', 'Not Specified'].includes(medicalHistory.bloodGroup) ? medicalHistory.bloodGroup : null, unit: '', status: 'Recorded', tone: 'neutral' },
+        { label: 'Blood pressure', value: latestVitals?.bloodPressureSys != null && latestVitals?.bloodPressureDia != null ? `${latestVitals.bloodPressureSys}/${latestVitals.bloodPressureDia}` : null, unit: 'mmHg', ...(() => {
+            const sys = Number(latestVitals?.bloodPressureSys), dia = Number(latestVitals?.bloodPressureDia);
+            if (latestVitals?.bloodPressureSys == null || latestVitals?.bloodPressureDia == null) return { status: 'No status', tone: 'neutral' };
+            if (sys > 180 || dia > 120 || sys < 90 || dia < 60) return { status: 'Needs prompt review', tone: 'high' };
+            if (sys >= 140 || dia >= 90) return { status: 'High', tone: 'high' };
+            if (sys >= 130 || dia >= 80) return { status: 'Above typical range', tone: 'caution' };
+            if (sys >= 120) return { status: 'Elevated', tone: 'caution' };
+            return { status: 'Typical adult range', tone: 'normal' };
+        })() },
+        { label: 'Heart rate', value: latestVitals?.heartRate, unit: 'bpm', ...(() => {
+            const value = Number(latestVitals?.heartRate);
+            if (latestVitals?.heartRate == null) return { status: 'No status', tone: 'neutral' };
+            if (value > 100) return { status: 'High at rest', tone: 'high' };
+            if (value < 60) return { status: 'Low at rest', tone: 'caution' };
+            return { status: 'Typical adult resting range', tone: 'normal' };
+        })() },
+        { label: 'Oxygen level', value: latestVitals?.spO2, unit: '%', ...(() => {
+            const value = Number(latestVitals?.spO2);
+            if (latestVitals?.spO2 == null) return { status: 'No status', tone: 'neutral' };
+            if (value <= 92) return { status: 'Low', tone: 'high' };
+            if (value < 95) return { status: 'Below typical range', tone: 'caution' };
+            return { status: 'Typical range', tone: 'normal' };
+        })() },
+        { label: 'Body temperature', value: latestVitals?.temperature, unit: '°F', ...(() => {
+            const value = Number(latestVitals?.temperature);
+            if (latestVitals?.temperature == null) return { status: 'No status', tone: 'neutral' };
+            if (value >= 100.4) return { status: 'High', tone: 'high' };
+            if (value < 95) return { status: 'Low', tone: 'caution' };
+            return { status: 'Typical range', tone: 'normal' };
+        })() },
+        { label: 'Current weight', value: latestVitals?.weight, unit: 'kg', status: 'Interpret with height and history', tone: 'neutral' }
     ];
 
     if (loading) return (
@@ -198,7 +233,8 @@ const MyRecovery = () => {
                         <div><h2 className="flex items-center gap-2 text-lg font-bold text-slate-900 dark:text-white"><HeartPulse size={19} className="text-rose-500"/>Latest health readings</h2><p className="mt-1 text-xs text-slate-500">Most recent recorded values. Missing readings are not estimated.</p></div>
                         <button onClick={() => navigate('/dashboard/patient/history')} className="text-xs font-bold text-emerald-700 dark:text-emerald-400">View medical history →</button>
                     </div>
-                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{vitalCards.map(([label, value, unit]) => <div key={label} className="rounded-2xl bg-slate-50 p-4 dark:bg-slate-800"><p className="text-xs font-semibold text-slate-500">{label}</p><p className="mt-1 text-xl font-extrabold text-slate-900 dark:text-white">{value != null && value !== '' ? `${value}${unit ? ` ${unit}` : ''}` : 'Not recorded'}</p></div>)}</div>
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{vitalCards.map(({ label, value, unit, status, tone }) => <div key={label} className={`rounded-2xl border p-4 ${vitalTone(value == null ? 'neutral' : tone)}`}><p className="text-xs font-semibold text-slate-600 dark:text-slate-300">{label}</p><p className="mt-1 text-xl font-extrabold text-slate-900 dark:text-white">{value != null && value !== '' ? `${value}${unit ? ` ${unit}` : ''}` : 'Not recorded'}</p><p className={`mt-2 text-[11px] font-bold ${tone === 'high' ? 'text-rose-700 dark:text-rose-300' : tone === 'caution' ? 'text-amber-700 dark:text-amber-300' : tone === 'normal' ? 'text-emerald-700 dark:text-emerald-300' : 'text-slate-500'}`}>{value == null ? 'No status' : status}</p></div>)}</div>
+                    <p className="mt-3 text-[11px] text-slate-500">Color guidance uses typical adult ranges and is informational. Age, activity, health conditions, medicines, and your clinician’s guidance can change what is normal for you.</p>
                     <p className="mt-3 text-[11px] text-slate-400">{latestVitals?.date ? `Last vitals check: ${new Date(latestVitals.date).toLocaleString()}` : 'Record readings in Medical History to see them here.'}</p>
                 </div>
                 <div className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
@@ -212,7 +248,7 @@ const MyRecovery = () => {
                 <div className={`rounded-3xl border p-6 shadow-sm ${zone.color === 'rose' ? 'border-rose-200 bg-rose-50 dark:border-rose-900 dark:bg-rose-950/30' : zone.color === 'amber' ? 'border-amber-200 bg-amber-50 dark:border-amber-900 dark:bg-amber-950/30' : zone.color === 'emerald' ? 'border-emerald-200 bg-emerald-50 dark:border-emerald-900 dark:bg-emerald-950/30' : 'border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900'}`}>
                     <h2 className="flex items-center gap-2 font-bold text-slate-900 dark:text-white"><ShieldCheck size={18}/>Patient status indicator</h2><p className="mt-3 text-lg font-extrabold text-slate-900 dark:text-white">{zone.label}</p><p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{zone.detail}</p><p className="mt-3 text-[11px] text-slate-500">Informational self-check only; it does not diagnose or confirm that you are out of danger. Follow your clinician's personal instructions.</p>
                     {redFlag && checkinSaved && <p role="alert" className="mt-3 rounded-xl bg-rose-100 p-3 text-sm font-bold text-rose-900 dark:bg-rose-900/50 dark:text-rose-100">If symptoms are severe or sudden, contact your local emergency service immediately.</p>}
-                    {checkinSaved && <div className="mt-4 border-t border-slate-200/70 pt-4 dark:border-slate-700"><p className="text-xs font-bold uppercase tracking-wide text-slate-500">Suggested doctors for {painCheckin.area} · {suggestedDomain}</p>{suggestedDoctorsLoading ? <p className="mt-2 text-sm text-slate-500">Finding specialists…</p> : suggestedDoctors.length ? <div className="mt-2 space-y-2">{suggestedDoctors.map(doctor => <div key={doctor._id} className="flex items-center justify-between gap-3 rounded-xl bg-white/70 p-3 dark:bg-slate-900/60"><div><p className="text-sm font-bold text-slate-900 dark:text-white">Dr. {doctor.firstName} {doctor.lastName}</p><p className="text-xs text-slate-500">{doctor.domain}</p></div><button type="button" onClick={() => setIsConnectModalOpen(true)} className="shrink-0 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white">Connect</button></div>)}</div> : <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">No doctors are listed for this domain yet. <button type="button" onClick={() => setIsConnectModalOpen(true)} className="font-bold text-emerald-700 dark:text-emerald-400">Browse specialists</button></p>}</div>}
+                    {checkinSaved && <div className="mt-4 border-t border-slate-200/70 pt-4 dark:border-slate-700"><p className="text-xs font-bold uppercase tracking-wide text-slate-500">Suggested doctors for <span className="text-indigo-700 dark:text-indigo-300">{painCheckin.area}</span> · <span className="text-indigo-700 dark:text-indigo-300">{suggestedDomain}</span></p>{suggestedDoctorsLoading ? <p className="mt-2 text-sm text-slate-500">Finding specialists…</p> : suggestedDoctors.length ? <div className="mt-2 space-y-2">{suggestedDoctors.map(doctor => <div key={doctor._id} className="flex items-center justify-between gap-3 rounded-xl bg-white/70 p-3 dark:bg-slate-900/60"><div><p className="text-sm font-bold text-slate-900 dark:text-white">Dr. {doctor.firstName} {doctor.lastName}</p><p className="text-xs text-slate-500">{doctor.domain}</p></div><button type="button" onClick={() => setIsConnectModalOpen(true)} className="shrink-0 rounded-lg bg-emerald-600 px-3 py-2 text-xs font-bold text-white">Connect</button></div>)}</div> : <div className="mt-3 rounded-xl border border-indigo-200 bg-indigo-50 p-3 dark:border-indigo-900 dark:bg-indigo-950/40"><p className="text-sm text-slate-700 dark:text-slate-200">No doctors are listed for this domain yet.</p><button type="button" onClick={() => setIsConnectModalOpen(true)} className="mt-2 inline-flex items-center rounded-lg bg-indigo-600 px-3 py-2 text-xs font-bold text-white shadow-sm transition-colors hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:ring-offset-2 dark:focus:ring-offset-indigo-950">Browse specialists</button></div>}</div>}
                 </div>
                 <form onSubmit={submitCheckin} className="rounded-3xl border border-slate-100 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                     <h2 className="flex items-center gap-2 font-bold text-slate-900 dark:text-white"><AlertTriangle size={18} className="text-amber-600"/>Quick symptom check-in</h2><p className="mb-4 mt-1 text-xs text-slate-500">Tell us how you feel now. This is not an emergency assessment.</p>
